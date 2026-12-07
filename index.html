@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다이어트 메뉴판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 식당 메뉴판처럼 한 단으로 읽히는 좁은 판. 위에 하루 목표, 아래에 끼니별 차림. */
+:root{
+  --paper:#f4f6f1; --card:#ffffff; --ink:#1d2a24; --mute:#5f6f66; --line:#d5dcd3;
+  --accent:#1c6b47; --accent-ink:#ffffff; --soft:#e4eee6;
+  --prot:#2f6fb3; --carb:#b9801a; --fat:#b4506a; --warn:#a85a00; --warn-bg:#fbefd9;
+  --display:"Gowun Batang","Nanum Myeongjo",serif;
+  --body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141a17; --card:#1c2420; --ink:#e6ece7; --mute:#9aa9a0; --line:#2f3a34;
+    --accent:#6fc79a; --accent-ink:#0f1a14; --soft:#22302a;
+    --prot:#7fb2ea; --carb:#e0b25a; --fat:#e58fa6; --warn:#f0b866; --warn-bg:#3a2e17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141a17; --card:#1c2420; --ink:#e6ece7; --mute:#9aa9a0; --line:#2f3a34;
+  --accent:#6fc79a; --accent-ink:#0f1a14; --soft:#22302a;
+  --prot:#7fb2ea; --carb:#e0b25a; --fat:#e58fa6; --warn:#f0b866; --warn-bg:#3a2e17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--display);font-size:30px;margin:0;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+h2{font-family:var(--display);font-size:21px;margin:0;text-wrap:balance}
+h3{font-size:15px;margin:0;font-weight:600}
+a{color:var(--accent)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button{font:inherit;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.goal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.goal div{display:flex;flex-direction:column}
+.goal b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:600}
+.goal span{font-size:12px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:0;max-width:68ch}
+.flag{font-size:13px;background:var(--warn-bg);color:var(--warn);padding:8px 12px;border-radius:8px;margin:0}
+.flag a{color:inherit;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);min-width:0}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;max-width:100%}
+input[type=number]{width:110px}
+.btn{font:inherit;font-weight:500;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.card>.btn{align-self:flex-start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid input,.grid select{width:100%}
+.checks{display:flex;gap:8px 16px;flex-wrap:wrap}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.sets button.set{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;line-height:1.3}
+.sets button.set small{display:block;color:var(--mute);font-size:12px}
+.sets button.set[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.meal{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.meal:first-of-type{border-top:0;padding-top:0}
+.meal-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.slot{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.04em}
+.meal-name{font-family:var(--display);font-size:19px;font-weight:700}
+.meal-num{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.items li{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.items li i{flex:1;border-bottom:1px dotted var(--mute);opacity:.5;min-width:16px;transform:translateY(-4px)}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:500}
+details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;max-width:65ch}
+details .tip{margin:8px 0 0;color:var(--mute);font-size:13px;max-width:65ch}
+.pick{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px}
+.pick select{padding:5px 8px;font-size:13px;flex:1;max-width:320px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:72px 1fr 120px;gap:10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.track{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.bar span:last-child{text-align:right;color:var(--mute)}
+.shop{display:flex;flex-direction:column}
+.shop-item{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.shop-item:first-child{border-top:0;padding-top:0}
+.shop-item .amt{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.shop-item .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.shop-item .live{grid-column:1/-1;font-size:13px;background:var(--soft);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.shop-item .act{grid-column:1/-1;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.shop-item .act label{flex-direction:row;align-items:center;gap:6px}
+.shop-item .act input{width:90px;padding:4px 8px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:middle}
+.pill.live{color:var(--accent)} .pill.base{color:var(--mute)} .pill.mine{color:var(--prot)}
+.total{display:flex;gap:10px 28px;flex-wrap:wrap}
+.total b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;display:block}
+.total span{font-size:12px;color:var(--mute)}
+.guide dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.guide dt{font-weight:600}
+.guide dd{margin:0;color:var(--mute);font-size:14px;max-width:65ch}
+.guide ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;font-variant-numeric:tabular-nums;margin:0}
+.kv dt{color:var(--mute)} .kv dd{margin:0}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.log li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.log li:first-child{border-top:0}
+.log button{font:inherit;font-size:13px;color:var(--mute);background:none;border:0;cursor:pointer;text-decoration:underline}
+svg.spark{width:100%;height:120px;display:block}
+@media (max-width:480px){
+  .goal{grid-template-columns:repeat(2,1fr)}
+  .bar{grid-template-columns:60px 1fr 104px}
+  header h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>다이어트 메뉴판</h1>
+    <p>내 몸에 맞춘 하루 열량과 단백질을 계산하고, 그 숫자에 맞는 식단과 조리법, 장보기 목록을 보여줍니다.</p>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="menu">메뉴판</button>
+    <button role="tab" data-tab="me">내 기준</button>
+    <button role="tab" data-tab="shop">장보기</button>
+    <button role="tab" data-tab="log">체중 기록</button>
+    <button role="tab" data-tab="guide">가이드</button>
+  </nav>
+  <main id="view" class="panel"></main>
+</div>
+
+<script id="logic">
+// ───── 식품 성분 (100g당). 포장 식품은 제품 라벨, 원물은 일반 식품성분표 값 ─────
+// g: 'veg'|'fruit' 는 채소·과일 합계에 쓰인다. piece: 낱개 무게와 단위.
+const FOODS={
+  chicken:{n:'닭가슴살',k:115,p:23,c:1,f:2,fi:0,step:50,min:100,max:300},
+  pork:{n:'돼지 뒷다리살',k:135,p:21,c:0,f:5,fi:0,step:50,min:100,max:300},
+  beef:{n:'소고기 우둔살',k:135,p:21.5,c:0,f:5,fi:0,step:50,min:100,max:300},
+  fish:{n:'흰살생선 필렛',k:96,p:20,c:0,f:1.7,fi:0,step:50,min:100,max:300},
+  shrimp:{n:'냉동 새우살',k:90,p:20,c:0.5,f:0.5,fi:0,step:50,min:100,max:300},
+  tuna:{n:'참치캔(기름 뺀 것)',k:145,p:23,c:0,f:6,fi:0,step:50,min:50,max:200},
+  tofu:{n:'두부',k:85,p:6.7,c:1.3,f:6,fi:0.5,step:50,min:100,max:400},
+  egg:{n:'계란',k:143,p:12.6,c:0.7,f:9.5,fi:0,step:50,min:50,max:200,piece:[50,'개']},
+  yogurt:{n:'무가당 그릭요거트',k:95,p:6,c:4,f:6,fi:0,step:50,min:100,max:300},
+  whey:{n:'프로틴 파우더',k:403,p:80,c:7,f:6,fi:0,step:10,min:20,max:40},
+  rice:{n:'현미밥',k:145,p:2.7,c:30,f:1.5,fi:1.5,step:10,min:50,max:400},
+  sweet:{n:'고구마',k:130,p:1.4,c:31,f:0.2,fi:3,step:10,min:50,max:450},
+  oat:{n:'오트밀',k:375,p:12,c:66,f:6,fi:9,step:5,min:20,max:100},
+  bread:{n:'통밀식빵',k:288,p:9.5,c:46,f:7,fi:5,step:42,min:42,max:168,piece:[42,'장']},
+  tortilla:{n:'통밀 또띠아',k:280,p:9,c:45,f:7,fi:4,step:45,min:45,max:135,piece:[45,'장']},
+  soba:{n:'메밀면(마른 면)',k:340,p:11,c:70,f:1.5,fi:3,step:10,min:40,max:130},
+  pasta:{n:'통밀 파스타(마른 면)',k:335,p:13,c:64,f:2.5,fi:8,step:10,min:40,max:130},
+  potato:{n:'감자',k:77,p:2,c:17,f:0.1,fi:2.2,step:50,min:100,max:500},
+  pumpkin:{n:'단호박',k:66,p:1.7,c:15.5,f:0.2,fi:3,step:50,min:100,max:500,g:'veg'},
+  banana:{n:'바나나',k:89,p:1.1,c:23,f:0.3,fi:2.6,g:'fruit'},
+  apple:{n:'사과',k:52,p:0.3,c:14,f:0.2,fi:2.4,g:'fruit'},
+  blueberry:{n:'냉동 블루베리',k:57,p:0.7,c:14.5,f:0.3,fi:2.4,g:'fruit'},
+  cabbage:{n:'양배추',k:25,p:1.3,c:5.8,f:0.1,fi:2.5,g:'veg'},
+  broccoli:{n:'냉동 브로콜리',k:34,p:2.8,c:6.6,f:0.4,fi:2.6,g:'veg'},
+  tomato:{n:'방울토마토',k:18,p:0.9,c:3.9,f:0.2,fi:1.2,g:'veg'},
+  salad:{n:'샐러드 채소',k:15,p:1.2,c:2.9,f:0.2,fi:1.3,g:'veg'},
+  mushroom:{n:'새송이버섯',k:25,p:3,c:5,f:0.2,fi:2.5,g:'veg'},
+  onion:{n:'양파',k:40,p:1.1,c:9.3,f:0.1,fi:1.7,g:'veg'},
+  soymilk:{n:'무가당 두유',k:50,p:4.7,c:2.1,f:2.6,fi:0.5,ml:true},
+  gochu:{n:'고추장',k:210,p:5,c:45,f:1.5,fi:2},
+  olive:{n:'올리브유',k:884,p:0,c:0,f:100,fi:0,step:5,min:0,max:20},
+  almond:{n:'아몬드',k:579,p:21,c:22,f:50,fi:12.5,step:5,min:0,max:40}
+};
+
+// ───── 끼니 틀: P(단백질 재료)와 C(탄수화물 재료) 양을 목표에 맞춰 풀고, F로 지방을 채운다 ─────
+// cook:true 는 불(가스·인덕션)이 필요한 메뉴. t: 조리 시간(분).
+const MEALS=[
+  // 아침
+  {id:'oatbowl',slot:'b',name:'오트밀 요거트볼',P:'yogurt',C:'oat',F:'almond',fixed:{blueberry:80},tags:['dairy'],t:5,
+   steps:['그릇에 오트밀을 담고 뜨거운 물을 오트밀이 잠길 만큼 부어 2분 둡니다.','요거트를 올리고 블루베리를 얼린 채로 얹습니다.','아몬드가 차림에 있으면 굵게 부숴 뿌립니다.'],
+   tip:'전날 밤 요거트에 오트밀을 섞어 냉장고에 두면 아침에 바로 먹을 수 있습니다.'},
+  {id:'eggsweet',slot:'b',name:'삶은 계란과 고구마',P:'egg',C:'sweet',fixed:{tomato:150},tags:['egg'],t:8,
+   steps:['고구마를 씻어 젖은 키친타월로 감싸 전자레인지에 5~6분 돌립니다.','계란은 끓는 물에 8분 삶습니다. 불을 안 쓰면 구운란을 씁니다.','방울토마토를 씻어 함께 담습니다.'],
+   tip:'계란은 한 번에 6~8개 삶아 두면 닷새는 냉장 보관됩니다.'},
+  {id:'wheyoat',slot:'b',name:'프로틴 오트밀',P:'whey',C:'oat',F:'almond',fixed:{banana:100},tags:['whey','dairy'],t:5,
+   steps:['오트밀에 물을 오트밀의 두 배쯤 붓고 전자레인지에 1분 30초 돌립니다.','1분 식힌 뒤 프로틴 파우더를 넣고 젓습니다. 뜨거울 때 넣으면 뭉칩니다.','바나나를 썰어 올립니다.']},
+  {id:'chicksweet',slot:'b',name:'닭가슴살과 고구마',P:'chicken',C:'sweet',fixed:{tomato:150},tags:[],t:7,
+   steps:['고구마를 전자레인지에 5~6분 돌립니다.','닭가슴살을 포장지에 숨구멍을 내고 1분 30초 데웁니다.','방울토마토와 함께 담습니다.']},
+  {id:'eggtoast',slot:'b',name:'스크램블 에그와 통밀 토스트',P:'egg',C:'bread',fixed:{tomato:100,yogurt:100},tags:['egg','dairy','gluten'],cook:true,t:8,
+   steps:['식빵을 마른 팬이나 토스터에 굽습니다.','계란을 풀어 소금 한 꼬집을 넣고, 약불 팬에서 저어 가며 반쯤 익었을 때 불을 끕니다.','토스트에 계란을 올리고 방울토마토와 요거트를 곁들입니다.'],
+   tip:'코팅 팬을 쓰면 기름 없이도 됩니다.'},
+  {id:'yogtoast',slot:'b',name:'그릭요거트 바나나 토스트',P:'yogurt',C:'bread',fixed:{banana:80,almond:10},tags:['dairy','gluten'],t:4,
+   steps:['식빵을 토스터에 굽거나 그대로 씁니다.','요거트를 두껍게 바르고 바나나를 썰어 올립니다.','아몬드를 부숴 뿌립니다. 남은 요거트는 따로 먹습니다.']},
+  {id:'soyoat',slot:'b',name:'두유 오트밀과 계란',P:'egg',C:'oat',fixed:{soymilk:200,banana:80},tags:['egg'],t:5,
+   steps:['오트밀에 두유를 붓고 전자레인지에 1분 30초 돌립니다.','바나나를 썰어 올립니다.','삶은 계란이나 구운란을 곁들입니다.']},
+  {id:'eggrice',slot:'b',name:'두부 계란찜과 현미밥',P:'egg',C:'rice',fixed:{tofu:100,broccoli:100},tags:['egg'],t:7,
+   steps:['전자레인지용 그릇에 계란을 풀고 으깬 두부, 물 3큰술, 소금 한 꼬집을 섞습니다.','랩을 씌워 구멍을 내고 전자레인지에 2분, 저어서 1분 더 돌립니다.','브로콜리를 2분 데워 밥과 함께 담습니다.']},
+  {id:'tunatoast',slot:'b',name:'참치 통밀 샌드위치',P:'tuna',C:'bread',fixed:{salad:50,tomato:80,yogurt:30},tags:['fish','dairy','gluten'],t:6,
+   steps:['참치캔의 기름을 체에 받쳐 꼭 따라냅니다.','참치에 요거트와 후추를 섞습니다. 마요네즈 대신입니다.','식빵에 샐러드 채소와 참치를 올려 덮고, 방울토마토를 곁들입니다.']},
+  // 점심·저녁
+  {id:'chickrice',slot:'m',name:'닭가슴살 현미밥 정식',P:'chicken',C:'rice',F:'olive',fixed:{broccoli:150},tags:[],t:6,
+   steps:['브로콜리를 얼린 채로 그릇에 담아 물 1큰술을 넣고 전자레인지에 3분 돌립니다.','닭가슴살과 밥을 데웁니다.','브로콜리에 올리브유, 소금, 후추를 뿌려 함께 담습니다.'],
+   tip:'닭가슴살이 퍽퍽하면 얇게 저며 간장 반 작은술과 식초 약간에 찍어 먹습니다.'},
+  {id:'chicksalad',slot:'m',name:'닭가슴살 샐러드와 고구마',P:'chicken',C:'sweet',F:'olive',fixed:{salad:120,tomato:100},tags:[],t:7,
+   steps:['고구마를 전자레인지에 5~6분 돌립니다.','샐러드 채소와 반 가른 방울토마토를 담고 닭가슴살을 찢어 올립니다.','올리브유, 식초(또는 레몬즙) 1큰술, 소금, 후추를 섞어 뿌립니다.']},
+  {id:'tofuegg',slot:'m',name:'두부 계란 덮밥',P:'tofu',C:'rice',fixed:{egg:100,mushroom:100},tags:['egg'],t:8,
+   steps:['버섯을 잘게 찢어 그릇에 담고 으깬 두부와 푼 계란을 섞습니다.','랩을 씌워 구멍을 내고 전자레인지에 3분, 저어서 1분 더 돌립니다.','밥에 올리고 간장 1작은술과 후추를 뿌립니다.']},
+  {id:'fishrice',slot:'m',name:'흰살생선 찜과 현미밥',P:'fish',C:'rice',F:'olive',fixed:{broccoli:150},tags:['fish'],t:10,
+   steps:['필렛을 냉장실에서 미리 해동하고 물기를 닦아 소금, 후추를 뿌립니다.','접시에 필렛과 브로콜리를 담고 랩을 씌워 전자레인지에 4분 돌립니다.','올리브유와 레몬즙(또는 간장 반 작은술)을 뿌려 밥과 먹습니다.']},
+  {id:'chickwrap',slot:'m',name:'닭가슴살 통밀 또띠아 랩',P:'chicken',C:'tortilla',fixed:{salad:60,tomato:80,yogurt:40},tags:['dairy','gluten'],t:6,
+   steps:['또띠아를 전자레인지에 20초 데워 부드럽게 만듭니다.','닭가슴살을 데워 길게 찢고, 요거트에 후추와 머스터드 약간을 섞어 소스를 만듭니다.','또띠아에 채소, 닭가슴살, 소스를 올려 단단히 말아 반으로 자릅니다.']},
+  {id:'tunabibim',slot:'m',name:'참치 채소 비빔밥',P:'tuna',C:'rice',fixed:{salad:80,egg:50,gochu:10},tags:['fish','egg'],t:6,
+   steps:['참치캔의 기름을 체에 받쳐 꼭 따라냅니다.','데운 밥에 샐러드 채소, 참치, 삶은 계란(또는 구운란)을 올립니다.','고추장을 넣고 비빕니다. 참기름은 넣더라도 반 작은술만 씁니다.']},
+  {id:'chickpumpkin',slot:'m',name:'닭가슴살 단호박 샐러드',P:'chicken',C:'pumpkin',F:'almond',fixed:{salad:100,yogurt:50},tags:['dairy'],t:10,
+   steps:['단호박을 통째로 전자레인지에 3분 돌려 반 갈라 씨를 빼고, 5분 더 익힙니다.','단호박을 한입 크기로 썰어 샐러드 채소, 찢은 닭가슴살과 담습니다.','요거트를 올리고 아몬드를 부숴 뿌립니다.'],
+   tip:'단호박은 껍질째 먹어도 됩니다. 한 통을 익혀 사흘에 나눠 씁니다.'},
+  {id:'chickpotato',slot:'m',name:'닭가슴살 감자 샐러드',P:'chicken',C:'potato',fixed:{yogurt:60,egg:50,salad:80},tags:['dairy','egg'],t:10,
+   steps:['감자를 씻어 젖은 키친타월로 감싸 전자레인지에 6~7분 돌립니다.','감자와 삶은 계란을 포크로 굵게 으깨고 요거트, 소금, 후추를 섞습니다.','샐러드 채소 위에 올리고 닭가슴살을 곁들입니다.']},
+  {id:'tunatofu',slot:'m',name:'참치 두부 샐러드와 고구마',P:'tuna',C:'sweet',F:'olive',fixed:{tofu:100,salad:100,tomato:100},tags:['fish'],t:7,
+   steps:['고구마를 전자레인지에 5~6분 돌립니다.','두부는 키친타월로 물기를 빼 깍둑 썰고, 참치는 기름을 따라냅니다.','채소 위에 두부와 참치를 올리고 올리브유, 간장 반 작은술, 식초 1큰술을 뿌립니다.']},
+  {id:'shrimpsalad',slot:'m',name:'새우 샐러드와 고구마',P:'shrimp',C:'sweet',F:'olive',fixed:{salad:120,tomato:100},tags:['shellfish'],t:8,
+   steps:['익힌 냉동 새우살을 찬물에 5분 담가 해동하고 물기를 닦습니다.','고구마를 전자레인지에 5~6분 돌립니다.','채소와 새우를 담고 올리브유, 레몬즙(또는 식초), 소금, 후추를 뿌립니다.'],
+   tip:'생새우살이면 끓는 물에 2분 데쳐서 씁니다.'},
+  {id:'porkwrap',slot:'m',name:'돼지 뒷다리 수육과 양배추쌈',P:'pork',C:'rice',fixed:{cabbage:200},tags:['pork'],cook:true,t:50,
+   steps:['냄비에 뒷다리살이 잠길 만큼 물을 붓고 된장 1큰술, 대파, 통후추를 넣어 끓입니다.','끓으면 중약불로 줄여 40분 삶고, 꺼내서 5분 식힌 뒤 얇게 썹니다.','양배추를 전자레인지에 3분 쪄서 고기와 밥을 싸 먹습니다. 쌈장은 1작은술만 씁니다.'],
+   tip:'한 번에 1kg을 삶아 한 끼씩 나눠 냉동하면 일주일을 씁니다.'},
+  {id:'fishsweet',slot:'m',name:'흰살생선 구이와 고구마',P:'fish',C:'sweet',F:'olive',fixed:{salad:100},tags:['fish'],cook:true,t:12,
+   steps:['해동한 필렛의 물기를 닦고 소금, 후추를 뿌립니다.','팬에 올리브유를 두르고 중불에서 앞뒤로 3분씩 굽습니다.','전자레인지에 익힌 고구마, 샐러드 채소와 함께 담습니다.']},
+  {id:'chickfried',slot:'m',name:'닭가슴살 양배추 볶음밥',P:'chicken',C:'rice',F:'olive',fixed:{cabbage:150,egg:50},tags:['egg'],cook:true,t:10,
+   steps:['양배추와 닭가슴살을 잘게 썹니다.','팬에 올리브유를 두르고 양배추를 2분 볶다가 닭가슴살과 밥을 넣어 볶습니다.','한쪽에 계란을 풀어 익힌 뒤 섞고 간장 1작은술, 후추로 간합니다.']},
+  {id:'shrimpfried',slot:'m',name:'새우 브로콜리 볶음밥',P:'shrimp',C:'rice',F:'olive',fixed:{broccoli:150,egg:50},tags:['shellfish','egg'],cook:true,t:10,
+   steps:['새우살은 해동해 물기를 닦고, 브로콜리는 잘게 썹니다.','팬에 올리브유를 두르고 새우와 브로콜리를 2분 볶습니다.','밥을 넣어 볶다가 계란을 풀어 섞고 간장 1작은술, 후추로 간합니다.']},
+  {id:'beefbowl',slot:'m',name:'소고기 버섯 덮밥',P:'beef',C:'rice',F:'olive',fixed:{mushroom:100,onion:60},tags:['beef'],cook:true,t:12,
+   steps:['우둔살을 얇게 썰어 간장 1작은술, 후추에 5분 재웁니다.','팬에 올리브유를 두르고 채 썬 양파와 버섯을 3분 볶습니다.','고기를 넣어 센불에서 2분 볶고 밥에 올립니다.'],
+   tip:'우둔살은 오래 익히면 질겨지니 얇게 썰어 짧게 볶습니다.'},
+  {id:'porkstir',slot:'m',name:'돼지 뒷다리 고추장 볶음',P:'pork',C:'rice',fixed:{cabbage:120,onion:60,gochu:15},tags:['pork'],cook:true,t:15,
+   steps:['뒷다리살을 얇게 썰어 고추장, 간장 1작은술, 다진 마늘에 10분 재웁니다. 설탕은 넣지 않습니다.','기름 없이 달군 코팅 팬에 고기를 먼저 3분 볶습니다.','양파와 양배추를 넣고 3분 더 볶아 밥과 먹습니다.']},
+  {id:'porksoy',slot:'m',name:'돼지 뒷다리 간장 불고기',P:'pork',C:'rice',fixed:{onion:60,cabbage:150},tags:['pork'],cook:true,t:15,
+   steps:['뒷다리살을 얇게 썰어 간장 2작은술, 다진 마늘, 후추에 10분 재웁니다.','코팅 팬에 고기와 양파를 넣고 중불에서 5분 볶습니다.','양배추는 채 썰어 생으로 곁들이거나 3분 쪄서 쌈으로 먹습니다.']},
+  {id:'tofusteak',slot:'m',name:'두부 스테이크와 현미밥',P:'tofu',C:'rice',F:'olive',fixed:{egg:50,salad:80,mushroom:80},tags:['egg'],cook:true,t:12,
+   steps:['두부를 2cm 두께로 썰어 키친타월로 물기를 빼고 소금을 뿌립니다.','팬에 올리브유를 두르고 두부를 앞뒤로 3분씩 노릇하게 굽습니다.','같은 팬에 버섯을 볶고 계란프라이를 부쳐 밥, 샐러드와 담습니다. 간장 1작은술을 뿌립니다.']},
+  {id:'chicksoba',slot:'m',name:'닭가슴살 메밀국수',P:'chicken',C:'soba',fixed:{salad:60,egg:50},tags:['egg','gluten'],cook:true,t:12,
+   steps:['끓는 물에 메밀면을 포장지에 적힌 시간만큼 삶아 찬물에 헹굽니다.','간장 1큰술, 식초 1큰술, 물 3큰술, 고추냉이 약간을 섞어 양념을 만듭니다.','면에 채소, 찢은 닭가슴살, 삶은 계란을 올리고 양념을 끼얹습니다.']},
+  {id:'chickpasta',slot:'m',name:'닭가슴살 토마토 통밀 파스타',P:'chicken',C:'pasta',F:'olive',fixed:{tomato:150,mushroom:80,onion:40},tags:['gluten'],cook:true,t:15,
+   steps:['소금 넣은 끓는 물에 파스타를 포장지 시간보다 1분 짧게 삶습니다. 면수 반 컵을 남깁니다.','팬에 올리브유를 두르고 양파, 버섯, 반 가른 방울토마토를 토마토가 무를 때까지 볶습니다.','닭가슴살과 면, 면수를 넣고 1분 졸여 소금, 후추로 간합니다.'],
+   tip:'시판 토마토소스를 쓰면 당이 들어가니 방울토마토를 으깨서 씁니다.'},
+  {id:'shrimppasta',slot:'m',name:'새우 올리브유 통밀 파스타',P:'shrimp',C:'pasta',F:'olive',fixed:{broccoli:100,mushroom:60},tags:['shellfish','gluten'],cook:true,t:15,
+   steps:['파스타를 삶고 면수 반 컵을 남깁니다. 마지막 1분에 브로콜리를 함께 넣습니다.','팬에 올리브유와 편 썬 마늘을 약불에서 볶다가 새우와 버섯을 넣어 2분 볶습니다.','면과 브로콜리, 면수를 넣고 섞어 소금, 후추로 간합니다.']},
+  {id:'beefsalad',slot:'m',name:'소고기 구이 샐러드와 감자',P:'beef',C:'potato',F:'olive',fixed:{salad:120,tomato:100},tags:['beef'],cook:true,t:12,
+   steps:['감자를 전자레인지에 6~7분 돌립니다.','우둔살에 소금, 후추를 뿌려 센불 팬에서 앞뒤로 1분 30초씩 굽고 얇게 썹니다.','채소 위에 고기를 올리고 올리브유와 식초 1큰술을 뿌립니다.']},
+  // 간식
+  {id:'s_yogurt',slot:'s',name:'그릭요거트와 블루베리',fixed:{yogurt:150,blueberry:80},tags:['dairy']},
+  {id:'s_yogapple',slot:'s',name:'그릭요거트와 사과',fixed:{yogurt:150,apple:100},tags:['dairy']},
+  {id:'s_egg',slot:'s',name:'계란 2개와 방울토마토',fixed:{egg:100,tomato:150},tags:['egg']},
+  {id:'s_eggsweet',slot:'s',name:'계란 1개와 고구마',fixed:{egg:50,sweet:100},tags:['egg']},
+  {id:'s_whey',slot:'s',name:'프로틴 쉐이크와 바나나',fixed:{whey:30,banana:100},tags:['whey','dairy']},
+  {id:'s_soy',slot:'s',name:'무가당 두유와 바나나',fixed:{soymilk:200,banana:100},tags:[]},
+  {id:'s_banana',slot:'s',name:'바나나와 아몬드',fixed:{banana:120,almond:15},tags:[]},
+  {id:'s_apple',slot:'s',name:'사과와 아몬드',fixed:{apple:150,almond:15},tags:[]}
+];
+const MEAL_BY_ID=Object.fromEntries(MEALS.map(m=>[m.id,m]));
+const SLOT_NAME={b:'아침',l:'점심',d:'저녁',s:'간식'};
+const MODES={'3s':['b','l','d','s'],'3':['b','l','d'],'2s':['l','d','s']};
+
+// ───── 목표 계산 (Mifflin-St Jeor) ─────
+function calcTargets(s){
+  const bmr=10*s.w+6.25*s.h-5*s.age+(s.sex==='m'?5:-161);
+  const tdee=bmr*s.act;
+  let deficit=s.rate*7700/7;
+  const cap=tdee*0.25, floor=s.sex==='m'?1500:1200;
+  let capped=false,floored=false;
+  if(deficit>cap){deficit=cap;capped=true;}
+  let k=tdee-deficit+(s.adj||0);
+  if(k<floor&&(s.rate>0||s.adj<0)){k=Math.min(floor,tdee);floored=true;}
+  const hm=s.h/100, bmi=s.w/(hm*hm);
+  const ref=Math.min(s.w,25*hm*hm);            // 과체중이면 BMI 25 체중 기준
+  const p=Math.round((s.pf||1.6)*ref);
+  let f=Math.max(k*0.25/9,0.6*ref);
+  let c=(k-p*4-f*9)/4;
+  if(c<100){f=Math.max(k*0.2/9,0.5*ref);c=(k-p*4-f*9)/4;}
+  const real=tdee-k, perWeek=real*7/7700;
+  const weeks=(s.goal&&s.goal<s.w&&perWeek>0.02)?(s.w-s.goal)/perWeek:null;
+  return {bmr:Math.round(bmr),tdee:Math.round(tdee),k:Math.round(k),p,f:Math.round(f),c:Math.round(c),
+    fi:25,vf:400,bmi,goalBmi:s.goal?s.goal/(hm*hm):null,floor,
+    deficit:Math.round(real),perWeek,weeks,capped,floored};
+}
+
+function sumItems(it){
+  const t={k:0,p:0,c:0,f:0,fi:0,vf:0};
+  for(const id in it){const F=FOODS[id],g=it[id]/100;t.k+=F.k*g;t.p+=F.p*g;t.c+=F.c*g;t.f+=F.f*g;t.fi+=F.fi*g;if(F.g)t.vf+=it[id];}
+  return t;
+}
+function fit(F,g){
+  if(!isFinite(g))g=F.min;
+  return Math.min(F.max,Math.max(F.min,Math.round(g/F.step)*F.step));
+}
+function buildMeal(t,tg){
+  const it={...(t.fixed||{})};
+  if(!t.P)return it;
+  let fx=sumItems(it);
+  const P=FOODS[t.P],C=FOODS[t.C];
+  const rp=Math.max(0,tg.p-fx.p), rc=Math.max(0,tg.c-fx.c);
+  const det=P.p*C.c-C.p*P.c;
+  it[t.P]=fit(P,(rp*C.c-C.p*rc)/det*100);
+  it[t.C]=fit(C,(P.p*rc-P.c*rp)/det*100);
+  if(t.F){
+    fx=sumItems(it);
+    const F=FOODS[t.F], z=fit(F,(tg.f-fx.f)/F.f*100);
+    if(z>0)it[t.F]=z;
+  }
+  return it;
+}
+function dayTotal(meals){
+  const t={k:0,p:0,c:0,f:0,fi:0,vf:0};
+  for(const m of meals){const s=sumItems(m.items);for(const x in t)t[x]+=s[x];}
+  return t;
+}
+// set: {b,l,d,s} 끼니 틀 id. T: 하루 목표.
+function buildDay(set,T,mode){
+  const slots=MODES[mode], meals=[];
+  let rest={k:T.k,p:T.p,c:T.c,f:T.f};
+  if(slots.includes('s')){
+    const t=MEAL_BY_ID[set.s], it=buildMeal(t,rest), s=sumItems(it);
+    for(const x in rest)rest[x]-=s[x];
+    meals.push({slot:'s',t,items:it});
+  }
+  const share=slots.includes('b')?{b:.28,l:.36,d:.36}:{l:.5,d:.5};
+  for(const sl of ['b','l','d']){
+    if(!slots.includes(sl))continue;
+    const t=MEAL_BY_ID[set[sl]], w=share[sl];
+    meals.push({slot:sl,t,items:buildMeal(t,{k:rest.k*w,p:rest.p*w,c:rest.c*w,f:rest.f*w})});
+  }
+  const order=['l','d','b'].map(sl=>meals.find(m=>m.slot===sl)).filter(Boolean);
+  // 단백질 맞추기
+  for(let i=0;i<14;i++){
+    const tot=dayTotal(meals); let done=true;
+    if(tot.p<T.p-6){
+      for(let j=0;j<order.length;j++){const m=order[(i+j)%order.length],F=FOODS[m.t.P];
+        if(m.items[m.t.P]+F.step<=F.max){m.items[m.t.P]+=F.step;done=false;break;}}
+    }else if(tot.p>T.p+10){
+      for(let j=0;j<order.length;j++){const m=order[(i+j)%order.length],F=FOODS[m.t.P];
+        if(m.items[m.t.P]-F.step>=F.min){m.items[m.t.P]-=F.step;done=false;break;}}
+    }
+    if(done)break;
+  }
+  // 열량은 탄수화물 재료로 맞추기
+  for(let i=0;i<80;i++){
+    const diff=T.k-dayTotal(meals).k; let done=true;
+    for(let j=0;j<order.length;j++){
+      const m=order[(i+j)%order.length],F=FOODS[m.t.C],sk=F.k*F.step/100;
+      if(Math.abs(diff)<=sk*0.6)continue;
+      const next=m.items[m.t.C]+(diff>0?F.step:-F.step);
+      if(next>=F.min&&next<=F.max){m.items[m.t.C]=next;done=false;break;}
+    }
+    if(done)break;
+  }
+  // 그래도 넘치면(저열량 목표): 더하는 지방을 먼저 빼고, 탄수화물 재료를 최소량 아래로 줄인다
+  for(let i=0;i<80;i++){
+    const over=dayTotal(meals).k-T.k; if(over<=T.k*0.02)break;
+    let done=true;
+    for(let j=0;j<order.length&&done;j++){
+      const m=order[(i+j)%order.length];
+      if(m.t.F&&m.items[m.t.F]>0){m.items[m.t.F]-=FOODS[m.t.F].step;if(m.items[m.t.F]<=0)delete m.items[m.t.F];done=false;}
+    }
+    for(let j=0;j<order.length&&done;j++){
+      const m=order[(i+j)%order.length],F=FOODS[m.t.C];
+      if(m.items[m.t.C]>0&&F.k*F.step/100<=over*1.5){m.items[m.t.C]-=F.step;if(m.items[m.t.C]<=0)delete m.items[m.t.C];done=false;}
+    }
+    if(done)break;
+  }
+  const seq=['b','l','d','s'];
+  meals.sort((a,b)=>seq.indexOf(a.slot)-seq.indexOf(b.slot));
+  return {meals,total:dayTotal(meals)};
+}
+
+function eligible(slot,s){
+  const kind=(slot==='l'||slot==='d')?'m':slot;
+  return MEALS.filter(m=>m.slot===kind&&!(m.cook&&s.cook==='easy')&&!m.tags.some(t=>s.ex.includes(t)));
+}
+function resolveSets(s){
+  const out=[];
+  for(let i=0;i<s.nsets;i++){
+    const saved=(s.sets&&s.sets[i])||{}, set={};
+    const eb=eligible('b',s),em=eligible('l',s),es=eligible('s',s);
+    const pick=(list,id,def)=>list.some(m=>m.id===id)?id:list[def%list.length].id;
+    set.b=pick(eb,saved.b,i); set.s=pick(es,saved.s,i);
+    set.l=pick(em,saved.l,2*i); set.d=pick(em,saved.d,2*i+1);
+    out.push(set);
+  }
+  return out;
+}
+function randomSet(s){
+  const one=(slot,not)=>{let l=eligible(slot,s).filter(m=>m.id!==not);if(!l.length)l=eligible(slot,s);return l[Math.floor(Math.random()*l.length)].id;};
+  const set={b:one('b'),s:one('s'),l:one('l')};
+  set.d=one('d',set.l);
+  return set;
+}
+function weekItems(s,T){
+  const sets=resolveSets(s), days=sets.map(x=>buildDay(x,T,s.mode)), sum={};
+  for(let d=0;d<7;d++)for(const m of days[d%sets.length].meals)for(const id in m.items)sum[id]=(sum[id]||0)+m.items[id];
+  return sum;
+}
+// 체중 기록의 최근 추세 (kg/주, 음수가 감량). 2주 이상, 4회 이상 기록이 있어야 계산.
+function trend(log){
+  if(!log||log.length<4)return null;
+  const day=d=>Date.parse(d+'T00:00:00Z')/864e5;
+  const last=day(log[log.length-1].d), pts=log.filter(e=>last-day(e.d)<=28).map(e=>[day(e.d),e.w]);
+  if(pts.length<4||pts[pts.length-1][0]-pts[0][0]<13)return null;
+  const n=pts.length, mx=pts.reduce((a,p)=>a+p[0],0)/n, my=pts.reduce((a,p)=>a+p[1],0)/n;
+  let sxy=0,sxx=0; for(const p of pts){sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)**2;}
+  return {perWeek:sxy/sxx*7,days:pts[n-1][0]-pts[0][0],n,avg:my};
+}
+
+// ───── 구매 정보. price는 100g당 원(가격 파일이 없을 때 쓰는 기본값), pack은 구매 단위 g ─────
+const STORES={
+  naver:{n:'네이버 가격비교',u:'https://search.shopping.naver.com/search/all?query='},
+  danawa:{n:'다나와',u:'https://search.danawa.com/dsearch.php?query='},
+  coupang:{n:'쿠팡',u:'https://www.coupang.com/np/search?q='},
+  kurly:{n:'마켓컬리',u:'https://www.kurly.com/search?sword='},
+  ssg:{n:'이마트몰(SSG)',u:'https://www.ssg.com/search.ssg?query='}
+};
+const SHOP={
+  chicken:{easy:{buy:'조리된 닭가슴살 100g 낱개팩 30개',pack:3000,price:1500,store:'naver',q:'닭가슴살 100g 30팩',why:'브랜드별 차이가 큽니다. 30팩 이상 묶음이 팩당 값이 낮고, 나트륨이 팩당 300mg 이하인 저염 제품을 고릅니다.'},
+           cook:{buy:'생 닭가슴살 냉동(IQF) 2kg',pack:2000,price:900,store:'coupang',q:'냉동 닭가슴살 IQF 2kg',why:'직접 익히면 조리팩의 60% 값이고 나트륨도 거의 없습니다. 낱개 급속냉동(IQF)이라 필요한 만큼만 꺼내 씁니다.'}},
+  pork:{buy:'돼지 뒷다리살 500g~1kg',pack:1000,price:1300,store:'ssg',q:'돼지 뒷다리살 1kg',why:'삼겹살의 절반 값에 지방이 적습니다. 행사 때 사서 한 끼씩 냉동합니다.'},
+  beef:{buy:'소고기 우둔·홍두깨살 500g',pack:500,price:3000,store:'ssg',q:'소고기 우둔살',why:'소고기 중 지방이 가장 적고 싼 부위입니다. 수입산이 한우의 절반 값입니다.'},
+  fish:{buy:'냉동 흰살생선 필렛(틸라피아·동태) 1kg',pack:1000,price:2000,store:'coupang',q:'냉동 틸라피아 필렛',why:'순살 냉동 필렛이 손질이 필요 없습니다.'},
+  shrimp:{buy:'냉동 새우살(칵테일새우) 1kg',pack:1000,price:1800,store:'coupang',q:'냉동 새우살 1kg',why:'익혀서 얼린 자숙 새우살이 해동만 하면 돼서 편합니다. 얼음막을 뺀 실중량을 확인합니다.'},
+  tuna:{buy:'참치캔 150g 묶음 또는 대용량',pack:1500,price:1100,store:'naver',q:'동원참치 라이트스탠다드 150g',why:'묶음이 낱개보다 쌉니다. 기름을 따라내면 열량이 3분의 1쯤 줄어듭니다.'},
+  tofu:{buy:'두부 300g',pack:300,price:500,store:'ssg',q:'두부 300g',why:'수입콩 두부가 가장 쌉니다. 유통기한이 짧으니 주 1회 장볼 때 삽니다.'},
+  egg:{easy:{buy:'구운란 30구',pack:1500,price:600,store:'naver',q:'구운란 30구',why:'불을 쓰지 않을 때 편합니다. 100g은 약 2개입니다.'},
+       cook:{buy:'계란 대란 30구',pack:1500,price:560,store:'ssg',q:'계란 대란 30구',why:'한 판 단위가 가장 쌉니다. 100g은 약 2개입니다.'}},
+  yogurt:{buy:'무가당 그릭요거트 800g',pack:800,price:800,store:'coupang',q:'그릭요거트 무가당 800g',why:'대용량이 100g당 값이 낮습니다. 당류가 100g당 5g 이하인 무가당 제품을 고릅니다.'},
+  whey:{buy:'유청단백(WPC) 1~2kg',pack:1000,price:3500,store:'naver',q:'WPC 프로틴 1kg',why:'대용량 무맛 제품이 가장 쌉니다. 한 스쿱은 약 30g입니다.'},
+  rice:{easy:{buy:'즉석 현미밥 210g 24개',pack:5040,price:590,store:'naver',q:'현미밥 210g 24개',why:'24개 박스가 낱개의 절반 값입니다.'},
+        cook:{buy:'현미 4kg(지은 밥 약 9kg)',pack:9000,price:150,store:'naver',q:'현미 4kg',why:'직접 지으면 즉석밥의 3분의 1 값입니다. 한 번에 지어 한 끼씩 냉동합니다.'}},
+  sweet:{buy:'고구마 3~5kg 박스(한입 크기)',pack:3000,price:330,store:'naver',q:'고구마 3kg',why:'산지 직송 박스가 마트 낱개보다 쌉니다. 한입 크기가 가장 싸고 전자레인지에 익히기 쉽습니다.'},
+  oat:{buy:'퀵오츠 1kg',pack:1000,price:620,store:'coupang',q:'퀵오트밀 1kg',why:'무가당 퀵오츠 대용량을 삽니다. 맛이 첨가된 제품은 당이 많고 비쌉니다.'},
+  bread:{buy:'통밀식빵 1봉(420~750g)',pack:420,price:600,store:'ssg',q:'통밀식빵',why:'원재료에 통밀이 먼저 적힌 제품을 고릅니다. 남으면 두 장씩 냉동합니다.'},
+  tortilla:{buy:'통밀 또띠아 8인치 10장',pack:450,price:1000,store:'naver',q:'통밀 또띠아',why:'냉동 보관하면 한 달 넘게 씁니다.'},
+  soba:{buy:'메밀면 건면 400g~1kg',pack:800,price:500,store:'naver',q:'메밀면',why:'메밀 함량이 높은 건면을 고릅니다. 양념이 든 세트 제품은 피합니다.'},
+  pasta:{buy:'통밀 스파게티 450~500g',pack:500,price:600,store:'ssg',q:'통밀 스파게티',why:'노브랜드 같은 자체 브랜드가 가장 쌉니다.'},
+  potato:{buy:'감자 3~5kg 박스',pack:3000,price:250,store:'naver',q:'감자 3kg',why:'박스 단위가 쌉니다. 서늘하고 어두운 곳에 두면 한 달 갑니다.'},
+  pumpkin:{buy:'미니 단호박 3~5kg',pack:3000,price:400,store:'naver',q:'미니 단호박 3kg',why:'미니 단호박이 전자레인지에 통째로 익히기 좋습니다.'},
+  banana:{buy:'바나나 1송이(약 1.2kg)',pack:800,price:500,store:'ssg',q:'바나나 1송이',why:'온라인보다 마트나 동네 과일가게가 쌉니다. 익으면 껍질을 벗겨 냉동합니다.'},
+  apple:{buy:'가정용 사과 3kg',pack:3000,price:400,store:'naver',q:'사과 3kg 가정용',why:'흠집 있는 가정용이 선물용의 절반 값입니다.'},
+  blueberry:{buy:'냉동 블루베리 1kg',pack:1000,price:850,store:'coupang',q:'냉동 블루베리 1kg',why:'생과의 3분의 1 값이고 영양 차이는 거의 없습니다.'},
+  cabbage:{buy:'양배추 1통(약 1.5kg)',pack:1500,price:220,store:'ssg',q:'양배추 1통',why:'채소 중 100g당 값이 가장 싸고 2주 넘게 보관됩니다.'},
+  broccoli:{buy:'냉동 브로콜리 1kg',pack:1000,price:420,store:'coupang',q:'냉동 브로콜리 1kg',why:'손질이 끝나 있고 상하지 않습니다.'},
+  tomato:{buy:'방울토마토 1kg',pack:1000,price:750,store:'kurly',q:'방울토마토 1kg',why:'철에 따라 값 차이가 큽니다. 스테비아 토마토는 감미료가 들어가니 일반 제품을 고릅니다.'},
+  salad:{buy:'샐러드 채소 믹스 500g~1kg',pack:500,price:1200,store:'kurly',q:'샐러드 채소 믹스',why:'채소 중 가장 비싼 편입니다. 양배추로 바꾸면 5분의 1 값입니다. 4~5일치만 삽니다.'},
+  mushroom:{buy:'새송이버섯 1봉 또는 2kg 벌크',pack:400,price:500,store:'ssg',q:'새송이버섯',why:'못난이 벌크가 쌉니다. 찢어서 냉동해도 됩니다.'},
+  onion:{buy:'양파 3kg',pack:3000,price:200,store:'ssg',q:'양파 3kg',why:'망 단위가 쌉니다.'},
+  soymilk:{buy:'무가당 두유 950ml',pack:950,price:240,store:'naver',q:'무가당 두유 950ml',why:'큰 팩이 190ml 낱개의 5분의 1 값입니다. 당류 2g 이하 제품을 고릅니다.'},
+  gochu:{buy:'고추장 500g',pack:500,price:700,store:'ssg',q:'고추장 500g',why:'한 번에 10~15g만 써서 한 통이면 몇 달 씁니다.'},
+  olive:{buy:'엑스트라버진 올리브유 1L',pack:900,price:1450,store:'naver',q:'엑스트라버진 올리브유 1L',why:'하루 10g 안팎이라 한 병으로 석 달을 씁니다.'},
+  almond:{buy:'구운 아몬드(무염) 1kg',pack:1000,price:1650,store:'naver',q:'구운 아몬드 1kg',why:'대용량 무염 제품을 사서 밀폐 보관합니다.'}
+};
+function shopInfo(id,cook){const s=SHOP[id];return s.buy?s:s[cook];}
+function priceKey(id,cook){return SHOP[id].buy?id:id+':'+cook;}
+
+if(typeof module!=='undefined')module.exports={FOODS,MEALS,SHOP,calcTargets,buildDay,buildMeal,sumItems,resolveSets,randomSet,weekItems,shopInfo,priceKey,eligible,trend};
+</script>
+
+<script id="ui">
+const KEY='dietboard.v1';
+const DEF={sex:'m',age:35,h:175,w:80,goal:72,act:1.375,rate:0.5,pf:1.6,adj:0,mode:'3s',cook:'easy',ex:[],nsets:2,sets:[],prices:{},log:[],tab:'menu',cur:0,mine:false};
+let S={...DEF};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+if(!Array.isArray(S.log))S.log=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let LIVE=null, liveMsg='';
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const r=n=>Math.round(n);
+const DAYS=['월','화','수','목','금','토','일'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+function amt(id,g){
+  const F=FOODS[id];
+  if(F.piece){const n=g/F.piece[0];return (Math.round(n*10)/10)+F.piece[1];}
+  if(F.ml)return g+'ml';
+  if(id==='olive')return g+'g (약 '+g/5+'작은술)';
+  if(id==='whey')return g+'g'+(g===30?' (1스쿱)':'');
+  return g+'g';
+}
+function bigAmt(id,g){
+  const F=FOODS[id];
+  if(F.piece)return Math.ceil(g/F.piece[0])+F.piece[1];
+  const u=F.ml?['L','ml']:['kg','g'];
+  return g>=1000?(g/1000).toFixed(1).replace('.0','')+u[0]:g+u[1];
+}
+
+async function loadLive(manual){
+  try{
+    const res=await fetch('prices.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error(res.status);
+    const j=await res.json();
+    const changed=!LIVE||LIVE.updated!==j.updated;
+    LIVE=j;
+    if(manual)liveMsg=changed?'새 가격을 불러왔습니다.':'가격 파일이 마지막 수집 이후 바뀌지 않았습니다.';
+  }catch(e){
+    if(manual)liveMsg='가격 파일을 불러오지 못했습니다. 기본 가격으로 계산합니다.';
+  }
+  if(S.tab==='shop')render();
+}
+function priceOf(id){
+  const pk=priceKey(id,S.cook), info=shopInfo(id,S.cook), live=LIVE&&LIVE.items&&LIVE.items[pk];
+  if(S.prices[pk]!=null)return {pk,price:S.prices[pk],src:'mine',live};
+  if(live)return {pk,price:live.price,src:'live',live};
+  return {pk,price:info.price,src:'base',live:null};
+}
+
+function goalCard(T){
+  return `<section class="card">
+    <div class="goal">
+      <div><b>${won(T.k)}</b><span>하루 열량 kcal</span></div>
+      <div><b>${T.p}g</b><span>단백질</span></div>
+      <div><b>${T.c}g</b><span>탄수화물</span></div>
+      <div><b>${T.f}g</b><span>지방</span></div>
+    </div>
+    <p class="note">유지 열량 ${won(T.tdee)}kcal에서 하루 ${won(T.deficit)}kcal를 줄인 값입니다. 예상 감량 속도는 주 ${T.perWeek.toFixed(2)}kg입니다.${S.adj?` 체중 기록에 따라 ${S.adj>0?'+':''}${S.adj}kcal 조정했습니다.`:''}</p>
+    ${S.mine?'':'<p class="flag">지금은 예시 기준(남성 35세, 175cm, 80kg)으로 계산했습니다. <a href="#" data-go="me">내 기준 입력하기</a></p>'}
+  </section>`;
+}
+
+function viewMenu(){
+  const T=calcTargets(S), sets=resolveSets(S);
+  if(S.cur>=sets.length)S.cur=0;
+  const day=buildDay(sets[S.cur],T,S.mode), tot=day.total;
+  const setBtns=sets.map((_,i)=>{
+    const ds=DAYS.filter((_,d)=>d%sets.length===i).join('·');
+    return `<button class="set" data-set="${i}" aria-pressed="${i===S.cur}">${'ABC'[i]} 차림<small>${ds}</small></button>`;
+  }).join('');
+  const meals=day.meals.map(m=>{
+    const s=sumItems(m.items), el=eligible(m.slot,S);
+    const lis=Object.keys(m.items).map(id=>`<li><span>${FOODS[id].n}</span><i></i><span>${amt(id,m.items[id])}</span></li>`).join('');
+    const opts=el.map(x=>`<option value="${x.id}" ${x.id===m.t.id?'selected':''}>${x.name}${x.t?' · '+x.t+'분':''}</option>`).join('');
+    const recipe=m.t.steps?`<details><summary>만드는 방법 (${m.t.t}분)</summary>
+      <ol>${m.t.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${m.t.tip?`<p class="tip">${m.t.tip}</p>`:''}</details>`:'';
+    return `<div class="meal">
+      <div class="meal-head">
+        <div><div class="slot">${SLOT_NAME[m.slot]}</div><div class="meal-name">${m.t.name}</div></div>
+        <div class="meal-num">${r(s.k)}kcal · 단백질 ${r(s.p)}g</div>
+      </div>
+      <ul class="items">${lis}</ul>
+      ${recipe}
+      <label class="pick" for="pick_${m.slot}">메뉴 바꾸기<select id="pick_${m.slot}" data-pick="${m.slot}">${opts}</select></label>
+    </div>`;
+  }).join('');
+  const bar=(name,a,t,color,unit)=>{
+    const pct=Math.min(100,a/t*100);
+    return `<div class="bar"><span>${name}</span><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div><span>${won(a)} / ${won(t)}${unit}</span></div>`;
+  };
+  const nb=eligible('b',S).length, nm=eligible('l',S).length, ns=eligible('s',S).length;
+  return goalCard(T)+`
+  <section class="card">
+    <div class="row">
+      <label>끼니 구성<select id="mode">
+        <option value="3s">세 끼와 간식</option><option value="3">세 끼</option><option value="2s">두 끼와 간식</option></select></label>
+      <label>일주일 차림 수<select id="nsets">
+        <option value="1">1가지 (매일 같게)</option><option value="2">2가지 (번갈아)</option><option value="3">3가지</option></select></label>
+      <label>조리 방식<select id="cook">
+        <option value="easy">전자레인지만</option><option value="cook">불도 사용</option></select></label>
+    </div>
+    <div class="sets">${setBtns}<button class="btn ghost" data-shuffle="1">이 차림 무작위로 다시 짜기</button></div>
+    <p class="note">지금 조건에서 고를 수 있는 메뉴는 아침 ${nb}가지, 점심·저녁 ${nm}가지, 간식 ${ns}가지입니다.${S.cook==='easy'?' 조리 방식을 "불도 사용"으로 바꾸면 볶음·구이·면 요리가 추가됩니다.':''}</p>
+  </section>
+  <section class="card">${meals}</section>
+  <section class="card">
+    <h3>${'ABC'[S.cur]} 차림 하루 합계</h3>
+    <div class="bars">
+      ${bar('열량',tot.k,T.k,'var(--accent)','kcal')}
+      ${bar('단백질',tot.p,T.p,'var(--prot)','g')}
+      ${bar('탄수화물',tot.c,T.c,'var(--carb)','g')}
+      ${bar('지방',tot.f,T.f,'var(--fat)','g')}
+      ${bar('식이섬유',tot.fi,T.fi,'var(--mute)','g')}
+      ${bar('채소·과일',tot.vf,T.vf,'var(--mute)','g')}
+    </div>
+    ${tot.k<T.k*0.93?'<p class="flag">목표 열량이 높아 재료 양의 한도를 넘었습니다. 부족한 만큼 밥, 고구마, 견과를 더 드세요.</p>':''}
+    ${tot.vf<T.vf*0.75?'<p class="flag">채소·과일이 400g에 못 미칩니다. 끼니에 양배추나 브로콜리 100g을 더하면 열량은 30kcal쯤만 늘어납니다.</p>':''}
+    <p class="note">재료 양은 계량하기 쉬운 단위로 반올림해서 목표와 조금 차이가 납니다. 소금, 후추, 간장, 식초처럼 열량이 거의 없는 양념은 합계에 넣지 않았습니다.</p>
+  </section>`;
+}
+
+function viewMe(){
+  const T=calcTargets(S);
+  const warn=[];
+  if(T.floored)warn.push(`계산값이 최소 권장 열량보다 낮아 ${won(T.floor)}kcal로 올렸습니다. 이보다 낮추면 근육과 영양 손실이 커집니다.`);
+  if(T.capped)warn.push('선택한 속도는 유지 열량의 25%를 넘게 줄여야 해서, 25%까지만 줄였습니다.');
+  if(T.goalBmi&&T.goalBmi<18.5)warn.push(`목표 체중은 BMI ${T.goalBmi.toFixed(1)}로 저체중 범위입니다. 목표를 다시 잡는 편이 좋습니다.`);
+  const ex=[['dairy','유제품'],['egg','계란'],['fish','생선·참치'],['shellfish','새우'],['pork','돼지고기'],['beef','소고기'],['gluten','밀(빵·면)'],['whey','프로틴 파우더']]
+    .map(([v,n])=>`<label><input type="checkbox" data-ex="${v}" ${S.ex.includes(v)?'checked':''}>${n}</label>`).join('');
+  return `<section class="card">
+    <h2>내 기준</h2>
+    <div class="grid">
+      <label>성별<select id="sex"><option value="m">남성</option><option value="f">여성</option></select></label>
+      <label>나이<input type="number" id="age" min="18" max="90" value="${S.age}"></label>
+      <label>키 (cm)<input type="number" id="h" min="130" max="220" value="${S.h}"></label>
+      <label>현재 체중 (kg)<input type="number" id="w" min="35" max="250" step="0.1" value="${S.w}"></label>
+      <label>목표 체중 (kg)<input type="number" id="goal" min="35" max="250" step="0.1" value="${S.goal}"></label>
+      <label>활동량<select id="act">
+        <option value="1.2">거의 앉아서 생활</option><option value="1.375">가벼운 활동 (주 1~3회 운동)</option>
+        <option value="1.55">보통 (주 3~5회 운동)</option><option value="1.725">많음 (주 6~7회 운동)</option></select></label>
+      <label>감량 속도<select id="rate">
+        <option value="0">유지</option><option value="0.25">천천히 (주 0.25kg)</option>
+        <option value="0.5">보통 (주 0.5kg)</option><option value="0.75">빠르게 (주 0.75kg)</option></select></label>
+      <label>단백질 수준<select id="pf">
+        <option value="1.2">운동 안 함 (1kg당 1.2g)</option><option value="1.6">기본 (1kg당 1.6g)</option>
+        <option value="2">근력운동 병행 (1kg당 2.0g)</option></select></label>
+    </div>
+    <div><h3>먹지 않는 재료</h3></div>
+    <div class="checks">${ex}</div>
+  </section>
+  <section class="card">
+    <h2>계산 결과</h2>
+    <dl class="kv">
+      <dt>체질량지수 (BMI)</dt><dd>${T.bmi.toFixed(1)}</dd>
+      <dt>기초대사량</dt><dd>${won(T.bmr)} kcal</dd>
+      <dt>유지 열량</dt><dd>${won(T.tdee)} kcal</dd>
+      <dt>하루 목표 열량</dt><dd>${won(T.k)} kcal (하루 ${won(T.deficit)} kcal 줄임)</dd>
+      <dt>단백질 · 탄수화물 · 지방</dt><dd>${T.p}g · ${T.c}g · ${T.f}g</dd>
+      <dt>식이섬유 · 채소와 과일</dt><dd>${T.fi}g 이상 · ${T.vf}g 이상</dd>
+      ${T.weeks?`<dt>목표까지</dt><dd>약 ${Math.ceil(T.weeks)}주</dd>`:''}
+    </dl>
+    ${warn.map(w=>`<p class="flag">${w}</p>`).join('')}
+    <p class="note">추정값이므로 체중 기록 탭에 2주 이상 기록하면 실제 변화에 맞춰 열량을 조정해 드립니다. 당뇨, 신장 질환 등 지병이 있거나 임신·수유 중이면 의사나 영양사와 먼저 상의하세요.</p>
+  </section>`;
+}
+
+function viewShop(){
+  const T=calcTargets(S), sum=weekItems(S,T);
+  const ids=Object.keys(FOODS).filter(id=>sum[id]);
+  let total=0, nLive=0;
+  const rows=ids.map(id=>{
+    const info=shopInfo(id,S.cook), P=priceOf(id);
+    const cost=sum[id]/100*P.price; total+=cost; if(P.src==='live')nLive++;
+    const q=encodeURIComponent(info.q);
+    const weeks=info.pack/sum[id];
+    const lasts=weeks>=1?`한 번 사면 약 ${weeks>=10?r(weeks):weeks.toFixed(1).replace('.0','')}주`:`주 ${Math.ceil(sum[id]/info.pack)}개 필요`;
+    const links=[info.store,'danawa','naver','coupang'].filter((v,i,a)=>a.indexOf(v)===i)
+      .map(k=>`<a href="${STORES[k].u+q}" target="_blank" rel="noopener">${STORES[k].n}</a>`);
+    const pill={live:'<span class="pill live">조사가</span>',base:'<span class="pill base">기본값</span>',mine:'<span class="pill mine">직접 입력</span>'}[P.src];
+    const live=P.live?`<div class="live"><b>지금 싼 상품 (100g당)</b>${P.live.top.map(t=>`<span>${won(t.price)}원 · <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a></span>`).join('')}${P.live.stale?'<span>이번 수집에서 후보를 찾지 못해 지난 값을 보여줍니다.</span>':''}</div>`:'';
+    return `<div class="shop-item">
+      <div><b>${FOODS[id].n}</b>${pill}<br>${info.buy}</div>
+      <div class="amt">주 ${bigAmt(id,sum[id])}<br>약 ${won(cost)}원</div>
+      <div class="sub">${info.why} (${lasts})</div>
+      ${live}
+      <div class="act">${links.join('')}
+        <label for="pr_${id}">100g당 <input type="number" id="pr_${id}" data-price="${P.pk}" min="0" step="10" value="${P.price}">원</label></div>
+    </div>`;
+  }).join('');
+  const upd=LIVE?new Date(LIVE.updated).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}):null;
+  const nMine=Object.keys(S.prices).length;
+  return `<section class="card">
+    <h2>일주일 장보기</h2>
+    <div class="total">
+      <div><b>약 ${won(total)}원</b><span>일주일 식재료비</span></div>
+      <div><b>약 ${won(total/7)}원</b><span>하루</span></div>
+      <div><b>약 ${won(total*30/7)}원</b><span>한 달</span></div>
+    </div>
+    <div class="row">
+      <button class="btn" data-refresh="1">가격 새로고침</button>
+      ${nMine?`<button class="btn ghost" data-clearprices="1">직접 입력한 가격 ${nMine}개 지우기</button>`:''}
+    </div>
+    <p class="note">${upd?`${upd}에 다나와 가격비교에서 수집한 값입니다. ${ids.length}개 품목 중 ${nLive}개에 조사가를 썼습니다.`:'가격 파일이 없어 기본값으로 계산했습니다.'} ${esc(liveMsg)}</p>
+    <p class="note">기준가는 품목마다 가장 싼 상품 세 개 중 가운데 값입니다. 배송비는 빠져 있고, 묶음 수량에 따라 실제 결제 금액은 달라집니다.</p>
+  </section>
+  <section class="card"><div class="shop">${rows}</div></section>`;
+}
+
+function viewLog(){
+  const T=calcTargets(S), tr=trend(S.log);
+  let advice='<p class="note">2주 이상에 걸쳐 4번 넘게 기록하면 실제 감량 속도를 계산해 열량을 조정할지 알려 드립니다. 아침에 화장실을 다녀온 뒤 같은 조건으로 재면 정확합니다.</p>';
+  if(tr){
+    const loss=-tr.perWeek, target=T.perWeek;
+    let msg, btn='';
+    if(S.rate>0&&loss<target*0.5){
+      msg=`최근 ${r(tr.days)}일 동안 주 ${loss.toFixed(2)}kg씩 변했습니다. 목표(주 ${target.toFixed(2)}kg)의 절반에 못 미칩니다.`;
+      btn=T.k-100>=T.floor?'<button class="btn" data-adj="-100">하루 100kcal 줄이기</button>':'<p class="flag">이미 최소 권장 열량이라 더 줄이지 않습니다. 걷기 같은 활동량을 늘려 보세요.</p>';
+    }else if(loss>Math.max(tr.avg*0.01,target*1.5)){
+      msg=`최근 ${r(tr.days)}일 동안 주 ${loss.toFixed(2)}kg씩 빠졌습니다. 너무 빠르면 근육이 함께 빠집니다.`;
+      btn='<button class="btn" data-adj="100">하루 100kcal 늘리기</button>';
+    }else{
+      msg=`최근 ${r(tr.days)}일 동안 주 ${loss.toFixed(2)}kg씩 변했습니다. 계획대로 가고 있으니 지금 열량을 유지하세요.`;
+    }
+    advice=`<p class="note" style="color:var(--ink)">${msg}</p>${btn}`;
+  }
+  let chart='';
+  if(S.log.length>=2){
+    const ws=S.log.map(e=>e.w), lo=Math.min(...ws,S.goal||ws[0])-0.5, hi=Math.max(...ws)+0.5;
+    const t0=Date.parse(S.log[0].d), t1=Date.parse(S.log[S.log.length-1].d)||t0+1;
+    const X=d=>30+(Date.parse(d)-t0)/Math.max(1,t1-t0)*560, Y=w=>10+(hi-w)/(hi-lo)*90;
+    const pts=S.log.map(e=>X(e.d).toFixed(1)+','+Y(e.w).toFixed(1)).join(' ');
+    const last=S.log[S.log.length-1];
+    chart=`<svg class="spark" viewBox="0 0 600 120" role="img" aria-label="체중 변화 그래프">
+      ${S.goal&&S.goal>=lo?`<line x1="30" x2="590" y1="${Y(S.goal)}" y2="${Y(S.goal)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="590" y="${Y(S.goal)-4}" text-anchor="end" font-size="11" fill="var(--mute)">목표 ${S.goal}kg</text>`:''}
+      <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="${X(last.d)}" cy="${Y(last.w)}" r="4" fill="var(--accent)"/>
+      <text x="30" y="116" font-size="11" fill="var(--mute)">${S.log[0].d.slice(5)} · ${S.log[0].w}kg</text>
+      <text x="590" y="116" text-anchor="end" font-size="11" fill="var(--mute)">${last.d.slice(5)} · ${last.w}kg</text>
+    </svg>`;
+  }
+  const list=S.log.slice().reverse().slice(0,30).map(e=>`<li><span>${e.d}</span><span>${e.w.toFixed(1)}kg <button data-dellog="${e.d}" aria-label="${e.d} 기록 지우기">지우기</button></span></li>`).join('');
+  return `<section class="card">
+    <h2>체중 기록</h2>
+    <div class="row">
+      <label>날짜<input type="date" id="logd" value="${today()}"></label>
+      <label>체중 (kg)<input type="number" id="logw" min="35" max="250" step="0.1" value="${S.log.length?S.log[S.log.length-1].w:S.w}"></label>
+      <button class="btn" data-addlog="1">기록하기</button>
+    </div>
+    ${chart}
+    ${advice}
+    ${S.adj?`<p class="note">지금까지 조정한 열량: ${S.adj>0?'+':''}${S.adj}kcal <button class="btn ghost" data-adj="reset">조정 되돌리기</button></p>`:''}
+  </section>
+  ${list?`<section class="card"><h3>기록 ${S.log.length}개</h3><ul class="log">${list}</ul>
+    <p class="note">기록은 이 기기의 브라우저에만 저장됩니다. 가장 최근 기록이 현재 체중으로 쓰여 목표 열량이 다시 계산됩니다.</p></section>`:''}`;
+}
+
+function viewGuide(){
+  return `<section class="card guide">
+    <h2>식단을 짜는 원칙</h2>
+    <ul>
+      <li>열량은 유지 열량보다 15~25% 적게 먹습니다. 더 줄이면 근육이 빠지고 오래 버티기 어렵습니다.</li>
+      <li>단백질을 먼저 채웁니다. 감량 중에는 체중 1kg당 1.3g 이상에서 근육이 덜 빠졌고, 근력운동을 하면 더 높게 잡습니다. 세 끼에 나눠 먹습니다.</li>
+      <li>탄수화물은 현미, 고구마, 오트밀, 통밀처럼 식이섬유가 많은 것으로 고릅니다. 채소와 과일은 하루 400g 이상 먹습니다.</li>
+      <li>지방은 열량의 20~30%를 올리브유, 견과, 계란, 생선으로 채웁니다.</li>
+      <li>나트륨은 하루 2,300mg이 기준입니다. 조리된 닭가슴살은 팩당 300~860mg까지 차이가 나니 라벨을 보고 고르고, 국물과 양념장을 줄입니다.</li>
+      <li>같은 메뉴를 반복하는 편이 지키기 쉽습니다. 두세 가지 차림을 돌리고, 일주일에 한두 끼는 자유롭게 먹습니다.</li>
+      <li>체중은 하루하루가 아니라 추세로 봅니다. 2주 동안 변화가 없으면 하루 100kcal를 줄이고, 주 1% 넘게 빠지면 늘립니다.</li>
+    </ul>
+  </section>
+  <section class="card guide">
+    <h2>어디서 무엇을 살까</h2>
+    <dl>
+      <dt>닭가슴살은 30팩 이상 묶음</dt><dd>조리팩은 브랜드에 따라 팩당 1,200원에서 2,200원까지 차이가 납니다. 직접 익힐 수 있으면 생 냉동(IQF) 2kg이 조리팩의 60% 값입니다.</dd>
+      <dt>계란, 두부, 돼지 뒷다리는 마트</dt><dd>자체 브랜드와 주간 행사가 쌉니다. 유통기한이 짧아 주 1회 장볼 때 함께 삽니다.</dd>
+      <dt>냉동 채소와 과일, 오트밀, 즉석밥은 대용량 배송</dt><dd>무겁고 오래 두는 품목은 1kg 단위나 박스로 삽니다. 브로콜리와 블루베리는 냉동이 생것보다 싸고 버리는 양이 없습니다.</dd>
+      <dt>고구마, 감자, 사과, 현미는 산지 직송</dt><dd>가격비교에서 3~5kg 박스를 고릅니다. 못난이, 한입 크기, 가정용이 더 쌉니다.</dd>
+      <dt>샐러드와 방울토마토는 조금씩</dt><dd>4~5일치만 삽니다. 비쌀 때는 양배추로 바꾸면 채소값이 크게 줄어듭니다.</dd>
+    </dl>
+  </section>
+  <section class="card guide">
+    <h2>싸게 사는 요령</h2>
+    <ul>
+      <li>포장 가격이 아니라 100g당 가격으로 비교합니다. 장보기 탭이 품목마다 지금 가장 싼 상품 세 개를 보여줍니다.</li>
+      <li>사는 곳을 두세 군데로 줄여 무료배송 기준을 채웁니다. 냉동과 건식품은 한 달에 한 번, 신선식품은 일주일에 한 번이면 충분합니다.</li>
+      <li>소포장, 맛 첨가, 다이어트 전용 표시가 붙은 제품은 같은 재료보다 두세 배 비쌉니다.</li>
+      <li>밥과 고기는 한 번에 익혀 한 끼씩 냉동해 두면 값도 싸고 양 조절도 쉽습니다.</li>
+    </ul>
+  </section>
+  <section class="card guide">
+    <h2>근거와 한계</h2>
+    <ul>
+      <li>기초대사량은 Mifflin-St Jeor 식으로 추정합니다. 사람에 따라 10% 안팎 차이가 나므로 체중 기록으로 보정합니다.</li>
+      <li>단백질 기준은 과체중·비만 성인의 감량 연구를 모은 2024년 메타분석(<a href="https://pubmed.ncbi.nlm.nih.gov/39002131/" target="_blank" rel="noopener">PubMed 39002131</a>)과, 근력운동을 하는 사람의 감량기 단백질 필요량 검토(<a href="https://pubmed.ncbi.nlm.nih.gov/24092765/" target="_blank" rel="noopener">PubMed 24092765</a>)를 따랐습니다. 과체중이면 BMI 25에 해당하는 체중으로 계산합니다.</li>
+      <li>나트륨 2,300mg은 2020 한국인 영양소 섭취기준의 만성질환 위험감소 섭취량입니다. 채소·과일 400g은 세계보건기구 권고입니다.</li>
+      <li>영양 성분은 포장 식품(즉석 현미밥, 그릭요거트, 두부, 오트밀, 통밀식빵, 또띠아, 면류)은 제품 라벨, 고기와 채소는 일반 식품성분표 값입니다. 참치캔은 기름을 따라낸 상태를 추정한 값입니다. 제품마다 다르니 라벨과 차이가 크면 양을 조절하세요.</li>
+      <li>이 앱은 건강한 성인을 위한 일반 정보입니다. 지병이 있거나 약을 복용 중이면 의사나 영양사와 상의하세요.</li>
+    </ul>
+  </section>`;
+}
+
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+  $('view').innerHTML=({menu:viewMenu,me:viewMe,shop:viewShop,log:viewLog,guide:viewGuide}[S.tab]||viewMenu)();
+  for(const id of ['mode','nsets','cook','sex','act','rate','pf']){const el=$(id);if(el)el.value=String(S[id]);}
+  save();
+}
+function go(tab){S.tab=tab;render();window.scrollTo(0,0);}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab);});
+$('view').addEventListener('click',e=>{
+  const t=e.target, d=t.dataset;
+  if(d.go){e.preventDefault();go(d.go);return;}
+  const sb=t.closest('[data-set]');
+  if(sb){S.cur=+sb.dataset.set;render();return;}
+  if(d.shuffle){const sets=resolveSets(S);sets[S.cur]=randomSet(S);S.sets=sets;render();return;}
+  if(d.refresh){liveMsg='불러오는 중입니다.';render();loadLive(true);return;}
+  if(d.clearprices){S.prices={};render();return;}
+  if(d.addlog){
+    const dt=$('logd').value, w=parseFloat($('logw').value);
+    if(!dt||!isFinite(w)||w<35||w>250)return;
+    S.log=S.log.filter(x=>x.d!==dt).concat({d:dt,w}).sort((a,b)=>a.d<b.d?-1:1);
+    S.w=S.log[S.log.length-1].w;S.mine=true;render();return;
+  }
+  if(d.dellog){S.log=S.log.filter(x=>x.d!==d.dellog);render();return;}
+  if(d.adj){S.adj=d.adj==='reset'?0:(S.adj||0)+(+d.adj);render();return;}
+});
+$('view').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.ex){
+    S.ex=t.checked?[...S.ex,t.dataset.ex]:S.ex.filter(x=>x!==t.dataset.ex);
+  }else if(t.dataset.pick){
+    const sets=resolveSets(S);sets[S.cur][t.dataset.pick]=t.value;S.sets=sets;
+  }else if(t.dataset.price){
+    const v=parseFloat(t.value);
+    if(isFinite(v)&&v>=0)S.prices[t.dataset.price]=v;else delete S.prices[t.dataset.price];
+  }else if(['mode','cook','sex'].includes(t.id)){
+    S[t.id]=t.value; if(t.id==='sex')S.mine=true;
+  }else if(['nsets','act','rate','pf','age','h','w','goal'].includes(t.id)){
+    const v=parseFloat(t.value);
+    if(!isFinite(v)||v<0||(v===0&&t.id!=='rate')){render();return;}
+    S[t.id]=v; if(t.id!=='nsets')S.mine=true;
+  }else return;
+  render();
+});
+render();
+loadLive(false);
+</script>
+</body>
+</html>

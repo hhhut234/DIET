@@ -1,0 +1,33 @@
+name: 가격 수집
+
+# 매일 아침과 저녁에 다나와 가격비교에서 품목별 최저가 후보를 받아 prices.json 을 갱신한다.
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 매일 06:00 (한국 시간)
+    - cron: "0 9 * * *"    # 매일 18:00 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 가격 받기
+        run: node tools/collect-prices.js
+      - name: 바뀌었으면 저장
+        run: |
+          if git diff --quiet -- prices.json; then
+            echo "바뀐 가격 없음"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add prices.json
+            git commit -m "가격 갱신"
+            git push
+          fi
