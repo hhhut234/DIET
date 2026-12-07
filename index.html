@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c6b47">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>다이어트 메뉴판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +65,7 @@ input[type=number]{width:110px}
 .card>.btn{align-self:flex-start}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .grid input,.grid select{width:100%}
+textarea{font:12px/1.4 ui-monospace,Consolas,monospace;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical;word-break:break-all}
 .checks{display:flex;gap:8px 16px;flex-wrap:wrap}
 .checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
 .sets{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
@@ -169,6 +174,26 @@ const FOODS={
   onion:{n:'양파',k:40,p:1.1,c:9.3,f:0.1,fi:1.7,g:'veg'},
   soymilk:{n:'무가당 두유',k:50,p:4.7,c:2.1,f:2.6,fi:0.5,ml:true},
   gochu:{n:'고추장',k:210,p:5,c:45,f:1.5,fi:2},
+  salmon:{n:'연어 필렛',k:208,p:20,c:0,f:13,fi:0,step:50,min:100,max:250},
+  mackerel:{n:'고등어 순살',k:190,p:20,c:0,f:12,fi:0,step:50,min:100,max:250},
+  squid:{n:'손질 오징어',k:90,p:17,c:2,f:1.3,fi:0,step:50,min:100,max:300},
+  chickpea:{n:'삶은 병아리콩',k:164,p:8.9,c:27,f:2.6,fi:7.6,step:20,min:60,max:300},
+  ricepaper:{n:'라이스페이퍼',k:340,p:5,c:83,f:0.5,fi:1,step:8,min:24,max:104,piece:[8,'장']},
+  natto:{n:'낫토',k:200,p:17,c:12,f:10,fi:5},
+  sundubu:{n:'순두부',k:47,p:4.7,c:1.5,f:2.5,fi:0.3},
+  milk:{n:'저지방 우유',k:42,p:3.4,c:5,f:1,fi:0,ml:true},
+  spinach:{n:'시금치',k:23,p:2.9,c:3.6,f:0.4,fi:2.2,g:'veg'},
+  beansprout:{n:'콩나물',k:30,p:4,c:3,f:1,fi:1.5,g:'veg'},
+  zucchini:{n:'애호박',k:17,p:1.2,c:3.1,f:0.3,fi:1,g:'veg'},
+  cucumber:{n:'오이',k:15,p:0.7,c:3.6,f:0.1,fi:0.5,g:'veg'},
+  paprika:{n:'파프리카',k:31,p:1,c:6,f:0.3,fi:2.1,g:'veg'},
+  carrot:{n:'당근',k:41,p:0.9,c:9.6,f:0.2,fi:2.8,g:'veg'},
+  kimchi:{n:'배추김치',k:18,p:2,c:2.4,f:0.5,fi:3,g:'veg'},
+  curry:{n:'카레가루',k:370,p:8,c:60,f:10,fi:5},
+  doenjang:{n:'된장',k:180,p:12,c:15,f:6,fi:3},
+  pb:{n:'무가당 땅콩버터',k:600,p:25,c:20,f:50,fi:6,step:5,min:0,max:20},
+  sesame:{n:'참기름',k:884,p:0,c:0,f:100,fi:0},
+  cheese:{n:'모짜렐라 치즈',k:300,p:22,c:2,f:22,fi:0},
   olive:{n:'올리브유',k:884,p:0,c:0,f:100,fi:0,step:5,min:0,max:20},
   almond:{n:'아몬드',k:579,p:21,c:22,f:50,fi:12.5,step:5,min:0,max:40}
 };
@@ -198,6 +223,46 @@ const MEALS=[
    steps:['전자레인지용 그릇에 계란을 풀고 으깬 두부, 물 3큰술, 소금 한 꼬집을 섞습니다.','랩을 씌워 구멍을 내고 전자레인지에 2분, 저어서 1분 더 돌립니다.','브로콜리를 2분 데워 밥과 함께 담습니다.']},
   {id:'tunatoast',slot:'b',name:'참치 통밀 샌드위치',P:'tuna',C:'bread',fixed:{salad:50,tomato:80,yogurt:30},tags:['fish','dairy','gluten'],t:6,
    steps:['참치캔의 기름을 체에 받쳐 꼭 따라냅니다.','참치에 요거트와 후추를 섞습니다. 마요네즈 대신입니다.','식빵에 샐러드 채소와 참치를 올려 덮고, 방울토마토를 곁들입니다.']},
+  {id:'pboat',slot:'b',name:'땅콩버터 바나나 오트밀',P:'yogurt',C:'oat',F:'pb',fixed:{banana:100},tags:['dairy'],t:5,
+   steps:['오트밀에 물을 두 배쯤 붓고 전자레인지에 1분 30초 돌립니다.','땅콩버터를 넣어 녹이듯 섞고 바나나를 썰어 올립니다.','요거트를 곁들입니다.']},
+  {id:'milkoat',slot:'b',name:'우유 오트밀 죽과 계란',P:'egg',C:'oat',fixed:{milk:200,blueberry:50},tags:['egg','dairy'],t:5,
+   steps:['오트밀에 우유를 붓고 전자레인지에 1분 30초 돌린 뒤 저어 30초 더 돌립니다.','블루베리를 올립니다.','삶은 계란이나 구운란을 곁들입니다.']},
+  {id:'savoryoat',slot:'b',name:'계란 간장 오트밀 죽',P:'egg',C:'oat',fixed:{spinach:80},tags:['egg'],t:6,
+   steps:['오트밀에 물을 세 배쯤 붓고 시금치를 넣어 전자레인지에 2분 돌립니다.','계란을 풀어 넣고 저은 뒤 1분 더 돌립니다.','간장 1작은술과 후추, 김가루를 뿌립니다.'],
+   tip:'오트밀을 밥처럼 먹는 방법입니다. 단맛 오트밀이 질릴 때 좋습니다.'},
+  {id:'chickoat',slot:'b',name:'닭가슴살 오트밀 죽',P:'chicken',C:'oat',fixed:{carrot:40,zucchini:60},tags:[],t:7,
+   steps:['당근과 애호박을 잘게 다집니다.','오트밀, 채소, 물 세 배를 넣고 전자레인지에 2분 30초 돌립니다.','닭가슴살을 잘게 찢어 넣고 소금, 후추로 간합니다.']},
+  {id:'eggsandwich',slot:'b',name:'계란 샐러드 샌드위치',P:'egg',C:'bread',fixed:{yogurt:40,cucumber:60,tomato:80},tags:['egg','dairy','gluten'],t:7,
+   steps:['삶은 계란을 포크로 으깨고 요거트, 소금, 후추를 섞습니다.','오이를 얇게 썰어 식빵에 깔고 계란 샐러드를 올려 덮습니다.','방울토마토를 곁들입니다.']},
+  {id:'chicksandwich',slot:'b',name:'닭가슴살 통밀 샌드위치',P:'chicken',C:'bread',fixed:{salad:50,tomato:80,yogurt:30},tags:['dairy','gluten'],t:6,
+   steps:['닭가슴살을 데워 얇게 저밉니다.','요거트에 머스터드와 후추를 섞어 식빵에 바릅니다.','채소와 닭가슴살을 올려 덮고 반으로 자릅니다.']},
+  {id:'pbtoast',slot:'b',name:'땅콩버터 바나나 토스트와 두유',P:'egg',C:'bread',F:'pb',fixed:{soymilk:200,banana:80},tags:['egg','gluten'],t:5,
+   steps:['식빵을 굽고 땅콩버터를 얇게 바릅니다.','바나나를 썰어 올립니다.','두유와 삶은 계란을 곁들입니다.']},
+  {id:'omelet',slot:'b',name:'채소 오믈렛과 고구마',P:'egg',C:'sweet',F:'olive',fixed:{paprika:60,onion:40,spinach:60},tags:['egg'],cook:true,t:10,
+   steps:['고구마를 전자레인지에 5~6분 돌립니다.','팬에 올리브유를 두르고 다진 양파, 파프리카, 시금치를 1분 볶습니다.','푼 계란을 붓고 약불에서 반쯤 익으면 반으로 접습니다.']},
+  {id:'tofuscramble',slot:'b',name:'두부 스크램블과 통밀 토스트',P:'tofu',C:'bread',F:'olive',fixed:{paprika:60,spinach:60},tags:['gluten'],cook:true,t:10,
+   steps:['두부를 키친타월로 감싸 물기를 짜고 손으로 으깹니다.','팬에 올리브유를 두르고 두부를 수분이 날아갈 때까지 4분 볶습니다.','파프리카와 시금치를 넣어 1분 더 볶고 소금, 후추, 카레가루 약간으로 간해 토스트와 먹습니다.']},
+  {id:'eggwrap',slot:'b',name:'계란 또띠아 랩',P:'egg',C:'tortilla',fixed:{paprika:50,salad:40,tomato:60},tags:['egg','gluten'],cook:true,t:8,
+   steps:['계란을 풀어 코팅 팬에 얇게 부칩니다.','또띠아를 마른 팬에 10초씩 데웁니다.','또띠아에 계란, 채 썬 파프리카, 채소를 올려 말고 방울토마토를 곁들입니다.']},
+  {id:'yogpumpkin',slot:'b',name:'단호박 요거트볼',P:'yogurt',C:'pumpkin',F:'almond',fixed:{apple:80},tags:['dairy'],t:9,
+   steps:['단호박을 전자레인지에 8분 익혀 한입 크기로 썹니다.','그릇에 요거트를 담고 단호박과 깍둑 썬 사과를 올립니다.','아몬드와 계피가루를 뿌립니다.']},
+  {id:'nattobowl',slot:'b',name:'낫토 계란 현미밥',P:'egg',C:'rice',fixed:{natto:50,kimchi:40},tags:['egg'],t:4,
+   steps:['낫토를 젓가락으로 30번 넘게 저어 실을 냅니다.','데운 밥에 낫토와 삶은 계란(또는 구운란)을 올립니다.','간장 반 작은술을 넣고 김치를 곁들입니다.']},
+  {id:'sweetshake',slot:'b',name:'고구마 프로틴 스무디',P:'whey',C:'sweet',fixed:{milk:200,banana:50},tags:['whey','dairy'],t:8,
+   steps:['고구마를 전자레인지에 익혀 껍질을 벗깁니다.','믹서에 고구마, 우유, 바나나, 프로틴 파우더를 넣습니다.','얼음 서너 개를 넣고 30초 갑니다.'],
+   tip:'믹서가 없으면 고구마를 따로 먹고 우유에 프로틴만 타서 마십니다.'},
+  {id:'chickpeaegg',slot:'b',name:'병아리콩 계란 샐러드',P:'egg',C:'chickpea',F:'olive',fixed:{salad:80,tomato:100,cucumber:60},tags:['egg'],t:5,
+   steps:['병아리콩 통조림을 체에 받쳐 물에 한 번 헹굽니다.','채소, 병아리콩, 4등분한 삶은 계란을 담습니다.','올리브유, 식초 1큰술, 소금, 후추를 뿌립니다.']},
+  {id:'eggpotato',slot:'b',name:'감자 계란 샐러드',P:'egg',C:'potato',fixed:{yogurt:60,cucumber:60},tags:['egg','dairy'],t:9,
+   steps:['감자를 전자레인지에 6~7분 돌려 껍질을 벗깁니다.','감자와 삶은 계란을 으깨고 요거트, 소금, 후추를 섞습니다.','얇게 썬 오이를 섞습니다.']},
+  {id:'oatpancake',slot:'b',name:'오트밀 바나나 팬케이크',P:'egg',C:'oat',fixed:{banana:80,yogurt:100,blueberry:50},tags:['egg','dairy'],cook:2,t:20,
+   steps:['오트밀을 믹서에 갈아 가루로 만듭니다. 믹서가 없으면 퀵오츠를 그대로 씁니다.','볼에 바나나를 포크로 으깨고 계란, 오트밀 가루, 계피가루 약간, 소금 한 꼬집을 섞어 5분 둡니다.','코팅 팬을 약불로 달궈 반죽을 한 국자씩 올리고, 표면에 기포가 올라오면 뒤집어 1분 더 굽습니다.','접시에 쌓고 요거트와 블루베리를 올립니다.'],
+   tip:'밀가루와 설탕 없이 바나나 단맛만 씁니다. 반죽이 되면 우유를 1큰술 넣습니다.'},
+  {id:'frittata',slot:'b',name:'시금치 감자 프리타타',P:'egg',C:'potato',F:'olive',fixed:{spinach:80,onion:40,tomato:80,milk:50},tags:['egg','dairy'],cook:2,t:25,
+   steps:['감자를 얇게 썰어 전자레인지에 3분 먼저 익힙니다.','작은 팬에 올리브유를 두르고 채 썬 양파를 2분, 시금치를 넣어 숨이 죽을 때까지 볶습니다.','계란에 우유, 소금 두 꼬집, 후추를 풀어 팬에 붓고 감자와 반 가른 방울토마토를 고루 얹습니다.','뚜껑을 덮고 가장 약한 불에서 8~10분, 가운데가 굳을 때까지 익힙니다.','불을 끄고 2분 뜸 들인 뒤 조각으로 자릅니다.'],
+   tip:'이틀 치를 만들어 냉장했다가 데워 먹어도 됩니다.'},
+  {id:'frenchtoast',slot:'b',name:'통밀 프렌치토스트',P:'egg',C:'bread',fixed:{milk:80,banana:80,yogurt:80},tags:['egg','dairy','gluten'],cook:2,t:15,
+   steps:['넓은 그릇에 계란, 우유, 계피가루 약간, 소금 한 꼬집을 풉니다.','식빵을 앞뒤로 30초씩 담가 속까지 적십니다.','코팅 팬을 중약불로 달궈 앞뒤로 2분씩 노릇하게 굽습니다. 남은 계란물은 스크램블로 익힙니다.','바나나를 썰어 올리고 요거트를 곁들입니다. 시럽 대신 바나나로 단맛을 냅니다.']},
   // 점심·저녁
   {id:'chickrice',slot:'m',name:'닭가슴살 현미밥 정식',P:'chicken',C:'rice',F:'olive',fixed:{broccoli:150},tags:[],t:6,
    steps:['브로콜리를 얼린 채로 그릇에 담아 물 1큰술을 넣고 전자레인지에 3분 돌립니다.','닭가슴살과 밥을 데웁니다.','브로콜리에 올리브유, 소금, 후추를 뿌려 함께 담습니다.'],
@@ -249,6 +314,166 @@ const MEALS=[
    steps:['파스타를 삶고 면수 반 컵을 남깁니다. 마지막 1분에 브로콜리를 함께 넣습니다.','팬에 올리브유와 편 썬 마늘을 약불에서 볶다가 새우와 버섯을 넣어 2분 볶습니다.','면과 브로콜리, 면수를 넣고 섞어 소금, 후추로 간합니다.']},
   {id:'beefsalad',slot:'m',name:'소고기 구이 샐러드와 감자',P:'beef',C:'potato',F:'olive',fixed:{salad:120,tomato:100},tags:['beef'],cook:true,t:12,
    steps:['감자를 전자레인지에 6~7분 돌립니다.','우둔살에 소금, 후추를 뿌려 센불 팬에서 앞뒤로 1분 30초씩 굽고 얇게 썹니다.','채소 위에 고기를 올리고 올리브유와 식초 1큰술을 뿌립니다.']},
+  {id:'chickbibim',slot:'m',name:'닭가슴살 나물 비빔밥',P:'chicken',C:'rice',fixed:{spinach:60,beansprout:60,carrot:30,egg:50,gochu:10},tags:['egg'],t:9,
+   steps:['시금치, 콩나물, 채 썬 당근을 그릇에 담아 물 1큰술을 넣고 전자레인지에 2분 30초 돌립니다.','물기를 짜고 소금 한 꼬집으로 무칩니다.','밥에 나물, 찢은 닭가슴살, 계란을 올리고 고추장으로 비빕니다.']},
+  {id:'chickcurry',slot:'m',name:'닭가슴살 카레 덮밥',P:'chicken',C:'rice',F:'olive',fixed:{onion:60,carrot:40,potato:80,curry:12},tags:[],cook:true,t:20,
+   steps:['양파, 당근, 감자를 작게 깍둑 썰어 올리브유에 3분 볶습니다.','물 250ml를 붓고 감자가 익을 때까지 8분 끓입니다.','카레가루를 풀고 닭가슴살을 넣어 3분 더 끓여 밥에 올립니다.'],
+   tip:'고형 카레는 기름과 밀가루가 많아 가루 카레를 씁니다.'},
+  {id:'chickkimchi',slot:'m',name:'닭가슴살 김치볶음밥',P:'chicken',C:'rice',F:'olive',fixed:{kimchi:80,onion:40,egg:50},tags:['egg'],cook:true,t:10,
+   steps:['김치는 국물을 짜서 잘게 썰고, 닭가슴살과 양파도 잘게 썹니다.','팬에 올리브유를 두르고 양파와 김치를 2분 볶습니다.','밥과 닭가슴살을 넣어 볶고 계란프라이를 올립니다.']},
+  {id:'chickricepaper',slot:'m',name:'닭가슴살 월남쌈',P:'chicken',C:'ricepaper',fixed:{paprika:80,cucumber:80,carrot:40,salad:60},tags:[],t:12,
+   steps:['파프리카, 오이, 당근을 가늘게 채 썰고 닭가슴살을 찢습니다.','라이스페이퍼를 따뜻한 물에 5초 담갔다 접시에 폅니다.','채소와 닭가슴살을 올려 말고, 간장 1큰술·식초 1큰술·고추냉이를 섞은 소스에 찍어 먹습니다.'],
+   tip:'땅콩 소스나 스위트칠리 소스는 당과 기름이 많아 간장 소스를 씁니다.'},
+  {id:'chickveg',slot:'m',name:'닭가슴살 간장 채소볶음',P:'chicken',C:'rice',F:'olive',fixed:{paprika:80,onion:50,zucchini:80},tags:[],cook:true,t:10,
+   steps:['채소와 닭가슴살을 한입 크기로 썹니다.','팬에 올리브유를 두르고 센불에서 채소를 2분 볶습니다.','닭가슴살, 간장 2작은술, 다진 마늘을 넣고 1분 더 볶아 밥과 먹습니다.']},
+  {id:'chickchickpea',slot:'m',name:'닭가슴살 병아리콩 샐러드',P:'chicken',C:'chickpea',F:'olive',fixed:{salad:100,tomato:100,cucumber:60},tags:[],t:6,
+   steps:['병아리콩 통조림을 체에 받쳐 헹굽니다.','채소, 병아리콩, 찢은 닭가슴살을 담습니다.','올리브유, 레몬즙(또는 식초) 1큰술, 소금, 후추를 뿌립니다.']},
+  {id:'chickjuk',slot:'m',name:'닭가슴살 채소죽',P:'chicken',C:'rice',fixed:{carrot:40,zucchini:60,egg:50},tags:['egg'],t:9,
+   steps:['당근과 애호박을 잘게 다집니다.','깊은 그릇에 밥, 채소, 물 200ml를 넣고 전자레인지에 3분 돌립니다.','찢은 닭가슴살과 푼 계란을 넣고 저어 1분 더 돌린 뒤 소금으로 간합니다.'],
+   tip:'속이 불편하거나 늦은 저녁에 먹기 좋습니다.'},
+  {id:'chickssam',slot:'m',name:'닭가슴살 양배추 쌈밥',P:'chicken',C:'rice',fixed:{cabbage:200,doenjang:10},tags:[],t:7,
+   steps:['양배추를 한 장씩 떼어 물 2큰술과 함께 전자레인지에 3~4분 찝니다.','닭가슴살과 밥을 데웁니다.','양배추에 밥, 닭가슴살, 된장을 조금 올려 싸 먹습니다.']},
+  {id:'chickstew',slot:'m',name:'닭가슴살 토마토 스튜와 통밀빵',P:'chicken',C:'bread',F:'olive',fixed:{tomato:200,onion:60,carrot:40,zucchini:60},tags:['gluten'],cook:true,t:20,
+   steps:['올리브유에 다진 양파와 당근을 3분 볶습니다.','반 가른 방울토마토, 애호박, 물 150ml를 넣고 토마토가 풀어질 때까지 10분 끓입니다.','닭가슴살을 넣고 소금, 후추로 간해 2분 더 끓이고 구운 통밀빵을 곁들입니다.']},
+  {id:'chickburrito',slot:'m',name:'닭가슴살 부리또 볼',P:'chicken',C:'rice',fixed:{chickpea:60,salad:60,tomato:100,paprika:50,yogurt:40},tags:['dairy'],t:7,
+   steps:['밥과 닭가슴살을 데우고, 닭가슴살은 깍둑 썹니다.','그릇에 밥을 깔고 채소, 병아리콩, 닭가슴살을 구역을 나눠 올립니다.','요거트에 레몬즙과 소금을 섞어 끼얹고 고춧가루나 핫소스를 뿌립니다.']},
+  {id:'chickmash',slot:'m',name:'닭가슴살 고구마 매시',P:'chicken',C:'sweet',fixed:{milk:50,broccoli:150},tags:['dairy'],t:9,
+   steps:['고구마를 전자레인지에 익혀 껍질을 벗기고 우유를 넣어 으깹니다.','브로콜리를 3분 데웁니다.','닭가슴살을 데워 함께 담고 후추를 뿌립니다.']},
+  {id:'chickcold',slot:'m',name:'닭가슴살 오이 냉채',P:'chicken',C:'rice',fixed:{cucumber:120,paprika:60,carrot:30},tags:[],t:8,
+   steps:['오이, 파프리카, 당근을 가늘게 채 썹니다.','식초 1큰술, 간장 1작은술, 연겨자 반 작은술, 다진 마늘을 섞어 소스를 만듭니다.','찢은 닭가슴살과 채소에 소스를 버무려 밥과 먹습니다.'],
+   tip:'닭가슴살은 데우지 않고 차게 먹어도 됩니다.'},
+  {id:'chickcream',slot:'m',name:'닭가슴살 버섯 우유 파스타',P:'chicken',C:'pasta',F:'olive',fixed:{mushroom:100,milk:100,onion:40,spinach:50},tags:['dairy','gluten'],cook:true,t:15,
+   steps:['파스타를 삶습니다.','올리브유에 양파와 버섯을 3분 볶고 우유를 부어 약불에서 2분 졸입니다.','면, 닭가슴살, 시금치를 넣고 1분 섞어 소금, 후추로 간합니다.'],
+   tip:'생크림 없이 우유만 써서 열량이 크림 파스타의 절반입니다.'},
+  {id:'porkkimchi',slot:'m',name:'돼지 뒷다리 김치찜',P:'pork',C:'rice',fixed:{kimchi:120,onion:50,tofu:80},tags:['pork'],cook:true,t:30,
+   steps:['냄비에 김치를 깔고 뒷다리살과 양파를 올립니다.','물 200ml를 붓고 뚜껑을 덮어 중약불에서 25분 익힙니다.','두부를 넣고 3분 더 끓여 밥과 먹습니다. 국물은 남깁니다.']},
+  {id:'porksprout',slot:'m',name:'돼지 콩나물 불고기',P:'pork',C:'rice',fixed:{beansprout:150,onion:40,gochu:12},tags:['pork'],cook:true,t:15,
+   steps:['얇게 썬 뒷다리살을 고추장, 간장 1작은술, 다진 마늘에 버무립니다.','팬에 콩나물과 양파를 깔고 고기를 올려 뚜껑을 덮고 중불에서 5분 익힙니다.','뚜껑을 열고 센불에서 2분 볶아 물기를 날립니다.']},
+  {id:'porkdoenjang',slot:'m',name:'돼지 애호박 된장 덮밥',P:'pork',C:'rice',fixed:{zucchini:120,onion:50,doenjang:12},tags:['pork'],cook:true,t:15,
+   steps:['뒷다리살을 잘게 썰어 기름 없이 3분 볶습니다.','깍둑 썬 애호박과 양파를 넣고 2분 볶습니다.','된장을 물 80ml에 풀어 붓고 3분 졸여 밥에 올립니다.']},
+  {id:'porkssam',slot:'m',name:'돼지 뒷다리 구이 쌈과 고구마',P:'pork',C:'sweet',fixed:{salad:100,cucumber:60,doenjang:8},tags:['pork'],cook:true,t:12,
+   steps:['뒷다리살을 얇게 썰어 소금, 후추를 뿌리고 코팅 팬에 앞뒤로 2분씩 굽습니다.','고구마를 전자레인지에 익힙니다.','쌈 채소에 고기와 된장을 조금 올려 먹고 오이를 곁들입니다.']},
+  {id:'beefbibim',slot:'m',name:'소고기 나물 비빔밥',P:'beef',C:'rice',fixed:{spinach:60,beansprout:60,carrot:30,egg:50,gochu:10},tags:['beef','egg'],cook:true,t:15,
+   steps:['시금치, 콩나물, 당근을 전자레인지에 2분 30초 익혀 물기를 짜고 소금으로 무칩니다.','잘게 썬 우둔살을 간장 1작은술, 다진 마늘에 버무려 2분 볶습니다.','밥에 나물, 고기, 계란프라이를 올리고 고추장으로 비빕니다.']},
+  {id:'beefpaprika',slot:'m',name:'소고기 파프리카 볶음',P:'beef',C:'rice',F:'olive',fixed:{paprika:100,onion:50},tags:['beef'],cook:true,t:10,
+   steps:['우둔살, 파프리카, 양파를 가늘게 채 썹니다.','올리브유에 고기를 센불로 1분 볶고 채소를 넣어 1분 30초 더 볶습니다.','간장 2작은술과 후추로 간해 밥과 먹습니다.']},
+  {id:'beefsoba',slot:'m',name:'소고기 메밀 비빔국수',P:'beef',C:'soba',fixed:{cucumber:80,salad:50,gochu:10},tags:['beef','gluten'],cook:true,t:15,
+   steps:['메밀면을 삶아 찬물에 헹굽니다.','얇게 썬 우둔살을 간장 1작은술에 버무려 2분 볶습니다.','면에 고추장, 식초 1큰술, 간장 1작은술을 넣어 비비고 채소와 고기를 올립니다.']},
+  {id:'beeftaco',slot:'m',name:'소고기 통밀 타코',P:'beef',C:'tortilla',fixed:{salad:60,tomato:100,onion:30,yogurt:40},tags:['beef','dairy','gluten'],cook:true,t:12,
+   steps:['잘게 썬 우둔살에 소금, 후추, 고춧가루를 뿌려 센불에서 2분 볶습니다.','방울토마토와 양파를 잘게 썰어 식초 1작은술, 소금에 버무립니다.','데운 또띠아에 채소, 고기, 토마토 살사, 요거트를 올려 접어 먹습니다.']},
+  {id:'salmonrice',slot:'m',name:'연어 구이와 현미밥',P:'salmon',C:'rice',fixed:{broccoli:150},tags:['fish'],cook:true,t:12,
+   steps:['해동한 연어의 물기를 닦고 소금, 후추를 뿌립니다.','기름 없이 달군 팬에 껍질 쪽부터 4분, 뒤집어 2분 굽습니다.','브로콜리를 3분 데워 밥과 함께 담고 레몬즙을 뿌립니다.'],
+   tip:'연어는 지방이 많아 기름을 따로 두르지 않습니다. 일주일에 두 번이면 충분합니다.'},
+  {id:'salmonsalad',slot:'m',name:'연어 스테이크 샐러드와 감자',P:'salmon',C:'potato',fixed:{salad:120,tomato:100},tags:['fish'],cook:true,t:12,
+   steps:['감자를 전자레인지에 6~7분 돌립니다.','연어에 소금, 후추를 뿌려 팬에서 앞뒤로 익힙니다.','채소 위에 연어를 올리고 식초 1큰술과 후추를 뿌립니다.']},
+  {id:'salmonpoke',slot:'m',name:'구운 연어 포케 볼',P:'salmon',C:'rice',fixed:{cucumber:80,salad:60,carrot:30},tags:['fish'],cook:true,t:12,
+   steps:['연어를 깍둑 썰어 간장 1작은술에 버무리고 팬에 2분 굽습니다.','오이는 반달로, 당근은 채 썹니다.','밥 위에 채소와 연어를 올리고 간장 1작은술, 식초 1작은술, 고추냉이를 섞어 뿌립니다.']},
+  {id:'mackerelrice',slot:'m',name:'고등어 구이 백반',P:'mackerel',C:'rice',fixed:{cabbage:150,kimchi:40},tags:['fish'],cook:true,t:12,
+   steps:['순살 고등어의 물기를 닦고 기름 없이 팬에 껍질 쪽부터 4분, 뒤집어 3분 굽습니다.','양배추를 전자레인지에 3분 찝니다.','밥, 양배추, 김치와 함께 차립니다. 고등어에 간이 되어 있으면 소금을 더하지 않습니다.']},
+  {id:'fishtaco',slot:'m',name:'흰살생선 통밀 타코',P:'fish',C:'tortilla',F:'olive',fixed:{cabbage:80,tomato:80,yogurt:40},tags:['fish','dairy','gluten'],cook:true,t:12,
+   steps:['필렛에 소금, 후추, 고춧가루를 뿌려 올리브유 두른 팬에 앞뒤로 3분씩 굽습니다.','양배추를 가늘게 채 썰고 방울토마토를 잘게 썹니다.','데운 또띠아에 채소와 생선을 올리고 요거트와 레몬즙을 뿌립니다.']},
+  {id:'fishsoup',slot:'m',name:'동태 맑은탕과 현미밥',P:'fish',C:'rice',fixed:{tofu:80,zucchini:80,onion:40,beansprout:60},tags:['fish'],cook:true,t:18,
+   steps:['냄비에 물 400ml, 양파, 콩나물을 넣고 끓입니다.','끓으면 필렛, 애호박, 두부를 넣고 6분 더 끓입니다.','다진 마늘, 소금으로 간합니다. 건더기 위주로 먹고 국물은 절반만 먹습니다.']},
+  {id:'tunakimchi',slot:'m',name:'참치 김치볶음밥',P:'tuna',C:'rice',fixed:{kimchi:80,onion:40,egg:50},tags:['fish','egg'],cook:true,t:10,
+   steps:['참치는 기름을 따라내고, 김치는 국물을 짜서 잘게 썹니다.','기름 없이 달군 코팅 팬에 양파와 김치를 2분 볶습니다.','밥과 참치를 넣어 볶고 계란프라이를 올립니다.']},
+  {id:'tunapasta',slot:'m',name:'참치 토마토 통밀 파스타',P:'tuna',C:'pasta',fixed:{tomato:200,onion:50,spinach:50},tags:['fish','gluten'],cook:true,t:15,
+   steps:['파스타를 삶고 면수 반 컵을 남깁니다.','기름 없이 양파를 볶다가 반 가른 방울토마토를 넣어 뭉개질 때까지 익힙니다.','기름 뺀 참치, 면, 면수, 시금치를 넣고 1분 섞어 소금, 후추로 간합니다.']},
+  {id:'tunapotato',slot:'m',name:'참치 감자 샐러드',P:'tuna',C:'potato',fixed:{yogurt:60,cucumber:80,salad:60},tags:['fish','dairy'],t:10,
+   steps:['감자를 전자레인지에 6~7분 돌려 으깹니다.','기름 뺀 참치, 요거트, 얇게 썬 오이, 소금, 후추를 섞습니다.','샐러드 채소 위에 올립니다.']},
+  {id:'tunawrap',slot:'m',name:'참치 또띠아 랩',P:'tuna',C:'tortilla',fixed:{salad:60,cucumber:60,yogurt:40},tags:['fish','dairy','gluten'],t:6,
+   steps:['기름 뺀 참치에 요거트와 후추를 섞습니다.','또띠아를 전자레인지에 20초 데웁니다.','채소, 채 썬 오이, 참치를 올려 단단히 맙니다.']},
+  {id:'tunajumeok',slot:'m',name:'참치 주먹밥과 계란',P:'tuna',C:'rice',fixed:{egg:50,cucumber:80},tags:['fish','egg'],t:7,
+   steps:['기름 뺀 참치에 간장 반 작은술과 후추를 섞습니다.','데운 밥에 참치와 김가루를 넣고 섞어 한입 크기로 뭉칩니다.','삶은 계란과 오이를 곁들입니다.'],
+   tip:'도시락으로 싸기 좋습니다.'},
+  {id:'shrimpcurry',slot:'m',name:'새우 카레 덮밥',P:'shrimp',C:'rice',F:'olive',fixed:{onion:60,paprika:60,curry:12},tags:['shellfish'],cook:true,t:15,
+   steps:['올리브유에 양파와 파프리카를 2분 볶습니다.','물 200ml와 카레가루를 넣고 3분 끓입니다.','새우살을 넣고 2분 더 끓여 밥에 올립니다.']},
+  {id:'shrimpricepaper',slot:'m',name:'새우 월남쌈',P:'shrimp',C:'ricepaper',fixed:{paprika:80,cucumber:80,salad:60},tags:['shellfish'],t:12,
+   steps:['새우살을 해동해 물기를 닦고, 채소를 가늘게 채 썹니다.','라이스페이퍼를 따뜻한 물에 5초 담갔다 폅니다.','채소와 새우를 올려 말고 간장·식초·고추냉이 소스에 찍어 먹습니다.']},
+  {id:'shrimpzucchini',slot:'m',name:'새우 애호박 볶음',P:'shrimp',C:'rice',F:'olive',fixed:{zucchini:120,onion:40},tags:['shellfish'],cook:true,t:10,
+   steps:['애호박을 반달로 썹니다.','올리브유에 양파와 애호박을 2분 볶습니다.','새우살과 다진 마늘을 넣고 2분 더 볶아 소금으로 간하고 밥과 먹습니다.']},
+  {id:'shrimpsoba',slot:'m',name:'새우 메밀 샐러드 국수',P:'shrimp',C:'soba',fixed:{salad:80,cucumber:60},tags:['shellfish','gluten'],cook:true,t:12,
+   steps:['메밀면을 삶아 찬물에 헹굽니다.','새우살은 끓는 물에 1분 데칩니다.','면에 채소와 새우를 올리고 간장 1큰술, 식초 1큰술, 물 2큰술, 고추냉이를 섞어 끼얹습니다.']},
+  {id:'shrimpchickpea',slot:'m',name:'새우 병아리콩 샐러드',P:'shrimp',C:'chickpea',F:'olive',fixed:{salad:100,tomato:100},tags:['shellfish'],t:7,
+   steps:['익힌 새우살을 찬물에 해동해 물기를 닦습니다.','병아리콩을 헹궈 채소, 새우와 담습니다.','올리브유, 레몬즙(또는 식초), 소금, 후추를 뿌립니다.']},
+  {id:'squidstir',slot:'m',name:'오징어 채소 볶음 덮밥',P:'squid',C:'rice',F:'olive',fixed:{cabbage:100,onion:50,carrot:30,gochu:12},tags:['shellfish'],cook:true,t:12,
+   steps:['오징어를 한입 크기로 썰고 고추장, 간장 1작은술, 다진 마늘에 버무립니다.','올리브유에 양배추, 양파, 당근을 센불로 2분 볶습니다.','오징어를 넣고 2분만 볶아 밥에 올립니다. 오래 볶으면 질겨집니다.']},
+  {id:'squidsalad',slot:'m',name:'오징어 숙회 샐러드와 고구마',P:'squid',C:'sweet',F:'olive',fixed:{salad:100,cucumber:80,paprika:50},tags:['shellfish'],cook:true,t:10,
+   steps:['끓는 물에 오징어를 1분 30초 데쳐 찬물에 식히고 링 모양으로 썹니다.','고구마를 전자레인지에 익힙니다.','채소와 오징어에 올리브유, 식초 1큰술, 간장 반 작은술을 뿌립니다.']},
+  {id:'tofubibim',slot:'m',name:'두부 나물 비빔밥',P:'tofu',C:'rice',fixed:{spinach:60,beansprout:60,egg:50,gochu:10},tags:['egg'],t:9,
+   steps:['시금치와 콩나물을 전자레인지에 2분 30초 익혀 물기를 짭니다.','두부는 키친타월로 물기를 빼 으깹니다.','밥에 나물, 두부, 계란을 올리고 고추장으로 비빕니다.']},
+  {id:'tofukimchi',slot:'m',name:'두부 김치 볶음',P:'tofu',C:'rice',F:'olive',fixed:{kimchi:100,onion:40,egg:50},tags:['egg'],cook:true,t:12,
+   steps:['두부를 도톰하게 썰어 올리브유에 앞뒤로 노릇하게 굽습니다.','같은 팬에 양파와 김치를 3분 볶습니다.','두부에 김치를 올리고 계란프라이, 밥과 먹습니다.']},
+  {id:'sundubu',slot:'m',name:'순두부 계란탕과 현미밥',P:'egg',C:'rice',fixed:{sundubu:200,zucchini:60,onion:30},tags:['egg'],cook:true,t:12,
+   steps:['냄비에 물 250ml, 양파, 애호박을 넣고 끓입니다.','순두부를 숟가락으로 떠 넣고 3분 끓입니다.','계란을 풀어 넣고 새우젓이나 소금으로 간합니다. 고춧가루를 뿌려도 됩니다.'],
+   tip:'시판 순두부찌개 양념은 나트륨이 많아 쓰지 않습니다.'},
+  {id:'tofucurry',slot:'m',name:'두부 채소 카레',P:'tofu',C:'rice',fixed:{onion:60,carrot:40,zucchini:60,curry:12},tags:[],cook:true,t:18,
+   steps:['양파, 당근, 애호박을 깍둑 썰어 물 250ml에 6분 끓입니다.','카레가루를 풀고 깍둑 썬 두부를 넣습니다.','3분 더 끓여 밥에 올립니다.']},
+  {id:'tofuchickpea',slot:'m',name:'두부 병아리콩 샐러드',P:'tofu',C:'chickpea',F:'olive',fixed:{salad:100,tomato:100,cucumber:60},tags:[],t:6,
+   steps:['두부를 키친타월로 물기를 빼 깍둑 썹니다.','병아리콩을 헹궈 채소, 두부와 담습니다.','올리브유, 간장 1작은술, 식초 1큰술을 섞어 뿌립니다.']},
+  {id:'eggfried',slot:'m',name:'계란 두부 채소 볶음밥',P:'egg',C:'rice',F:'olive',fixed:{carrot:40,onion:40,zucchini:60,tofu:100},tags:['egg'],cook:true,t:12,
+   steps:['채소를 잘게 다지고 두부는 으깹니다.','올리브유에 채소를 2분 볶고 두부를 넣어 수분을 날립니다.','밥을 넣어 볶다가 계란을 풀어 섞고 간장 1작은술로 간합니다.']},
+  {id:'nattotofu',slot:'m',name:'낫토 두부 덮밥',P:'tofu',C:'rice',fixed:{natto:50,egg:50,kimchi:40},tags:['egg'],t:5,
+   steps:['두부를 전자레인지에 1분 데워 물을 따라내고 으깹니다.','낫토를 충분히 저어 실을 냅니다.','밥에 두부, 낫토, 계란을 올리고 간장 1작은술과 김가루를 뿌립니다. 김치를 곁들입니다.']},
+  {id:'eggroll',slot:'m',name:'채소 계란말이와 현미밥',P:'egg',C:'rice',F:'olive',fixed:{carrot:30,onion:30,spinach:60,tofu:100},tags:['egg'],cook:true,t:12,
+   steps:['당근과 양파를 잘게 다져 계란에 섞고 소금 한 꼬집을 넣습니다.','올리브유를 두른 팬에 계란물을 세 번에 나눠 부으며 맙니다.','시금치는 데쳐 무치고 두부는 데워 밥과 함께 차립니다.']},
+  {id:'doenjangjjigae',slot:'m',name:'두부 된장찌개와 현미밥',P:'tofu',C:'rice',fixed:{zucchini:80,onion:40,mushroom:60,doenjang:15,egg:50},tags:['egg'],cook:true,t:15,
+   steps:['냄비에 물 300ml를 붓고 된장을 풀어 끓입니다.','양파, 애호박, 버섯을 넣고 5분 끓입니다.','두부를 넣고 3분 더 끓입니다. 삶은 계란이나 계란프라이를 곁들여 단백질을 채웁니다.']},
+  {id:'jjimdak',slot:'m',name:'닭가슴살 간장 찜닭',P:'chicken',C:'rice',fixed:{potato:80,carrot:40,onion:60,cabbage:80},tags:[],cook:2,t:30,
+   steps:['양념을 만듭니다: 간장 1.5큰술, 다진 마늘 1작은술, 다진 생강 약간, 후추, 물 200ml, 알룰로스(또는 올리고당) 1작은술.','감자와 당근을 도톰하게 썰어 냄비에 양념과 함께 넣고 중불에서 10분 끓입니다.','양파와 큼직하게 썬 양배추, 한입 크기로 썬 닭가슴살을 넣습니다.','뚜껑을 열고 7~8분, 국물이 3분의 1로 줄 때까지 졸입니다.','청양고추나 대파를 썰어 넣고 1분 뒤 불을 끕니다. 밥과 함께 먹습니다.'],
+   tip:'당면 대신 양배추를 넣어 열량을 줄였습니다. 생 닭가슴살을 쓰면 3번 단계에서 5분 더 익힙니다.'},
+  {id:'dakgalbi',slot:'m',name:'닭가슴살 닭갈비',P:'chicken',C:'sweet',fixed:{cabbage:150,onion:50,gochu:15,sesame:3},tags:[],cook:2,t:25,
+   steps:['양념: 고추장, 고춧가루 1작은술, 간장 1작은술, 다진 마늘 1작은술, 카레가루 반 작은술, 물 2큰술을 섞습니다.','닭가슴살을 한입 크기로 썰어 양념에 10분 재웁니다.','고구마를 0.5cm 두께로 썰어 팬에 물 3큰술과 함께 넣고 뚜껑을 덮어 4분 익힙니다.','양배추, 양파, 닭가슴살을 넣고 중불에서 5~6분, 양배추 숨이 죽을 때까지 볶습니다.','불을 끄고 참기름과 깨를 뿌립니다.'],
+   tip:'남은 양념에 밥 반 공기를 볶아 먹으려면 고구마 양을 그만큼 줄이세요.'},
+  {id:'chicksteak',slot:'m',name:'닭가슴살 스테이크와 구운 채소, 감자 매시',P:'chicken',C:'potato',F:'olive',fixed:{paprika:60,zucchini:80,mushroom:60,milk:30},tags:['dairy'],cook:2,t:30,
+   steps:['생 닭가슴살을 반으로 저며 두께를 고르게 하고 소금, 후추, 다진 마늘, 올리브유 절반에 15분 재웁니다. 조리된 닭가슴살이면 이 단계는 건너뜁니다.','감자를 전자레인지에 7분 익혀 껍질을 벗기고 우유, 소금, 후추를 넣어 으깹니다.','팬을 중불로 달궈 닭가슴살을 한 면 4분, 뒤집어 3분 굽고 접시에 덜어 3분 둡니다.','같은 팬에 남은 올리브유를 두르고 파프리카, 애호박, 버섯을 센불에서 3분 굽고 소금으로 간합니다.','닭가슴살을 어슷하게 썰어 매시, 채소와 함께 담고 홀그레인 머스터드를 곁들입니다.']},
+  {id:'chickrisotto',slot:'m',name:'닭가슴살 버섯 우유 리조또',P:'chicken',C:'rice',F:'olive',fixed:{milk:150,mushroom:80,onion:40,spinach:50},tags:['dairy'],cook:2,t:20,
+   steps:['올리브유에 다진 양파를 약불에서 2분, 얇게 썬 버섯을 넣어 수분이 날아갈 때까지 볶습니다.','밥과 우유, 물 50ml를 넣고 주걱으로 저어 가며 중약불에서 5분 끓입니다.','걸쭉해지면 깍둑 썬 닭가슴살과 시금치를 넣고 1분 더 끓입니다.','소금 두 꼬집, 후추로 간합니다. 파마산 가루가 있으면 1작은술만 뿌립니다.']},
+  {id:'chickmeatball',slot:'m',name:'닭가슴살 완자 토마토 파스타',P:'chicken',C:'pasta',F:'olive',fixed:{tomato:200,onion:50,egg:50,spinach:50},tags:['egg','gluten'],cook:2,t:35,
+   steps:['닭가슴살을 칼로 곱게 다지거나 믹서에 갈아, 다진 양파 절반, 계란, 소금, 후추, 오트밀 1큰술(있으면)을 넣고 치댑니다.','한입 크기로 빚어 올리브유 두른 팬에 굴려 가며 6분 굽고 덜어 둡니다.','같은 팬에 남은 양파와 다진 마늘을 볶다가 방울토마토를 넣고 으깨며 8분 끓여 소스를 만듭니다.','파스타를 삶아 면수 반 컵과 함께 소스에 넣고 완자와 시금치를 더해 2분 졸입니다.','소금, 후추, 말린 바질이나 오레가노로 마무리합니다.'],
+   tip:'완자는 두 배로 만들어 냉동해 두면 다음에 10분 만에 됩니다.'},
+  {id:'chickpizza',slot:'m',name:'닭가슴살 또띠아 피자',P:'chicken',C:'tortilla',fixed:{tomato:100,onion:30,paprika:50,mushroom:40,cheese:30},tags:['dairy','gluten'],cook:2,t:20,
+   steps:['방울토마토를 잘게 썰어 소금, 후추, 말린 오레가노와 전자레인지에 2분 돌려 으깨 소스를 만듭니다.','또띠아에 소스를 얇게 펴 바릅니다.','얇게 썬 양파, 파프리카, 버섯, 찢은 닭가슴살을 올리고 치즈를 뿌립니다.','에어프라이어 180도 6분, 또는 뚜껑 덮은 팬 약불에서 5분 굽습니다.','핫소스나 후추를 뿌려 먹습니다.'],
+   tip:'치즈는 30g(한 줌)만 써도 피자 맛이 납니다.'},
+  {id:'okonomi',slot:'m',name:'닭가슴살 양배추전',P:'chicken',C:'oat',fixed:{cabbage:200,egg:100,onion:30},tags:['egg'],cook:2,t:20,
+   steps:['양배추와 양파를 가늘게 채 썰고 닭가슴살은 잘게 찢습니다.','볼에 계란, 오트밀, 물 2큰술, 소금 두 꼬집을 섞고 채소와 닭가슴살을 버무려 5분 둡니다.','코팅 팬에 반죽을 2cm 두께로 펴고 뚜껑을 덮어 약불에서 5분 굽습니다.','접시를 이용해 뒤집고 4분 더 굽습니다.','간장 1작은술과 식초 1작은술을 섞어 찍어 먹습니다. 가쓰오부시가 있으면 올립니다.'],
+   tip:'밀가루 대신 오트밀과 계란으로 뭉칩니다.'},
+  {id:'chickbibimguksu',slot:'m',name:'닭가슴살 메밀 비빔국수',P:'chicken',C:'soba',fixed:{cucumber:80,kimchi:40,egg:50,gochu:15,sesame:3},tags:['egg','gluten'],cook:2,t:20,
+   steps:['양념장: 고추장, 식초 1.5큰술, 간장 1작은술, 고춧가루 1작은술, 다진 마늘 반 작은술, 알룰로스 1작은술을 섞어 둡니다.','메밀면을 삶아 찬물에 여러 번 헹궈 전분기를 빼고 물기를 텁니다.','오이는 채 썰고 김치는 잘게 썰고 닭가슴살은 결대로 찢습니다.','면에 양념장과 참기름을 넣어 비비고 오이, 김치, 닭가슴살, 삶은 계란 반쪽을 올립니다.'],
+   tip:'양념장은 미리 만들어 두면 맛이 어우러집니다.'},
+  {id:'chickpumpkinsoup',slot:'m',name:'닭가슴살 단호박 수프와 통밀빵',P:'chicken',C:'bread',fixed:{pumpkin:200,milk:150,onion:40},tags:['dairy','gluten'],cook:2,t:25,
+   steps:['단호박을 전자레인지에 8분 익혀 씨와 껍질을 제거합니다.','냄비에 물 2큰술과 채 썬 양파를 넣고 투명해질 때까지 볶습니다.','단호박, 우유, 물 100ml를 넣고 5분 끓인 뒤 믹서나 핸드블렌더로 갑니다. 없으면 포크로 곱게 으깹니다.','소금 두 꼬집, 후추로 간하고 닭가슴살을 찢어 올립니다.','구운 통밀빵을 찍어 먹습니다.']},
+  {id:'bulgogijeongol',slot:'m',name:'소불고기 버섯 전골',P:'beef',C:'rice',fixed:{mushroom:100,onion:50,carrot:30,tofu:80,cabbage:80},tags:['beef'],cook:2,t:30,
+   steps:['우둔살을 얇게 썰어 간장 1큰술, 다진 마늘 1작은술, 간 양파(또는 배) 1큰술, 후추, 참기름 몇 방울에 20분 재웁니다.','전골 냄비에 양배추, 양파, 당근, 버섯, 두부를 둘러 담고 가운데 고기를 올립니다.','물 250ml에 간장 1작은술을 섞어 붓고 중불에서 끓입니다.','끓어오르면 고기를 풀어 주고 5분 더 끓입니다.','건더기 위주로 밥과 먹습니다.'],
+   tip:'시판 불고기 양념은 당이 많아 직접 재웁니다.'},
+  {id:'beefcurry',slot:'m',name:'소고기 채소 카레',P:'beef',C:'rice',F:'olive',fixed:{onion:60,carrot:40,potato:80,curry:12},tags:['beef'],cook:2,t:30,
+   steps:['우둔살을 깍둑 썰어 소금, 후추를 뿌립니다.','냄비에 올리브유를 두르고 양파를 갈색이 돌 때까지 5분 볶습니다. 이 단계가 맛을 좌우합니다.','고기를 넣어 겉면을 익히고 당근, 감자, 물 300ml를 넣어 12분 끓입니다.','카레가루를 물 2큰술에 풀어 넣고 저어 가며 3분 더 끓입니다.','밥에 올립니다.']},
+  {id:'beefsprout',slot:'m',name:'소고기 숙주 볶음 덮밥',P:'beef',C:'rice',F:'olive',fixed:{beansprout:150,onion:40,paprika:50},tags:['beef'],cook:2,t:15,
+   steps:['우둔살을 가늘게 채 썰어 간장 1작은술, 후추, 전분 반 작은술(있으면)에 버무립니다.','팬을 연기가 날 만큼 달궈 올리브유를 두르고 고기를 1분 볶아 덜어 둡니다.','같은 팬에 양파, 파프리카를 1분, 콩나물(또는 숙주)을 넣어 1분 볶습니다.','고기를 다시 넣고 굴소스 1작은술(또는 간장 1작은술)로 간해 30초 섞습니다.','밥에 올립니다. 센불에서 짧게 볶아야 물이 생기지 않습니다.']},
+  {id:'porkjangjorim',slot:'m',name:'돼지 뒷다리 장조림 덮밥',P:'pork',C:'rice',fixed:{egg:50,spinach:60,onion:40},tags:['pork','egg'],cook:2,t:50,
+   steps:['뒷다리살을 큼직하게 썰어 찬물에 10분 담가 핏물을 뺍니다.','냄비에 고기, 물 500ml, 양파, 대파, 통후추를 넣고 30분 삶습니다.','고기를 건져 결대로 찢고, 국물 200ml에 간장 2큰술, 알룰로스 1작은술을 넣습니다.','찢은 고기와 삶은 계란을 넣고 약불에서 10분 졸입니다.','밥에 고기와 계란을 올리고 데친 시금치를 곁들입니다. 국물은 1큰술만 끼얹습니다.'],
+   tip:'한 번에 500g을 만들면 냉장으로 닷새 갑니다.'},
+  {id:'mapotofu',slot:'m',name:'마파두부 덮밥',P:'tofu',C:'rice',fixed:{pork:60,onion:40,gochu:10,doenjang:5,sesame:3},tags:['pork'],cook:2,t:20,
+   steps:['두부를 1.5cm로 깍둑 썰어 소금 넣은 끓는 물에 1분 데쳐 건집니다. 이렇게 하면 부서지지 않습니다.','뒷다리살을 잘게 다져 기름 없이 볶다가 다진 양파, 마늘, 대파를 넣습니다.','고추장, 된장, 고춧가루 1작은술, 간장 1작은술, 물 150ml를 넣고 끓입니다.','두부를 넣고 3분 졸인 뒤, 전분 1작은술을 물 1큰술에 풀어 넣어 농도를 냅니다.','참기름과 후추를 뿌려 밥에 올립니다.']},
+  {id:'gangdoenjang',slot:'m',name:'두부 강된장 양배추 쌈밥',P:'tofu',C:'rice',fixed:{doenjang:15,zucchini:60,onion:40,mushroom:60,cabbage:150,egg:50},tags:['egg'],cook:2,t:25,
+   steps:['양배추를 한 장씩 떼어 찜기나 전자레인지에 4분 찝니다.','애호박, 양파, 버섯을 잘게 다집니다.','작은 냄비에 물 100ml, 된장, 다진 마늘 반 작은술, 고춧가루 반 작은술을 풀고 채소를 넣어 5분 끓입니다.','두부를 으깨 넣고 물기가 자작해질 때까지 3분 더 졸입니다.','양배추에 밥과 강된장을 올려 싸 먹고, 삶은 계란을 곁들입니다.']},
+  {id:'tomatoegg',slot:'m',name:'토마토 계란 볶음 덮밥',P:'egg',C:'rice',F:'olive',fixed:{tomato:200,onion:40,tofu:100},tags:['egg'],cook:2,t:15,
+   steps:['계란에 소금 한 꼬집을 풀어, 올리브유 절반을 두른 팬에서 크게 저어 반숙으로 익혀 덜어 둡니다.','남은 올리브유에 다진 대파와 양파를 볶다가 반 가른 방울토마토를 넣고 3분, 즙이 나올 때까지 익힙니다.','간장 1작은술, 알룰로스 반 작은술, 깍둑 썬 두부를 넣고 1분 끓입니다.','계란을 다시 넣고 크게 한두 번만 섞어 불을 끕니다.','밥에 올리고 후추를 뿌립니다.']},
+  {id:'salmonteriyaki',slot:'m',name:'연어 간장 조림 덮밥',P:'salmon',C:'rice',fixed:{onion:50,broccoli:100},tags:['fish'],cook:2,t:20,
+   steps:['소스: 간장 1큰술, 물 2큰술, 맛술 1작은술, 알룰로스 1작은술, 다진 생강 약간을 섞습니다.','연어의 물기를 닦고 기름 없이 달군 팬에 껍질 쪽부터 3분, 뒤집어 2분 굽습니다.','팬의 기름을 키친타월로 닦아내고 채 썬 양파와 소스를 넣습니다.','소스를 연어에 끼얹어 가며 2분 졸입니다.','밥에 연어와 양파를 올리고 데친 브로콜리를 곁들입니다.']},
+  {id:'salmonveg',slot:'m',name:'연어 채소 오븐 구이',P:'salmon',C:'potato',fixed:{zucchini:80,paprika:60,onion:40,tomato:80},tags:['fish'],cook:2,t:30,
+   steps:['감자를 한입 크기로 썰어 전자레인지에 4분 먼저 익힙니다.','애호박, 파프리카, 양파를 큼직하게 썰어 감자, 방울토마토와 함께 소금, 후추, 말린 허브로 버무립니다.','에어프라이어 바스켓(또는 오븐 팬)에 채소를 깔고 소금, 후추 뿌린 연어를 올립니다.','180도에서 12~14분 굽습니다. 연어 기름이 채소에 배어 따로 기름을 넣지 않습니다.','레몬즙을 뿌려 먹습니다.'],
+   tip:'에어프라이어가 없으면 뚜껑 덮은 팬에서 약불로 12분 익힙니다.'},
+  {id:'mackerelkimchi',slot:'m',name:'고등어 김치 조림',P:'mackerel',C:'rice',fixed:{kimchi:100,onion:50,tofu:80},tags:['fish'],cook:2,t:30,
+   steps:['냄비 바닥에 양파와 김치를 깝니다.','고등어를 올리고 고춧가루 1작은술, 다진 마늘 1작은술, 간장 1작은술, 물 200ml를 붓습니다.','뚜껑을 덮고 중불에서 12분 끓입니다.','두부를 넣고 국물을 끼얹어 가며 5분 더 졸입니다.','밥과 먹습니다. 국물은 짜니 남깁니다.']},
+  {id:'fishjeon',slot:'m',name:'흰살생선 전과 나물 반찬',P:'fish',C:'rice',F:'olive',fixed:{egg:50,spinach:80,beansprout:80,sesame:3},tags:['fish','egg'],cook:2,t:25,
+   steps:['필렛을 한입 크기로 포 떠서 물기를 닦고 소금, 후추를 뿌립니다.','계란을 풀어 생선에 옷을 입힙니다. 밀가루는 생략해도 됩니다.','올리브유 두른 팬에서 중약불로 앞뒤 2분씩 부칩니다.','시금치와 콩나물을 각각 데쳐 물기를 짜고 소금, 다진 마늘, 참기름으로 무칩니다.','밥과 함께 차립니다.']},
+  {id:'gambas',slot:'m',name:'새우 감바스와 통밀빵',P:'shrimp',C:'bread',F:'olive',fixed:{mushroom:80,broccoli:80,tomato:80},tags:['shellfish','gluten'],cook:2,t:15,
+   steps:['작은 팬에 올리브유와 편 썬 마늘 4쪽, 페페론치노(또는 청양고추)를 넣고 약불에서 향을 냅니다.','버섯과 브로콜리를 넣어 2분 볶습니다.','물기 닦은 새우살과 방울토마토를 넣고 2분 더 익힙니다.','소금 두 꼬집, 후추로 간하고 구운 통밀빵에 올려 먹습니다.'],
+   tip:'식당 감바스는 기름이 100ml 넘게 들어갑니다. 여기서는 차림에 적힌 양만 쓰고 채소 수분으로 채웁니다.'},
+  {id:'seafoodstew',slot:'m',name:'해물 토마토 스튜와 통밀빵',P:'shrimp',C:'bread',F:'olive',fixed:{squid:100,tomato:200,onion:60,zucchini:60},tags:['shellfish','gluten'],cook:2,t:25,
+   steps:['냄비에 올리브유를 두르고 다진 양파와 마늘을 3분 볶습니다.','반 가른 방울토마토와 물 150ml를 넣고 토마토가 풀어질 때까지 8분 끓입니다.','애호박을 넣고 3분, 이어서 오징어와 새우를 넣고 2분만 더 끓입니다.','소금, 후추, 고춧가루 약간으로 간합니다.','구운 통밀빵을 곁들입니다. 해물은 오래 끓이면 질겨집니다.']},
+  {id:'squidsundubu',slot:'m',name:'오징어 순두부찌개',P:'squid',C:'rice',fixed:{sundubu:200,zucchini:60,onion:40,egg:50,sesame:3},tags:['shellfish','egg'],cook:2,t:20,
+   steps:['냄비에 참기름을 두르고 고춧가루 1작은술, 다진 마늘 1작은술, 다진 대파를 약불에서 30초 볶아 고추기름을 냅니다.','물 250ml, 양파, 애호박을 넣고 끓입니다.','순두부를 크게 떠 넣고 오징어를 넣어 3분 끓입니다.','새우젓 반 작은술(또는 소금)로 간하고 계란을 깨 넣어 불을 끕니다.','밥과 먹습니다. 시판 양념 없이도 고추기름으로 맛이 납니다.']},
   // 간식
   {id:'s_yogurt',slot:'s',name:'그릭요거트와 블루베리',fixed:{yogurt:150,blueberry:80},tags:['dairy']},
   {id:'s_yogapple',slot:'s',name:'그릭요거트와 사과',fixed:{yogurt:150,apple:100},tags:['dairy']},
@@ -257,7 +482,16 @@ const MEALS=[
   {id:'s_whey',slot:'s',name:'프로틴 쉐이크와 바나나',fixed:{whey:30,banana:100},tags:['whey','dairy']},
   {id:'s_soy',slot:'s',name:'무가당 두유와 바나나',fixed:{soymilk:200,banana:100},tags:[]},
   {id:'s_banana',slot:'s',name:'바나나와 아몬드',fixed:{banana:120,almond:15},tags:[]},
-  {id:'s_apple',slot:'s',name:'사과와 아몬드',fixed:{apple:150,almond:15},tags:[]}
+  {id:'s_apple',slot:'s',name:'사과와 아몬드',fixed:{apple:150,almond:15},tags:[]},
+  {id:'s_milk',slot:'s',name:'저지방 우유와 바나나',fixed:{milk:200,banana:100},tags:['dairy']},
+  {id:'s_wheymilk',slot:'s',name:'프로틴 우유',fixed:{whey:30,milk:200},tags:['whey','dairy']},
+  {id:'s_tofu',slot:'s',name:'두부와 방울토마토',fixed:{tofu:150,tomato:150},tags:[]},
+  {id:'s_chickpea',slot:'s',name:'병아리콩과 오이',fixed:{chickpea:80,cucumber:100},tags:[]},
+  {id:'s_pbapple',slot:'s',name:'사과와 땅콩버터',fixed:{apple:150,pb:10},tags:[]},
+  {id:'s_yogalmond',slot:'s',name:'그릭요거트와 아몬드',fixed:{yogurt:150,almond:10},tags:['dairy']},
+  {id:'s_soyegg',slot:'s',name:'무가당 두유와 계란',fixed:{soymilk:200,egg:50},tags:['egg']},
+  {id:'s_pumpkin',slot:'s',name:'단호박과 우유',fixed:{pumpkin:150,milk:200},tags:['dairy']},
+  {id:'s_sticks',slot:'s',name:'당근·오이 스틱과 요거트',fixed:{carrot:80,cucumber:100,yogurt:100},tags:['dairy']}
 ];
 const MEAL_BY_ID=Object.fromEntries(MEALS.map(m=>[m.id,m]));
 const SLOT_NAME={b:'아침',l:'점심',d:'저녁',s:'간식'};
@@ -374,9 +608,10 @@ function buildDay(set,T,mode){
   return {meals,total:dayTotal(meals)};
 }
 
+function hasNut(m){return m.F==='almond'||m.F==='pb'||!!(m.fixed&&(m.fixed.almond||m.fixed.pb));}
 function eligible(slot,s){
   const kind=(slot==='l'||slot==='d')?'m':slot;
-  return MEALS.filter(m=>m.slot===kind&&!(m.cook&&s.cook==='easy')&&!m.tags.some(t=>s.ex.includes(t)));
+  return MEALS.filter(m=>m.slot===kind&&!(m.cook&&s.cook==='easy')&&!(m.cook===2&&s.cook!=='chef')&&!m.tags.some(t=>s.ex.includes(t))&&!(s.ex.includes('nut')&&hasNut(m)));
 }
 function resolveSets(s){
   const out=[];
@@ -394,6 +629,9 @@ function randomSet(s){
   const one=(slot,not)=>{let l=eligible(slot,s).filter(m=>m.id!==not);if(!l.length)l=eligible(slot,s);return l[Math.floor(Math.random()*l.length)].id;};
   const set={b:one('b'),s:one('s'),l:one('l')};
   set.d=one('d',set.l);
+  // 점심과 저녁이 둘 다 단백질이 적은 재료(두부·계란)거나 둘 다 기름진 생선이면 목표를 맞추기 어려워 다시 뽑는다
+  const weak=id=>({tofu:1,egg:1,salmon:2,mackerel:2})[MEAL_BY_ID[id].P]||0;
+  for(let i=0;i<20&&weak(set.l)&&weak(set.l)===weak(set.d);i++)set.d=one('d',set.l);
   return set;
 }
 function weekItems(s,T){
@@ -454,11 +692,31 @@ const SHOP={
   onion:{buy:'양파 3kg',pack:3000,price:200,store:'ssg',q:'양파 3kg',why:'망 단위가 쌉니다.'},
   soymilk:{buy:'무가당 두유 950ml',pack:950,price:240,store:'naver',q:'무가당 두유 950ml',why:'큰 팩이 190ml 낱개의 5분의 1 값입니다. 당류 2g 이하 제품을 고릅니다.'},
   gochu:{buy:'고추장 500g',pack:500,price:700,store:'ssg',q:'고추장 500g',why:'한 번에 10~15g만 써서 한 통이면 몇 달 씁니다.'},
+  salmon:{buy:'냉동 연어 필렛 500g~1kg',pack:500,price:4000,store:'coupang',q:'냉동 연어 필렛',why:'한 끼씩 진공 포장된 냉동 필렛이 생연어보다 싸고 보관이 쉽습니다.'},
+  mackerel:{buy:'순살 고등어 1kg',pack:1000,price:1800,store:'coupang',q:'순살 고등어 1kg',why:'뼈를 바른 냉동 순살이 편합니다. 간이 안 된 제품을 고르면 나트륨이 적습니다.'},
+  squid:{buy:'손질 오징어 냉동 1kg',pack:1000,price:1800,store:'coupang',q:'손질 오징어 냉동',why:'내장과 껍질을 손질한 냉동 제품이 바로 쓸 수 있습니다.'},
+  chickpea:{buy:'병아리콩 통조림 400g',pack:240,price:700,store:'naver',q:'병아리콩 통조림 400g',why:'통조림은 삶을 필요가 없습니다. 마른 콩을 사서 삶으면 3분의 1 값입니다.'},
+  ricepaper:{buy:'라이스페이퍼 300~400g',pack:300,price:900,store:'ssg',q:'라이스페이퍼',why:'한 봉지에 30장 넘게 들어 있어 여러 번 씁니다.'},
+  natto:{buy:'낫토 50g 묶음',pack:400,price:1500,store:'naver',q:'국산콩 낫또',why:'냉동 보관이 되므로 묶음으로 사서 하나씩 해동합니다.'},
+  sundubu:{buy:'순두부 350~400g',pack:400,price:350,store:'ssg',q:'순두부',why:'마트 자체 브랜드가 쌉니다.'},
+  milk:{buy:'저지방 우유 900ml',pack:900,price:300,store:'ssg',q:'저지방 우유 900ml',why:'멸균 우유 묶음은 상온 보관이 되고 더 쌉니다.'},
+  spinach:{buy:'시금치 1단 또는 냉동 1kg',pack:300,price:700,store:'ssg',q:'시금치',why:'냉동 시금치는 데쳐서 얼린 것이라 바로 쓸 수 있고 쌉니다.'},
+  beansprout:{buy:'콩나물 300~500g',pack:300,price:350,store:'ssg',q:'콩나물',why:'채소 중 단백질이 많고 가장 싼 편입니다. 사흘 안에 씁니다.'},
+  zucchini:{buy:'애호박 1개(약 300g)',pack:300,price:600,store:'ssg',q:'애호박',why:'철에 따라 값이 두 배까지 변합니다. 비쌀 때는 양배추로 바꿉니다.'},
+  cucumber:{buy:'오이 3~5개',pack:600,price:500,store:'ssg',q:'오이',why:'봉지 단위가 낱개보다 쌉니다.'},
+  paprika:{buy:'파프리카 1kg(못난이)',pack:1000,price:800,store:'naver',q:'파프리카 1kg',why:'못난이 파프리카가 절반 값입니다. 썰어서 냉동해도 됩니다.'},
+  carrot:{buy:'당근 1kg',pack:1000,price:400,store:'ssg',q:'당근 1kg',why:'흙당근이 세척 당근보다 싸고 오래갑니다.'},
+  kimchi:{buy:'포기김치 1kg',pack:1000,price:800,store:'naver',q:'포기김치 1kg',why:'한 끼 40~100g만 씁니다. 나트륨이 많으니 양을 늘리지 않습니다.'},
+  curry:{buy:'카레가루 100g~1kg',pack:100,price:1500,store:'ssg',q:'카레가루',why:'고형 카레가 아니라 가루 카레를 삽니다. 한 번에 12g만 씁니다.'},
+  doenjang:{buy:'된장 500g',pack:500,price:600,store:'ssg',q:'된장 500g',why:'한 번에 10g 안팎만 써서 한 통이면 몇 달 씁니다.'},
+  pb:{buy:'무가당 땅콩버터 340~500g',pack:340,price:1800,store:'naver',q:'무가당 땅콩버터',why:'원재료가 땅콩 100%인 제품을 고릅니다. 설탕과 팜유가 든 제품이 더 흔합니다.'},
+  sesame:{buy:'참기름 300ml',pack:270,price:2500,store:'ssg',q:'참기름 300ml',why:'한 번에 3g(반 작은술)만 씁니다. 향을 내는 용도라 한 병이면 1년을 씁니다.'},
+  cheese:{buy:'모짜렐라 슈레드 치즈 1kg',pack:1000,price:1400,store:'coupang',q:'모짜렐라 치즈 1kg',why:'대용량을 사서 한 줌씩 나눠 냉동합니다.'},
   olive:{buy:'엑스트라버진 올리브유 1L',pack:900,price:1450,store:'naver',q:'엑스트라버진 올리브유 1L',why:'하루 10g 안팎이라 한 병으로 석 달을 씁니다.'},
   almond:{buy:'구운 아몬드(무염) 1kg',pack:1000,price:1650,store:'naver',q:'구운 아몬드 1kg',why:'대용량 무염 제품을 사서 밀폐 보관합니다.'}
 };
-function shopInfo(id,cook){const s=SHOP[id];return s.buy?s:s[cook];}
-function priceKey(id,cook){return SHOP[id].buy?id:id+':'+cook;}
+function shopInfo(id,cook){const s=SHOP[id];return s.buy?s:s[cook==='easy'?'easy':'cook'];}
+function priceKey(id,cook){return SHOP[id].buy?id:id+':'+(cook==='easy'?'easy':'cook');}
 
 if(typeof module!=='undefined')module.exports={FOODS,MEALS,SHOP,calcTargets,buildDay,buildMeal,sumItems,resolveSets,randomSet,weekItems,shopInfo,priceKey,eligible,trend};
 </script>
@@ -467,9 +725,34 @@ if(typeof module!=='undefined')module.exports={FOODS,MEALS,SHOP,calcTargets,buil
 const KEY='dietboard.v1';
 const DEF={sex:'m',age:35,h:175,w:80,goal:72,act:1.375,rate:0.5,pf:1.6,adj:0,mode:'3s',cook:'easy',ex:[],nsets:2,sets:[],prices:{},log:[],tab:'menu',cur:0,mine:false};
 let S={...DEF};
+let STORE_OK=true, meMsg='';
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 if(!Array.isArray(S.log))S.log=[];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+if(!Array.isArray(S.ex))S.ex=[];
+if(!S.prices||typeof S.prices!=='object')S.prices={};
+if(!(S.v>=2)){S.v=2;S.cook='chef';} // 요리 메뉴가 생기면서 한 번만 전체 메뉴로 넓혀 준다
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));STORE_OK=localStorage.getItem(KEY)!==null;}catch(e){STORE_OK=false;}}
+function stamp(){const d=new Date();return today()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function backupCode(){const o={...S};delete o.tab;return 'DIET1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
+function restoreCode(code){
+  const m=String(code).replace(/\s+/g,'').match(/^DIET1\.([A-Za-z0-9+\/=]+)$/);
+  if(!m)throw new Error('형식');
+  const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  if(!o||typeof o!=='object'||!isFinite(o.w)||!isFinite(o.h))throw new Error('내용');
+  const keep=S.tab;S={...DEF};
+  for(const k of Object.keys(DEF))if(k in o&&typeof o[k]===typeof DEF[k]&&Array.isArray(o[k])===Array.isArray(DEF[k]))S[k]=o[k];
+  S.v=2;S.savedAt=o.savedAt||'';S.tab=keep;S.mine=true;
+}
+function readMe(){
+  const lim={age:[18,90],h:[130,220],w:[35,250],goal:[35,250]}, bad=[];
+  const nm={age:'나이',h:'키',w:'현재 체중',goal:'목표 체중'}, got={};
+  for(const k of Object.keys(lim)){const v=parseFloat($(k).value);if(!isFinite(v)||v<lim[k][0]||v>lim[k][1])bad.push(nm[k]+'('+lim[k][0]+'~'+lim[k][1]+')');else got[k]=v;}
+  if(bad.length)return bad;
+  Object.assign(S,got);S.sex=$('sex').value;
+  for(const k of ['act','rate','pf'])S[k]=parseFloat($(k).value);
+  S.ex=[...document.querySelectorAll('[data-ex]')].filter(x=>x.checked).map(x=>x.dataset.ex);
+  S.mine=true;return null;
+}
 let LIVE=null, liveMsg='';
 const $=id=>document.getElementById(id);
 const won=n=>Math.round(n).toLocaleString('ko-KR');
@@ -537,7 +820,9 @@ function viewMenu(){
   const meals=day.meals.map(m=>{
     const s=sumItems(m.items), el=eligible(m.slot,S);
     const lis=Object.keys(m.items).map(id=>`<li><span>${FOODS[id].n}</span><i></i><span>${amt(id,m.items[id])}</span></li>`).join('');
-    const opts=el.map(x=>`<option value="${x.id}" ${x.id===m.t.id?'selected':''}>${x.name}${x.t?' · '+x.t+'분':''}</option>`).join('');
+    const opt=x=>`<option value="${x.id}" ${x.id===m.t.id?'selected':''}>${x.name}${x.t?' · '+x.t+'분':''}</option>`;
+    const groups={};for(const x of el){const g=x.P?FOODS[x.P].n.replace(/\(.*\)/,''):'간식';(groups[g]=groups[g]||[]).push(x);}
+    const opts=m.slot==='s'?el.map(opt).join(''):Object.keys(groups).map(g=>`<optgroup label="${g} (${groups[g].length})">${groups[g].map(opt).join('')}</optgroup>`).join('');
     const recipe=m.t.steps?`<details><summary>만드는 방법 (${m.t.t}분)</summary>
       <ol>${m.t.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${m.t.tip?`<p class="tip">${m.t.tip}</p>`:''}</details>`:'';
     return `<div class="meal">
@@ -563,10 +848,10 @@ function viewMenu(){
       <label>일주일 차림 수<select id="nsets">
         <option value="1">1가지 (매일 같게)</option><option value="2">2가지 (번갈아)</option><option value="3">3가지</option></select></label>
       <label>조리 방식<select id="cook">
-        <option value="easy">전자레인지만</option><option value="cook">불도 사용</option></select></label>
+        <option value="easy">전자레인지만 (간편)</option><option value="cook">불도 사용 (10~20분)</option><option value="chef">제대로 요리 (양념·조림·전골)</option></select></label>
     </div>
     <div class="sets">${setBtns}<button class="btn ghost" data-shuffle="1">이 차림 무작위로 다시 짜기</button></div>
-    <p class="note">지금 조건에서 고를 수 있는 메뉴는 아침 ${nb}가지, 점심·저녁 ${nm}가지, 간식 ${ns}가지입니다.${S.cook==='easy'?' 조리 방식을 "불도 사용"으로 바꾸면 볶음·구이·면 요리가 추가됩니다.':''}</p>
+    <p class="note">지금 조건에서 고를 수 있는 메뉴는 아침 ${nb}가지, 점심·저녁 ${nm}가지, 간식 ${ns}가지입니다.${S.cook==='easy'?' 조리 방식을 "불도 사용"으로 바꾸면 볶음·구이·면 요리가, "제대로 요리"로 바꾸면 찜닭·닭갈비·전골·조림 같은 요리가 추가됩니다.':S.cook==='cook'?' 조리 방식을 "제대로 요리"로 바꾸면 찜닭·닭갈비·전골·조림처럼 양념 계량까지 적힌 요리가 추가됩니다.':''}</p>
   </section>
   <section class="card">${meals}</section>
   <section class="card">
@@ -579,6 +864,8 @@ function viewMenu(){
       ${bar('식이섬유',tot.fi,T.fi,'var(--mute)','g')}
       ${bar('채소·과일',tot.vf,T.vf,'var(--mute)','g')}
     </div>
+    ${tot.p<T.p*0.9?`<p class="flag">이 조합은 단백질이 ${r(T.p-tot.p)}g 부족합니다. 점심이나 저녁 중 하나를 닭가슴살·돼지고기·새우 메뉴로 바꾸거나, 간식에 계란 2개나 프로틴 쉐이크를 더하세요.</p>`:''}
+    ${tot.k>T.k*1.05?`<p class="flag">이 조합은 목표보다 ${r(tot.k-T.k)}kcal 많습니다. 연어·고등어처럼 기름진 메뉴가 겹치면 그렇습니다. 메뉴 하나를 바꿔 보세요.</p>`:''}
     ${tot.k<T.k*0.93?'<p class="flag">목표 열량이 높아 재료 양의 한도를 넘었습니다. 부족한 만큼 밥, 고구마, 견과를 더 드세요.</p>':''}
     ${tot.vf<T.vf*0.75?'<p class="flag">채소·과일이 400g에 못 미칩니다. 끼니에 양배추나 브로콜리 100g을 더하면 열량은 30kcal쯤만 늘어납니다.</p>':''}
     <p class="note">재료 양은 계량하기 쉬운 단위로 반올림해서 목표와 조금 차이가 납니다. 소금, 후추, 간장, 식초처럼 열량이 거의 없는 양념은 합계에 넣지 않았습니다.</p>
@@ -591,7 +878,7 @@ function viewMe(){
   if(T.floored)warn.push(`계산값이 최소 권장 열량보다 낮아 ${won(T.floor)}kcal로 올렸습니다. 이보다 낮추면 근육과 영양 손실이 커집니다.`);
   if(T.capped)warn.push('선택한 속도는 유지 열량의 25%를 넘게 줄여야 해서, 25%까지만 줄였습니다.');
   if(T.goalBmi&&T.goalBmi<18.5)warn.push(`목표 체중은 BMI ${T.goalBmi.toFixed(1)}로 저체중 범위입니다. 목표를 다시 잡는 편이 좋습니다.`);
-  const ex=[['dairy','유제품'],['egg','계란'],['fish','생선·참치'],['shellfish','새우'],['pork','돼지고기'],['beef','소고기'],['gluten','밀(빵·면)'],['whey','프로틴 파우더']]
+  const ex=[['dairy','유제품'],['egg','계란'],['fish','생선·참치'],['shellfish','새우·오징어'],['pork','돼지고기'],['beef','소고기'],['gluten','밀(빵·면)'],['nut','견과·땅콩버터'],['whey','프로틴 파우더']]
     .map(([v,n])=>`<label><input type="checkbox" data-ex="${v}" ${S.ex.includes(v)?'checked':''}>${n}</label>`).join('');
   return `<section class="card">
     <h2>내 기준</h2>
@@ -613,6 +900,16 @@ function viewMe(){
     </div>
     <div><h3>먹지 않는 재료</h3></div>
     <div class="checks">${ex}</div>
+    <div class="row"><button class="btn" data-saveme="1">내 기준 저장</button>
+      <span class="note" role="status">${meMsg?esc(meMsg):S.savedAt?'마지막 저장 '+esc(S.savedAt):'아직 저장한 적이 없습니다. 지금 보이는 값은 예시입니다.'}</span></div>
+    ${STORE_OK?'':'<p class="flag">이 브라우저는 저장이 막혀 있습니다(시크릿 창이거나 사이트 데이터 저장을 꺼 둔 경우). 창을 닫으면 값이 사라지니, 아래 백업 코드를 복사해 두세요.</p>'}
+    <p class="note">저장한 값은 이 기기의 이 브라우저에만 남습니다. 메뉴 선택, 체중 기록, 직접 입력한 가격도 같이 저장됩니다.</p>
+  </section>
+  <section class="card">
+    <h2>다른 기기로 옮기기</h2>
+    <p class="note">휴대폰과 컴퓨터는 저장 공간이 따로입니다. 한쪽에서 백업 코드를 복사해 다른 쪽에 붙여 넣으면 내 기준, 메뉴, 체중 기록이 그대로 옮겨집니다.</p>
+    <label for="bk">백업 코드<textarea id="bk" rows="3" spellcheck="false" placeholder="다른 기기에서 복사한 코드를 여기에 붙여 넣으세요"></textarea></label>
+    <div class="row"><button class="btn ghost" data-bkmake="1">지금 상태로 코드 만들어 복사</button><button class="btn ghost" data-bkload="1">붙여 넣은 코드 불러오기</button></div>
   </section>
   <section class="card">
     <h2>계산 결과</h2>
@@ -643,7 +940,7 @@ function viewShop(){
     const links=[info.store,'danawa','naver','coupang'].filter((v,i,a)=>a.indexOf(v)===i)
       .map(k=>`<a href="${STORES[k].u+q}" target="_blank" rel="noopener">${STORES[k].n}</a>`);
     const pill={live:'<span class="pill live">조사가</span>',base:'<span class="pill base">기본값</span>',mine:'<span class="pill mine">직접 입력</span>'}[P.src];
-    const live=P.live?`<div class="live"><b>지금 싼 상품 (100g당)</b>${P.live.top.map(t=>`<span>${won(t.price)}원 · <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a></span>`).join('')}${P.live.stale?'<span>이번 수집에서 후보를 찾지 못해 지난 값을 보여줍니다.</span>':''}</div>`:'';
+    const live=P.live?`<div class="live"><b>지금 싼 상품 (100g당)</b>${P.live.top.map(t=>`<span>${won(t.price)}원 · ${t.src?esc(t.src)+' · ':''}<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a></span>`).join('')}${P.live.stale?'<span>이번 수집에서 후보를 찾지 못해 지난 값을 보여줍니다.</span>':''}</div>`:'';
     return `<div class="shop-item">
       <div><b>${FOODS[id].n}</b>${pill}<br>${info.buy}</div>
       <div class="amt">주 ${bigAmt(id,sum[id])}<br>약 ${won(cost)}원</div>
@@ -666,8 +963,8 @@ function viewShop(){
       <button class="btn" data-refresh="1">가격 새로고침</button>
       ${nMine?`<button class="btn ghost" data-clearprices="1">직접 입력한 가격 ${nMine}개 지우기</button>`:''}
     </div>
-    <p class="note">${upd?`${upd}에 다나와 가격비교에서 수집한 값입니다. ${ids.length}개 품목 중 ${nLive}개에 조사가를 썼습니다.`:'가격 파일이 없어 기본값으로 계산했습니다.'} ${esc(liveMsg)}</p>
-    <p class="note">기준가는 품목마다 가장 싼 상품 세 개 중 가운데 값입니다. 배송비는 빠져 있고, 묶음 수량에 따라 실제 결제 금액은 달라집니다.</p>
+    <p class="note">${upd?`${upd}에 ${esc((LIVE.sources||['다나와']).join(', '))}에서 수집한 값입니다. ${ids.length}개 품목 중 ${nLive}개에 조사가를 썼습니다.`:'가격 파일이 없어 기본값으로 계산했습니다.'} ${esc(liveMsg)}</p>
+    <p class="note">기준가는 품목마다 두 번째로 싼 상품의 값입니다. 쿠팡은 자동 수집을 막고 있어 아래 링크로 직접 비교하세요. 배송비는 빠져 있고, 묶음 수량에 따라 실제 결제 금액은 달라집니다.</p>
   </section>
   <section class="card"><div class="shop">${rows}</div></section>`;
 }
@@ -770,17 +1067,39 @@ function render(){
   for(const id of ['mode','nsets','cook','sex','act','rate','pf']){const el=$(id);if(el)el.value=String(S[id]);}
   save();
 }
-function go(tab){S.tab=tab;render();window.scrollTo(0,0);}
+function go(tab){S.tab=tab;meMsg='';render();window.scrollTo(0,0);}
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab);});
 $('view').addEventListener('click',e=>{
   const t=e.target, d=t.dataset;
   if(d.go){e.preventDefault();go(d.go);return;}
+  if(!(d.saveme||d.bkmake||d.bkload))meMsg='';
   const sb=t.closest('[data-set]');
   if(sb){S.cur=+sb.dataset.set;render();return;}
   if(d.shuffle){const sets=resolveSets(S);sets[S.cur]=randomSet(S);S.sets=sets;render();return;}
   if(d.refresh){liveMsg='불러오는 중입니다.';render();loadLive(true);return;}
   if(d.clearprices){S.prices={};render();return;}
+  if(d.saveme){
+    const bad=readMe();
+    if(bad){meMsg='저장하지 못했습니다. 범위를 벗어난 값: '+bad.join(', ');render();return;}
+    S.savedAt=stamp();save();
+    meMsg=STORE_OK?'저장했습니다 ('+S.savedAt+')':'이 브라우저에서는 저장이 막혀 있습니다.';render();return;
+  }
+  if(d.bkmake){
+    const bad=readMe();if(bad){meMsg='범위를 벗어난 값이 있어 코드를 만들지 못했습니다: '+bad.join(', ');render();return;}
+    const code=backupCode();meMsg='';render();
+    const ta=$('bk');ta.value=code;ta.focus();ta.select();
+    const done=ok=>{meMsg=ok?'백업 코드를 복사했습니다. 다른 기기의 이 칸에 붙여 넣으세요.':'코드를 만들었습니다. 아래 칸의 글자를 전부 복사하세요.';const st=document.querySelector('[role=status]');if(st)st.textContent=meMsg;};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false));else done(false);
+    return;
+  }
+  if(d.bkload){
+    const code=$('bk').value;
+    if(!code.trim()){meMsg='붙여 넣은 코드가 없습니다.';render();return;}
+    try{restoreCode(code);S.savedAt=stamp();save();meMsg='불러왔습니다. 이 기기에 저장했습니다.';}
+    catch(err){meMsg='코드를 읽지 못했습니다. 처음부터 끝까지 빠짐없이 복사했는지 확인하세요.';}
+    render();return;
+  }
   if(d.addlog){
     const dt=$('logd').value, w=parseFloat($('logw').value);
     if(!dt||!isFinite(w)||w<35||w>250)return;
@@ -810,6 +1129,7 @@ $('view').addEventListener('change',e=>{
 });
 render();
 loadLive(false);
+if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(function(){/* 설치할 수 없는 환경이면 무시 */});}
 </script>
 </body>
 </html>
