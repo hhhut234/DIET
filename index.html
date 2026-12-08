@@ -67,6 +67,12 @@ input[type=number]{width:110px}
 .grid input,.grid select{width:100%}
 textarea{font:12px/1.4 ui-monospace,Consolas,monospace;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical;word-break:break-all}
 .checks{display:flex;gap:8px 16px;flex-wrap:wrap}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.week .wd{text-align:center;padding:6px 2px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:500}
+.week .wd small{display:block;font-size:11px;font-weight:400;color:var(--mute);white-space:nowrap}
+.week .wd.on{background:var(--soft);border-color:transparent}
+.week .wd.now{border-color:var(--accent)}
+ul.plain{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
 .checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
 .sets{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
 .sets button.set{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;line-height:1.3}
@@ -134,6 +140,7 @@ svg.spark{width:100%;height:120px;display:block}
     <button role="tab" data-tab="menu">메뉴판</button>
     <button role="tab" data-tab="me">내 기준</button>
     <button role="tab" data-tab="shop">장보기</button>
+    <button role="tab" data-tab="fit">운동</button>
     <button role="tab" data-tab="log">체중 기록</button>
     <button role="tab" data-tab="guide">가이드</button>
   </nav>
@@ -718,17 +725,108 @@ const SHOP={
 function shopInfo(id,cook){const s=SHOP[id];return s.buy?s:s[cook==='easy'?'easy':'cook'];}
 function priceKey(id,cook){return SHOP[id].buy?id:id+':'+(cook==='easy'?'easy':'cook');}
 
-if(typeof module!=='undefined')module.exports={FOODS,MEALS,SHOP,calcTargets,buildDay,buildMeal,sumItems,resolveSets,randomSet,weekItems,shopInfo,priceKey,eligible,trend};
+// ── 운동 ──────────────────────────────────────────────
+// r:[최소,최대] 반복 수, sec:[최소,최대] 버티는 초. easy/hard 는 같은 동작의 쉬운·어려운 변형.
+const EXS={
+  squat:{n:'맨몸 스쿼트',part:'하체',r:[12,20],
+    how:['발을 어깨너비로 벌리고 발끝을 살짝 바깥으로 둡니다.','의자에 앉듯 엉덩이를 뒤로 빼며 3초에 걸쳐 내려갑니다. 무릎은 발끝 방향을 따라갑니다.','허벅지가 바닥과 나란해지면 발바닥 전체로 바닥을 밀며 일어섭니다.','가슴은 펴고 시선은 정면, 허리가 둥글게 말리지 않게 합니다.'],
+    easy:'의자에 앉았다 일어서기',hard:'배낭에 책이나 생수를 넣어 안고 하기, 또는 내려가서 2초 멈추기'},
+  pushup:{n:'푸시업',part:'가슴·팔',r:[8,15],
+    how:['손을 어깨보다 조금 넓게 짚고 머리부터 발뒤꿈치까지 일직선을 만듭니다.','팔꿈치를 몸통에서 45도쯤 벌려 가슴이 바닥에 닿기 직전까지 내려갑니다.','엉덩이가 처지거나 솟지 않게 배에 힘을 준 채 밀어 올립니다.','반복 수를 채우지 못하면 쉬운 변형으로 바꿔 끝까지 채웁니다.'],
+    easy:'무릎을 대고 하기, 또는 책상·싱크대에 손을 짚고 하기',hard:'발을 의자에 올리고 하기'},
+  bridge:{n:'힙 브릿지',part:'엉덩이·허벅지 뒤',r:[12,20],
+    how:['등을 대고 누워 무릎을 세우고 발을 엉덩이 가까이 둡니다.','발뒤꿈치로 바닥을 밀어 엉덩이를 들어 올립니다. 어깨부터 무릎까지 일직선이 되면 멈춥니다.','맨 위에서 엉덩이를 1초 조이고 천천히 내립니다.','허리를 꺾어 높이 올리지 않습니다. 엉덩이에 힘이 들어가야 맞습니다.'],
+    easy:'올라가는 높이를 줄이기',hard:'한 다리를 펴 들고 한쪽씩 하기'},
+  bagrow:{n:'배낭 로우',part:'등',r:[10,15],
+    how:['배낭에 책이나 생수병을 넣어 5~10kg으로 만듭니다.','한 손과 같은 쪽 무릎을 의자에 올리고 등을 바닥과 나란히 폅니다.','반대 손으로 배낭을 잡고 팔꿈치를 뒤로 당겨 옆구리까지 끌어올립니다.','맨 위에서 1초 멈추고 천천히 내립니다. 한쪽을 다 하고 반대쪽을 합니다.'],
+    easy:'배낭 무게 줄이기',hard:'배낭 무게 늘리기, 내리는 동작을 3초로 늘리기'},
+  plank:{n:'플랭크',part:'코어',sec:[20,60],
+    how:['팔꿈치를 어깨 바로 아래에 두고 엎드립니다.','발끝으로 몸을 들어 머리부터 발뒤꿈치까지 일직선을 만듭니다.','배꼽을 등 쪽으로 당기고 엉덩이를 조입니다. 숨은 참지 않습니다.','허리가 처지기 시작하면 그 자리에서 끝냅니다. 자세가 무너진 시간은 세지 않습니다.'],
+    easy:'무릎을 대고 하기',hard:'한 발을 살짝 들기'},
+  lunge:{n:'뒤로 딛는 런지',part:'하체',r:[8,12],
+    how:['똑바로 서서 한 발을 크게 뒤로 딛습니다.','양 무릎이 90도가 될 때까지 수직으로 내려갑니다. 뒷무릎은 바닥에 닿기 직전까지.','앞발 뒤꿈치로 밀어 제자리로 돌아옵니다.','한쪽을 다 채우고 반대쪽을 합니다. 적힌 횟수는 한쪽 기준입니다.'],
+    easy:'벽이나 의자를 짚고 하기, 내려가는 깊이 줄이기',hard:'양손에 생수병 들기'},
+  pike:{n:'파이크 푸시업',part:'어깨',r:[6,12],
+    how:['푸시업 자세에서 발을 손 쪽으로 걸어와 엉덩이를 높이 들어 몸을 ㅅ자로 만듭니다.','팔꿈치를 굽혀 정수리가 양손 사이 앞쪽 바닥을 향하게 내려갑니다.','머리가 바닥에 닿기 직전에 밀어 올립니다.','목에 힘을 빼고 어깨로 민다는 느낌으로 합니다.'],
+    easy:'생수병(2L)을 양손에 들고 머리 위로 밀어 올리기',hard:'발을 의자에 올리고 하기'},
+  goodmorning:{n:'굿모닝(힙 힌지)',part:'허벅지 뒤·허리',r:[12,15],
+    how:['발을 골반 너비로 벌리고 손을 가슴 앞에 모읍니다.','무릎을 살짝만 굽힌 채 엉덩이를 뒤로 쭉 빼며 상체를 숙입니다.','허벅지 뒤가 당기면 멈추고, 엉덩이를 앞으로 밀며 일어섭니다.','등은 처음부터 끝까지 곧게 폅니다. 허리를 굽히는 동작이 아니라 엉덩이를 접는 동작입니다.'],
+    easy:'숙이는 깊이 줄이기',hard:'배낭을 가슴에 안고 하기, 또는 한 다리로 하기'},
+  towelrow:{n:'수건 문고리 로우',part:'등',r:[8,12],
+    how:['튼튼한 문의 양쪽 손잡이에 수건을 걸고 문을 닫힌 쪽으로 당겨지게 섭니다.','수건 양 끝을 잡고 발을 문 가까이 둔 채 팔을 펴 몸을 뒤로 기울입니다.','팔꿈치를 뒤로 당겨 가슴을 손 쪽으로 끌어옵니다. 몸은 일직선을 유지합니다.','문과 손잡이가 체중을 버티는지 먼저 확인하세요. 불안하면 배낭 로우로 바꿉니다.'],
+    easy:'발을 뒤로 빼 몸을 덜 기울이기',hard:'발을 앞으로 보내 몸을 더 눕히기'},
+  deadbug:{n:'데드버그',part:'코어',r:[8,12],
+    how:['등을 대고 누워 팔은 천장으로, 무릎은 90도로 들어 올립니다.','허리를 바닥에 붙인 채 오른팔과 왼다리를 동시에 천천히 뻗습니다.','바닥에 닿기 직전에 돌아오고 반대쪽을 합니다. 양쪽을 합쳐 1회입니다.','허리가 바닥에서 뜨면 뻗는 범위를 줄입니다.'],
+    easy:'다리만 번갈아 뻗기',hard:'뻗은 자세에서 2초 멈추기'},
+  sideplank:{n:'사이드 플랭크',part:'옆구리',sec:[15,40],
+    how:['옆으로 누워 팔꿈치를 어깨 아래에 둡니다.','골반을 들어 머리부터 발까지 일직선을 만듭니다.','골반이 뒤로 빠지거나 처지지 않게 버팁니다.','적힌 시간은 한쪽 기준입니다. 양쪽을 다 합니다.'],
+    easy:'무릎을 굽혀 대고 하기',hard:'위쪽 다리 들기'},
+  // 헬스장
+  legpress:{n:'레그 프레스',part:'하체',r:[10,12],
+    how:['등과 엉덩이를 등받이에 붙이고 발을 발판 가운데에 어깨너비로 둡니다.','안전장치를 풀고 무릎이 90도가 될 때까지 3초에 걸쳐 내립니다.','발바닥 전체로 밀어 올리되 무릎을 끝까지 잠그지 않습니다.','엉덩이가 등받이에서 말려 올라오면 너무 깊이 내린 것입니다.'],
+    easy:'무게 줄이기',hard:'무게 늘리기'},
+  goblet:{n:'고블릿 스쿼트',part:'하체',r:[8,12],
+    how:['덤벨이나 케틀벨 하나를 가슴 앞에 세워 양손으로 받칩니다.','발을 어깨너비로 벌리고 팔꿈치가 무릎 안쪽을 스칠 만큼 깊이 앉습니다.','가슴을 세운 채 발바닥으로 밀어 일어섭니다.','무게가 몸 앞에 있어 상체가 서기 쉬워, 바벨 스쿼트 전에 배우기 좋은 동작입니다.'],
+    easy:'무게 줄이기',hard:'바벨 스쿼트로 넘어가기'},
+  dbbench:{n:'덤벨 벤치 프레스',part:'가슴·팔',r:[8,12],
+    how:['벤치에 누워 덤벨을 가슴 옆에 두고 발은 바닥에 단단히 딛습니다.','어깨뼈를 모아 벤치에 붙인 채 덤벨을 가슴 위로 밀어 올립니다.','팔꿈치를 몸통에서 45도쯤 벌려 3초에 걸쳐 내립니다.','덤벨을 위에서 부딪치지 않습니다. 마지막 반복이 버거우면 무릎으로 받쳐 일어납니다.'],
+    easy:'체스트 프레스 머신',hard:'무게 늘리기'},
+  latpull:{n:'랫 풀다운',part:'등',r:[8,12],
+    how:['허벅지 패드를 다리에 맞게 고정하고 바를 어깨보다 넓게 잡습니다.','가슴을 살짝 들고 팔꿈치를 아래로 끌어내려 바를 쇄골 쪽으로 당깁니다.','어깨가 귀 쪽으로 올라가지 않게 하고 천천히 돌려보냅니다.','몸을 뒤로 젖혀 반동으로 당기면 무게가 무거운 것입니다.'],
+    easy:'무게 줄이기',hard:'턱걸이(보조 밴드)'},
+  rdl:{n:'루마니안 데드리프트',part:'허벅지 뒤·엉덩이',r:[8,12],
+    how:['덤벨이나 바벨을 허벅지 앞에 들고 발을 골반 너비로 섭니다.','무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 무게를 다리에 붙여 내립니다.','정강이 중간쯤, 허벅지 뒤가 팽팽해지면 엉덩이를 앞으로 밀며 일어섭니다.','등은 내내 곧게. 등이 말리면 무게를 줄이거나 덜 내립니다.'],
+    easy:'맨몸 굿모닝으로 동작 익히기',hard:'무게 늘리기'},
+  ohp:{n:'덤벨 숄더 프레스',part:'어깨',r:[8,12],
+    how:['등받이를 세운 벤치에 앉아 덤벨을 귀 옆 높이에 듭니다.','허리를 과하게 꺾지 않고 머리 위로 밀어 올립니다.','팔꿈치가 어깨 높이보다 조금 아래로 올 때까지 천천히 내립니다.','어깨가 아프면 손바닥이 마주 보게 잡습니다.'],
+    easy:'숄더 프레스 머신',hard:'서서 하기'},
+  seatrow:{n:'시티드 로우',part:'등',r:[10,12],
+    how:['발판에 발을 딛고 무릎을 살짝 굽혀 허리를 세웁니다.','팔꿈치를 몸 옆으로 당겨 손잡이를 배꼽 쪽으로 끌어옵니다.','어깨뼈를 모아 1초 멈추고 천천히 폅니다.','상체가 앞뒤로 흔들리지 않게 합니다.'],
+    easy:'무게 줄이기',hard:'무게 늘리기'},
+  legcurl:{n:'레그 컬',part:'허벅지 뒤',r:[10,15],
+    how:['패드가 발목 바로 위에 오도록 기구를 맞춥니다.','엉덩이를 붙인 채 발뒤꿈치를 엉덩이 쪽으로 당깁니다.','끝에서 1초 멈추고 3초에 걸쳐 돌려보냅니다.'],
+    easy:'무게 줄이기',hard:'무게 늘리기'},
+  cablecrunch:{n:'케이블 크런치',part:'코어',r:[10,15],
+    how:['케이블 앞에 무릎 꿇고 로프를 머리 양옆에 잡습니다.','엉덩이는 고정하고 갈비뼈를 골반 쪽으로 말아 내립니다.','배가 조여지면 1초 멈추고 천천히 올라옵니다.','팔로 당기지 않습니다. 케이블이 없으면 플랭크로 바꿉니다.'],
+    easy:'플랭크',hard:'무게 늘리기'},
+};
+const ROUTINES={
+  home:{A:{name:'전신 A',ex:['squat','pushup','bridge','bagrow','plank']},
+        B:{name:'전신 B',ex:['lunge','pike','goodmorning','towelrow','deadbug','sideplank']}},
+  gym:{A:{name:'전신 A',ex:['legpress','dbbench','latpull','rdl','plank']},
+       B:{name:'전신 B',ex:['goblet','ohp','seatrow','legcurl','cablecrunch']}},
+};
+const WK_DAYS={2:[0,3],3:[0,2,4],4:[0,1,3,4]};
+// 유산소 강도(MET): 2011 Compendium of Physical Activities 기준 근사값
+const CARDIO={walk:['빠르게 걷기',4.3],stairs:['계단 오르기',8.0],bike:['자전거(보통 속도)',6.8],indoor:['실내 자전거(가볍게)',5.5],jog:['조깅',7.0],swim:['수영(자유형 천천히)',5.8],rope:['줄넘기',10.0],hike:['등산',6.0]};
+function workoutPlan(wk){
+  const R=ROUTINES[wk.place]||ROUTINES.home, sets=[2,3,4][wk.lv]||3;
+  const days=WK_DAYS[wk.days]||WK_DAYS[3];
+  const week=[null,null,null,null,null,null,null];
+  days.forEach((d,i)=>{week[d]='AB'[i%2];});
+  const sessions={};
+  for(const k of ['A','B']){
+    const items=R[k].ex.map(id=>{const e=EXS[id];return {id,sets:e.sec?Math.min(sets,3):sets,lo:(e.r||e.sec)[0],hi:(e.r||e.sec)[1],sec:!!e.sec};});
+    const moves=items.reduce((a,x)=>a+x.sets,0);
+    sessions[k]={key:k,name:R[k].name,items,min:Math.round((moves*2.2+5)/5)*5};
+  }
+  return {sessions,week,days:days.length,sets};
+}
+function burn(met,kg,min){return Math.round(met*kg*min/60);}
+
+if(typeof module!=='undefined')module.exports={EXS,ROUTINES,CARDIO,workoutPlan,burn,FOODS,MEALS,SHOP,calcTargets,buildDay,buildMeal,sumItems,resolveSets,randomSet,weekItems,shopInfo,priceKey,eligible,trend};
 </script>
 
 <script id="ui">
 const KEY='dietboard.v1';
-const DEF={sex:'m',age:35,h:175,w:80,goal:72,act:1.375,rate:0.5,pf:1.6,adj:0,mode:'3s',cook:'easy',ex:[],nsets:2,sets:[],prices:{},log:[],tab:'menu',cur:0,mine:false};
+const DEF={sex:'m',age:35,h:175,w:80,goal:72,act:1.375,rate:0.5,pf:1.6,adj:0,mode:'3s',cook:'easy',ex:[],nsets:2,sets:[],prices:{},log:[],tab:'menu',cur:0,mine:false,wk:{place:'home',days:3,lv:0,act:'walk',min:30,cdays:3,done:[]}};
 let S={...DEF};
 let STORE_OK=true, meMsg='';
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 if(!Array.isArray(S.log))S.log=[];
 if(!Array.isArray(S.ex))S.ex=[];
+S.wk={...DEF.wk,...(S.wk&&typeof S.wk==='object'?S.wk:{})};if(!Array.isArray(S.wk.done))S.wk.done=[];
+let fitShow='';
 if(!S.prices||typeof S.prices!=='object')S.prices={};
 if(!(S.v>=2)){S.v=2;S.cook='chef';} // 요리 메뉴가 생기면서 한 번만 전체 메뉴로 넓혀 준다
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));STORE_OK=localStorage.getItem(KEY)!==null;}catch(e){STORE_OK=false;}}
@@ -741,7 +839,7 @@ function restoreCode(code){
   if(!o||typeof o!=='object'||!isFinite(o.w)||!isFinite(o.h))throw new Error('내용');
   const keep=S.tab;S={...DEF};
   for(const k of Object.keys(DEF))if(k in o&&typeof o[k]===typeof DEF[k]&&Array.isArray(o[k])===Array.isArray(DEF[k]))S[k]=o[k];
-  S.v=2;S.savedAt=o.savedAt||'';S.tab=keep;S.mine=true;
+  S.wk={...DEF.wk,...S.wk};if(!Array.isArray(S.wk.done))S.wk.done=[];S.v=2;S.savedAt=o.savedAt||'';S.tab=keep;S.mine=true;
 }
 function readMe(){
   const lim={age:[18,90],h:[130,220],w:[35,250],goal:[35,250]}, bad=[];
@@ -969,6 +1067,96 @@ function viewShop(){
   <section class="card"><div class="shop">${rows}</div></section>`;
 }
 
+function mondayOf(ds){const d=new Date(ds+'T00:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function viewFit(){
+  const W=S.wk, T=calcTargets(S), P=workoutPlan(W);
+  const td=today(), dow=(new Date(td+'T00:00:00').getDay()+6)%7;
+  const todayKey=P.week[dow];
+  if(!fitShow)fitShow=todayKey||'A';
+  const ses=P.sessions[fitShow];
+  const sel=(v,c)=>String(v)===String(c)?'selected':'';
+  const weekLine=DAYS.map((n,i)=>`<span class="wd${P.week[i]?' on':''}${i===dow?' now':''}">${n}<small>${P.week[i]?'근력 '+P.week[i]:'걷기'}</small></span>`).join('');
+  const done=Array.isArray(W.done)?W.done:[];
+  const mon=mondayOf(td), nWeek=done.filter(d=>d>=mon).length, didToday=done.includes(td);
+  const last4=[0,1,2,3].map(i=>{const a=new Date(mon+'T00:00:00');a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return done.filter(d=>d>=f(a)&&d<f(b)).length;});
+  const exs=ses.items.map((it,i)=>{
+    const e=EXS[it.id];
+    const dose=it.sec?`${it.sets}세트 × ${it.lo}~${it.hi}초`:`${it.sets}세트 × ${it.lo}~${it.hi}회`;
+    return `<div class="meal">
+      <div class="meal-head">
+        <div><div class="slot">${i+1} · ${e.part}</div><div class="meal-name">${e.n}</div></div>
+        <div class="meal-num">${dose}</div>
+      </div>
+      <details><summary>하는 방법</summary>
+        <ol>${e.how.map(x=>`<li>${x}</li>`).join('')}</ol>
+        <p class="tip">힘들면: ${e.easy}<br>쉬워지면: ${e.hard}</p></details>
+    </div>`;
+  }).join('');
+  const met=CARDIO[W.act]||CARDIO.walk, cMin=W.min||30;
+  const cK=burn(met[1],S.w,cMin), sK=burn(3.5,S.w,ses.min);
+  const weekK=sK*P.days+cK*(W.cdays||3);
+  const heavy=T.bmi>=30;
+  return `<section class="card">
+    <h2>운동</h2>
+    <div class="row">
+      <label>장소<select id="wkplace"><option value="home" ${sel(W.place,'home')}>집 (기구 없이)</option><option value="gym" ${sel(W.place,'gym')}>헬스장</option></select></label>
+      <label>근력운동 횟수<select id="wkdays"><option value="2" ${sel(W.days,2)}>주 2회</option><option value="3" ${sel(W.days,3)}>주 3회</option><option value="4" ${sel(W.days,4)}>주 4회</option></select></label>
+      <label>수준<select id="wklv"><option value="0" ${sel(W.lv,0)}>처음 (2세트)</option><option value="1" ${sel(W.lv,1)}>보통 (3세트)</option><option value="2" ${sel(W.lv,2)}>익숙함 (4세트)</option></select></label>
+    </div>
+    <div class="week">${weekLine}</div>
+    <p class="note">근력운동은 같은 부위를 연달아 하지 않도록 하루 이상 띄웠습니다. ${P.days===3?'주 3회는 이번 주 A·B·A, 다음 주 B·A·B로 번갈아 합니다. ':''}요일은 사정에 맞게 옮겨도 되지만 순서는 A, B를 번갈아 지키세요.</p>
+    ${heavy?'<p class="flag">BMI 30 이상에서는 달리기·줄넘기처럼 뛰는 운동이 무릎과 발목에 부담이 큽니다. 처음 두세 달은 걷기, 자전거, 수영으로 유산소를 하고 근력운동은 쉬운 변형부터 시작하세요.</p>':''}
+  </section>
+  <section class="card">
+    <div class="sets">
+      <button class="set" data-fit="A" aria-pressed="${fitShow==='A'}">전신 A<small>${P.sessions.A.min}분쯤</small></button>
+      <button class="set" data-fit="B" aria-pressed="${fitShow==='B'}">전신 B<small>${P.sessions.B.min}분쯤</small></button>
+    </div>
+    <p class="note">${todayKey?`오늘(${DAYS[dow]})은 근력 ${todayKey} 하는 날입니다.`:`오늘(${DAYS[dow]})은 근력운동을 쉬고 걷는 날입니다.`} 시작 전 5분간 제자리 걷기와 팔·다리 돌리기로 몸을 풀고, 세트 사이는 60~90초 쉽니다.</p>
+    ${exs}
+    <div class="row"><button class="btn" data-fitdone="1">${didToday?'오늘 기록 취소':'오늘 운동 완료로 기록'}</button>
+      <span class="note">이번 주 ${nWeek}회 / 목표 ${P.days}회 · 지난 4주 ${last4.slice().reverse().join(' → ')}회</span></div>
+  </section>
+  <section class="card">
+    <h3>늘려 가는 방법</h3>
+    <ul class="plain">
+      <li>적힌 범위의 아래 숫자로 시작합니다. 마지막 두세 번이 힘들지만 자세는 유지되는 정도가 맞습니다.</li>
+      <li>모든 세트에서 위 숫자를 채우면 다음 번에 ${W.place==='gym'?'무게를 2.5~5kg(작은 덤벨은 1~2kg) 올리고':'"쉬워지면"에 적힌 변형으로 바꾸고'} 다시 아래 숫자부터 합니다.</li>
+      <li>감량 중에는 기록이 잘 늘지 않는 것이 정상입니다. 무게와 횟수를 지키는 것만으로 근육이 유지됩니다.</li>
+      <li>관절이 찌르듯 아프면 그 동작은 바로 멈춥니다. 근육이 뻐근한 것은 괜찮습니다.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>유산소와 걷기</h2>
+    <div class="row">
+      <label>종목<select id="wkact">${Object.keys(CARDIO).map(k=>`<option value="${k}" ${sel(W.act,k)}>${CARDIO[k][0]}</option>`).join('')}</select></label>
+      <label>한 번에 (분)<input type="number" id="wkmin" min="5" max="180" step="5" value="${cMin}"></label>
+      <label>주 몇 번<select id="wkcdays">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${sel(W.cdays||3,n)}>주 ${n}회</option>`).join('')}</select></label>
+    </div>
+    <dl class="kv">
+      <dt>${met[0]} ${cMin}분</dt><dd>약 ${won(cK)} kcal (체중 ${S.w}kg 기준)</dd>
+      <dt>근력운동 1회 (${ses.min}분)</dt><dd>약 ${won(sK)} kcal</dd>
+      <dt>일주일 합계</dt><dd>약 ${won(weekK)} kcal · 유산소 ${cMin*(W.cdays||3)}분</dd>
+    </dl>
+    ${cMin*(W.cdays||3)<150?`<p class="flag">유산소가 주 ${cMin*(W.cdays||3)}분입니다. 권장량은 주 150분 이상(빠르게 걷기 기준)이라 ${150-cMin*(W.cdays||3)}분이 모자랍니다. 한 번에 몰아 하지 않고 10분씩 나눠도 됩니다.</p>`:''}
+    <ul class="plain">
+      <li>운동을 따로 하지 않는 날도 하루 7,000~10,000보를 걷습니다. 지금 걸음 수가 적다면 일주일에 1,000보씩 늘립니다.</li>
+      <li>강도는 "숨은 차지만 짧은 문장은 말할 수 있는 정도"가 기준입니다.</li>
+      <li>운동으로 쓴 열량만큼 더 먹지 않습니다. 내 기준의 활동량에 이미 운동이 들어 있어, 더 먹으면 두 번 계산됩니다.</li>
+      <li>운동 횟수가 달라졌다면 <a href="#" data-go="me">내 기준</a>의 활동량도 맞춰 바꾸세요.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h3>근거와 한계</h3>
+    <ul class="plain">
+      <li>세계보건기구(WHO) 2020 신체활동 지침: 성인은 주 150~300분의 중강도 유산소와 주 2일 이상의 근력운동을 권합니다. 이 화면의 기본 구성이 그 기준입니다.</li>
+      <li>열량을 줄이는 동안 근력운동과 충분한 단백질을 같이 해야 빠지는 체중 가운데 근육의 비중이 줄어듭니다. 그래서 유산소보다 근력운동을 먼저 넣었습니다.</li>
+      <li>소모 열량은 운동 강도 표(Compendium of Physical Activities)의 평균값에 체중과 시간을 곱한 추정치로, 실제와 20~30% 차이 날 수 있습니다.</li>
+      <li>심장 질환, 고혈압, 당뇨, 관절 질환이 있거나 임신 중이면 시작 전에 의사와 상의하세요. 운동 중 가슴 통증, 어지러움, 심한 숨참이 오면 바로 멈춥니다.</li>
+    </ul>
+  </section>`;
+}
+
 function viewLog(){
   const T=calcTargets(S), tr=trend(S.log);
   let advice='<p class="note">2주 이상에 걸쳐 4번 넘게 기록하면 실제 감량 속도를 계산해 열량을 조정할지 알려 드립니다. 아침에 화장실을 다녀온 뒤 같은 조건으로 재면 정확합니다.</p>';
@@ -1063,7 +1251,7 @@ function viewGuide(){
 
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
-  $('view').innerHTML=({menu:viewMenu,me:viewMe,shop:viewShop,log:viewLog,guide:viewGuide}[S.tab]||viewMenu)();
+  $('view').innerHTML=({menu:viewMenu,me:viewMe,shop:viewShop,fit:viewFit,log:viewLog,guide:viewGuide}[S.tab]||viewMenu)();
   for(const id of ['mode','nsets','cook','sex','act','rate','pf']){const el=$(id);if(el)el.value=String(S[id]);}
   save();
 }
@@ -1079,6 +1267,9 @@ $('view').addEventListener('click',e=>{
   if(d.shuffle){const sets=resolveSets(S);sets[S.cur]=randomSet(S);S.sets=sets;render();return;}
   if(d.refresh){liveMsg='불러오는 중입니다.';render();loadLive(true);return;}
   if(d.clearprices){S.prices={};render();return;}
+  const fb=t.closest('[data-fit]');
+  if(fb){fitShow=fb.dataset.fit;render();return;}
+  if(d.fitdone){const td=today(),a=S.wk.done;S.wk.done=(a.includes(td)?a.filter(x=>x!==td):a.concat(td)).sort().slice(-200);render();return;}
   if(d.saveme){
     const bad=readMe();
     if(bad){meMsg='저장하지 못했습니다. 범위를 벗어난 값: '+bad.join(', ');render();return;}
@@ -1118,6 +1309,12 @@ $('view').addEventListener('change',e=>{
   }else if(t.dataset.price){
     const v=parseFloat(t.value);
     if(isFinite(v)&&v>=0)S.prices[t.dataset.price]=v;else delete S.prices[t.dataset.price];
+  }else if(['wkplace','wkact'].includes(t.id)){
+    S.wk[t.id.slice(2)]=t.value;
+  }else if(['wkdays','wklv','wkmin','wkcdays'].includes(t.id)){
+    const v=parseFloat(t.value);
+    if(!isFinite(v)||v<0||(t.id==='wkmin'&&(v<5||v>180))){render();return;}
+    S.wk[t.id.slice(2)]=v; if(t.id==='wkdays')fitShow='';
   }else if(['mode','cook','sex'].includes(t.id)){
     S[t.id]=t.value; if(t.id==='sex')S.mine=true;
   }else if(['nsets','act','rate','pf','age','h','w','goal'].includes(t.id)){

@@ -6,7 +6,7 @@
 - PC에서 바로 쓰기: `실행.bat` 더블클릭 (가격을 새로 받고 브라우저로 엽니다. Node와 Python 필요)
 
 ## 파일
-- `index.html` 앱 본체 (계산 로직, 메뉴 137가지 포함)
+- `index.html` 앱 본체 (계산 로직, 메뉴 137가지, 운동 루틴 포함)
 - `prices.json` 품목별 가격. GitHub Actions가 매일 06시·18시에 갱신합니다.
 - `tools/collect-prices.js` 가격 수집기 (다나와 가격비교, 마켓컬리, 롯데온)
 - `tests/check.js` 계산 검증 (`node tests/check.js`)

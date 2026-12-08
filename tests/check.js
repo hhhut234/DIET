@@ -38,6 +38,18 @@ for (const s of people) {
   console.log(` 조합 ${n}개, 열량 최대 오차 ${(worstK * 100).toFixed(1)}%, 단백질 최대 부족 ${(worstP * 100).toFixed(1)}%, 화면 경고 대상 ${flagged}개`);
 }
 
+// 운동: 루틴의 모든 동작이 동작표에 있고 설명이 있는지
+for (const place of Object.keys(L.ROUTINES)) for (const days of [2, 3, 4]) for (const lv of [0, 1, 2]) {
+  const P = L.workoutPlan({ place, days, lv });
+  if (P.week.filter(Boolean).length !== days) fail('운동 요일 수 ' + place + days);
+  for (const k of ['A', 'B']) for (const it of P.sessions[k].items) {
+    const e = L.EXS[it.id];
+    if (!e || !e.how || e.how.length < 3 || !e.easy || !e.hard) fail('운동 동작 ' + it.id);
+    if (!(it.sets >= 2 && it.lo < it.hi)) fail('운동 세트 ' + it.id);
+  }
+}
+if (L.burn(4.3, 80, 30) !== 172) fail('burn');
+
 // 3) 체중 추세
 const log = []; for (let i = 0; i < 21; i += 3) log.push({ d: new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10), w: 80 - i * 0.07 });
 const tr = L.trend(log); console.log('\n추세 kg/주', tr && tr.perWeek.toFixed(2), '(기대 -0.49)');
