@@ -162,6 +162,18 @@ const SOURCES = [['다나와', danawa], ['마켓컬리', kurly], ['롯데온', l
   console.log('요청 성공', okBySrc, '실패', errBySrc);
   // 접속이 막히거나 페이지 구조가 바뀌어 거의 못 받았으면, 지난 파일을 덮어쓰지 않고 실패로 끝낸다.
   if (Object.keys(items).length < 20) { console.error('수집된 품목이 너무 적어 저장하지 않습니다.'); process.exit(1); }
+  // 다나와가 통째로 빠진 결과로, 다나와가 들어 있는 최근(48시간 이내) 자료를 덮어쓰지 않는다.
+  // GitHub 서버에서는 다나와가 수집되지 않아, PC에서 올린 자료를 지키기 위한 장치다.
+  if (!okBySrc['다나와']) {
+    try {
+      const old = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+      const ageH = (Date.now() - new Date(old.updated).getTime()) / 36e5;
+      if ((old.sources || []).includes('다나와') && ageH < 48) {
+        console.log(`다나와 수집 실패. 다나와가 포함된 ${ageH.toFixed(1)}시간 전 자료를 그대로 둡니다.`);
+        return;
+      }
+    } catch (e) { /* 기존 파일이 없거나 깨졌으면 그냥 저장 */ }
+  }
   fs.writeFileSync(outPath, JSON.stringify({ updated: new Date().toISOString(), sources: Object.keys(okBySrc), items }, null, 1));
   console.log('저장:', outPath, Object.keys(items).length + '/' + ITEMS.length);
 })();
