@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:26:38.996Z",
+ "updated": "2026-12-23T09:51:15.186Z",
  "sources": [
   "마켓컬리"
  ],
@@ -133,13 +133,19 @@
    ]
   },
   "salmon": {
-   "price": 6300,
-   "low": 6145,
-   "n": 2,
+   "price": 6145,
+   "low": 5233,
+   "n": 3,
    "by": {
-    "마켓컬리": 2
+    "마켓컬리": 3
    },
    "top": [
+    {
+     "price": 5233,
+     "src": "마켓컬리",
+     "name": "[Ozen] 시즈닝 연어스테이크 240g (냉동)",
+     "url": "https://www.kurly.com/goods/1001749486"
+    },
     {
      "price": 6145,
      "src": "마켓컬리",
@@ -240,14 +246,14 @@
   },
   "tuna": {
    "price": 2072,
-   "low": 1915,
+   "low": 1998,
    "n": 6,
    "by": {
     "마켓컬리": 6
    },
    "top": [
     {
-     "price": 1915,
+     "price": 1998,
      "src": "마켓컬리",
      "name": "[동원] 살코기 참치 150g X 4캔",
      "url": "https://www.kurly.com/goods/1000643310"
@@ -259,10 +265,10 @@
      "url": "https://www.kurly.com/goods/5136186"
     },
     {
-     "price": 2155,
+     "price": 2198,
      "src": "마켓컬리",
-     "name": "[동원] 살코기 참치 85g X 6캔",
-     "url": "https://www.kurly.com/goods/1000087276"
+     "name": "[사조] 살코기참치(안심) 100g*4",
+     "url": "https://www.kurly.com/goods/1001483336"
     }
    ]
   },
@@ -361,11 +367,11 @@
    ]
   },
   "egg:cook": {
-   "price": 533,
+   "price": 705,
    "low": 421,
-   "n": 8,
+   "n": 7,
    "by": {
-    "마켓컬리": 8
+    "마켓컬리": 7
    },
    "top": [
     {
@@ -375,16 +381,16 @@
      "url": "https://www.kurly.com/goods/1001765838"
     },
     {
-     "price": 533,
-     "src": "마켓컬리",
-     "name": "[KF365] 무항생제 1+등급란 L(대란) 30구(15구*2ea)",
-     "url": "https://www.kurly.com/goods/1000363410"
-    },
-    {
      "price": 705,
      "src": "마켓컬리",
      "name": "[KF365] 무항생제 달걀 XL(특란) 30구(15구*2ea)",
      "url": "https://www.kurly.com/goods/1000127449"
+    },
+    {
+     "price": 770,
+     "src": "마켓컬리",
+     "name": "[KF365] 무항생제 1+등급 백색란 XL(특란) 30구 (15구*2ea)",
+     "url": "https://www.kurly.com/goods/1002324173"
     }
    ]
   },
@@ -405,7 +411,7 @@
     {
      "price": 995,
      "src": "마켓컬리",
-     "name": "[매일] 바이오 그릭 요거트 무가당 플레인 400g",
+     "name": "[매일] 바이오 그릭 요거트 락토프리 무가당 플레인 400g",
      "url": "https://www.kurly.com/goods/5097217"
     },
     {
@@ -473,19 +479,13 @@
    ]
   },
   "rice:easy": {
-   "price": 607,
-   "low": 596,
-   "n": 7,
+   "price": 634,
+   "low": 607,
+   "n": 3,
    "by": {
-    "마켓컬리": 7
+    "마켓컬리": 3
    },
    "top": [
-    {
-     "price": 596,
-     "src": "마켓컬리",
-     "name": "[컬리X햇반] 향긋한 골든퀸현미쌀밥 200g*36입 (1박스)",
-     "url": "https://www.kurly.com/goods/1001485260"
-    },
     {
      "price": 607,
      "src": "마켓컬리",
@@ -493,10 +493,16 @@
      "url": "https://www.kurly.com/goods/1000044601"
     },
     {
-     "price": 625,
+     "price": 634,
      "src": "마켓컬리",
-     "name": "[동원] 양반100밥 현미밥 130g*24입",
-     "url": "https://www.kurly.com/goods/1001084617"
+     "name": "[햇반] 발아현미밥 210g * 36입",
+     "url": "https://www.kurly.com/goods/1001985683"
+    },
+    {
+     "price": 642,
+     "src": "마켓컬리",
+     "name": "[오뚜기]  가뿐한끼 현미밥 150g X 30입",
+     "url": "https://www.kurly.com/goods/1000050990"
     }
    ]
   },
@@ -725,9 +731,9 @@
   "banana": {
    "price": 296,
    "low": 256,
-   "n": 10,
+   "n": 11,
    "by": {
-    "마켓컬리": 10
+    "마켓컬리": 11
    },
    "top": [
     {
@@ -752,17 +758,17 @@
   },
   "apple": {
    "price": 762,
-   "low": 664,
+   "low": 747,
    "n": 14,
    "by": {
     "마켓컬리": 14
    },
    "top": [
     {
-     "price": 664,
+     "price": 747,
      "src": "마켓컬리",
-     "name": "[의성眞] 시나노골드 사과3kg (11~12입)",
-     "url": "https://www.kurly.com/goods/1000914411"
+     "name": "[의성眞]고랭지 햇사과 3kg(11~12입)",
+     "url": "https://www.kurly.com/goods/1000908371"
     },
     {
      "price": 762,
@@ -780,14 +786,14 @@
   },
   "blueberry": {
    "price": 1393,
-   "low": 1290,
+   "low": 1190,
    "n": 2,
    "by": {
     "마켓컬리": 2
    },
    "top": [
     {
-     "price": 1290,
+     "price": 1190,
      "src": "마켓컬리",
      "name": "냉동 칠레산 블루베리 1kg",
      "url": "https://www.kurly.com/goods/1000338204"
@@ -859,9 +865,9 @@
   "salad": {
    "price": 648,
    "low": 450,
-   "n": 10,
+   "n": 9,
    "by": {
-    "마켓컬리": 10
+    "마켓컬리": 9
    },
    "top": [
     {
@@ -887,9 +893,9 @@
   "mushroom": {
    "price": 823,
    "low": 748,
-   "n": 3,
+   "n": 2,
    "by": {
-    "마켓컬리": 3
+    "마켓컬리": 2
    },
    "top": [
     {
@@ -903,12 +909,6 @@
      "src": "마켓컬리",
      "name": "[KF365] 뿌리손질 새송이버섯 400g",
      "url": "https://www.kurly.com/goods/5049921"
-    },
-    {
-     "price": 830,
-     "src": "마켓컬리",
-     "name": "미니 새송이버섯 300g",
-     "url": "https://www.kurly.com/goods/5138677"
     }
    ]
   },
@@ -941,19 +941,13 @@
    ]
   },
   "carrot": {
-   "price": 399,
-   "low": 363,
-   "n": 6,
+   "price": 450,
+   "low": 399,
+   "n": 5,
    "by": {
-    "마켓컬리": 6
+    "마켓컬리": 5
    },
    "top": [
-    {
-     "price": 363,
-     "src": "마켓컬리",
-     "name": "[바름팜] 넉넉하게 담은 흙당근 3kg",
-     "url": "https://www.kurly.com/goods/1001380771"
-    },
     {
      "price": 399,
      "src": "마켓컬리",
@@ -965,15 +959,21 @@
      "src": "마켓컬리",
      "name": "[제각각] 당근 2kg",
      "url": "https://www.kurly.com/goods/1000178629"
+    },
+    {
+     "price": 536,
+     "src": "마켓컬리",
+     "name": "[KF365] 흙당근 800g",
+     "url": "https://www.kurly.com/goods/1002469686"
     }
    ]
   },
   "paprika": {
-   "price": 1290,
+   "price": 1748,
    "low": 1290,
-   "n": 1,
+   "n": 2,
    "by": {
-    "마켓컬리": 1
+    "마켓컬리": 2
    },
    "top": [
     {
@@ -981,23 +981,23 @@
      "src": "마켓컬리",
      "name": "[팜송] 파프리카 1kg (7-9입)",
      "url": "https://www.kurly.com/goods/1001335436"
+    },
+    {
+     "price": 1748,
+     "src": "마켓컬리",
+     "name": "GAP 트리벨리 파프리카 400g",
+     "url": "https://www.kurly.com/goods/5097979"
     }
    ]
   },
   "kimchi": {
-   "price": 748,
-   "low": 639,
-   "n": 17,
+   "price": 894,
+   "low": 748,
+   "n": 13,
    "by": {
-    "마켓컬리": 17
+    "마켓컬리": 13
    },
    "top": [
-    {
-     "price": 639,
-     "src": "마켓컬리",
-     "name": "[종가] 현명한주부 포기김치10kg",
-     "url": "https://www.kurly.com/goods/1000192310"
-    },
     {
      "price": 748,
      "src": "마켓컬리",
@@ -1005,21 +1005,33 @@
      "url": "https://www.kurly.com/goods/1002425114"
     },
     {
-     "price": 818,
+     "price": 894,
      "src": "마켓컬리",
-     "name": "[양반] 포기김치 2.2kg",
-     "url": "https://www.kurly.com/goods/1002333028"
+     "name": "[양반] 포기김치1.9kg",
+     "url": "https://www.kurly.com/goods/1002333013"
+    },
+    {
+     "price": 924,
+     "src": "마켓컬리",
+     "name": "[Kurly's] 시원한 배추김치 1.5kg",
+     "url": "https://www.kurly.com/goods/5063827"
     }
    ]
   },
   "pb": {
-   "price": 2052,
-   "low": 1835,
-   "n": 6,
+   "price": 1835,
+   "low": 1537,
+   "n": 7,
    "by": {
-    "마켓컬리": 6
+    "마켓컬리": 7
    },
    "top": [
+    {
+     "price": 1537,
+     "src": "마켓컬리",
+     "name": "[지프] 크런치 땅콩버터 454g",
+     "url": "https://www.kurly.com/goods/1002129093"
+    },
     {
      "price": 1835,
      "src": "마켓컬리",
@@ -1031,21 +1043,15 @@
      "src": "마켓컬리",
      "name": "[스키피] 땅콩버터 462g 2종 (택1)",
      "url": "https://www.kurly.com/goods/1000274878"
-    },
-    {
-     "price": 2071,
-     "src": "마켓컬리",
-     "name": "[리고] 100% 땅콩버터 크리미 453g",
-     "url": "https://www.kurly.com/goods/1000631321"
     }
    ]
   },
   "cheese": {
-   "price": 1873,
+   "price": 1898,
    "low": 1683,
-   "n": 9,
+   "n": 8,
    "by": {
-    "마켓컬리": 9
+    "마켓컬리": 8
    },
    "top": [
     {
@@ -1055,16 +1061,16 @@
      "url": "https://www.kurly.com/goods/1002044971"
     },
     {
-     "price": 1873,
-     "src": "마켓컬리",
-     "name": "[코다노] 바질/체다 모짜렐라 보코치니 300g (택1)",
-     "url": "https://www.kurly.com/goods/1002073221"
-    },
-    {
      "price": 1898,
      "src": "마켓컬리",
      "name": "[코다노] 후레쉬 보코치니 모짜렐라 500g",
      "url": "https://www.kurly.com/goods/1001737362"
+    },
+    {
+     "price": 2271,
+     "src": "마켓컬리",
+     "name": "[빙그레] 모짜렐라 실속 피자치즈 (60g X 8개입)",
+     "url": "https://www.kurly.com/goods/1001974631"
     }
    ]
   },
