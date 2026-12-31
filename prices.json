@@ -1,38 +1,22 @@
 {
- "updated": "2026-12-29T00:10:50.831Z",
+ "updated": "2026-12-31T01:28:16.861Z",
  "sources": [
-  "다나와",
-  "마켓컬리",
-  "롯데온"
+  "마켓컬리"
  ],
  "items": {
   "chicken:easy": {
-   "price": 1164,
-   "low": 1006,
-   "n": 72,
+   "price": 1363,
+   "low": 1198,
+   "n": 9,
    "by": {
-    "다나와": 53,
-    "롯데온": 11,
-    "마켓컬리": 8
+    "마켓컬리": 9
    },
    "top": [
     {
-     "price": 1006,
-     "src": "다나와",
-     "name": "사조대림 사조안심 닭가슴살 마일드 100g",
-     "url": "https://prod.danawa.com/info/?pcode=8647202"
-    },
-    {
-     "price": 1164,
-     "src": "다나와",
-     "name": "동원F&B 리챔 순닭가슴살 135g",
-     "url": "https://prod.danawa.com/info/?pcode=79704719"
-    },
-    {
-     "price": 1178,
-     "src": "다나와",
-     "name": "치큐 스팀 훈제 닭가슴살 100g",
-     "url": "https://prod.danawa.com/info/?pcode=93387383"
+     "price": 1198,
+     "src": "마켓컬리",
+     "name": "[KF365] 에어프라이어용 닭가슴살 미니 카츠 500g",
+     "url": "https://www.kurly.com/goods/1001541618"
     },
     {
      "price": 1363,
@@ -41,41 +25,21 @@
      "url": "https://www.kurly.com/goods/1001137122"
     },
     {
-     "price": 1200,
-     "src": "롯데온",
-     "name": "스팀공법 100% 국산 닭가슴살 치큐 3종 (오리지널,허브페퍼,훈제) 100g x 20개",
-     "url": "https://www.lotteon.com/p/product/LO2788029468"
+     "price": 1650,
+     "src": "마켓컬리",
+     "name": "[KF365] 에어프라이어용 통 닭가슴살 치킨까스 120g*5pk",
+     "url": "https://www.kurly.com/goods/1000743035"
     }
    ]
   },
   "chicken:cook": {
-   "price": 531,
-   "low": 528,
-   "n": 20,
+   "price": 990,
+   "low": 799,
+   "n": 4,
    "by": {
-    "다나와": 8,
-    "롯데온": 8,
     "마켓컬리": 4
    },
    "top": [
-    {
-     "price": 528,
-     "src": "다나와",
-     "name": "케이원푸드 국내산 냉동 닭가슴살 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=103066676"
-    },
-    {
-     "price": 531,
-     "src": "다나와",
-     "name": "벌크푸드 냉동 닭가슴살 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=52108178"
-    },
-    {
-     "price": 569,
-     "src": "다나와",
-     "name": "두메산골 냉동 생 닭가슴살 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=32167493"
-    },
     {
      "price": 799,
      "src": "마켓컬리",
@@ -83,71 +47,55 @@
      "url": "https://www.kurly.com/goods/1001956095"
     },
     {
-     "price": 636,
-     "src": "롯데온",
-     "name": "국내산 생 닭가슴살 냉장 냉동 2kg (1kgX2팩)",
-     "url": "https://www.lotteon.com/p/product/LO2528788656"
+     "price": 990,
+     "src": "마켓컬리",
+     "name": "[KF365] 무항생제 한입 닭가슴살 1kg(냉동)",
+     "url": "https://www.kurly.com/goods/1001297814"
+    },
+    {
+     "price": 1120,
+     "src": "마켓컬리",
+     "name": "[하림] 닭가슴살 1kg (냉장)",
+     "url": "https://www.kurly.com/goods/1002050581"
     }
    ]
   },
   "pork": {
-   "price": 760,
-   "low": 680,
-   "n": 51,
+   "price": 1330,
+   "low": 1190,
+   "n": 7,
    "by": {
-    "롯데온": 17,
-    "다나와": 26,
-    "마켓컬리": 8
+    "마켓컬리": 7
    },
    "top": [
-    {
-     "price": 680,
-     "src": "롯데온",
-     "name": "국내산 돼지고기 뒷다리살 다짐육 1kg 대용량 볶음 미트볼",
-     "url": "https://www.lotteon.com/p/product/LO2595871908"
-    },
-    {
-     "price": 760,
-     "src": "다나와",
-     "name": "친절정육점 한돈 1등급 뒷다리살 500g",
-     "url": "https://prod.danawa.com/info/?pcode=15915977"
-    },
-    {
-     "price": 764,
-     "src": "다나와",
-     "name": "가야촌 뒷다리살 500g",
-     "url": "https://prod.danawa.com/info/?pcode=66045239"
-    },
     {
      "price": 1190,
      "src": "마켓컬리",
      "name": "[KF365] 한돈 뒷다리 대패 불고기용 1kg (냉동)",
      "url": "https://www.kurly.com/goods/1000480403"
+    },
+    {
+     "price": 1330,
+     "src": "마켓컬리",
+     "name": "무항생제 1등급 한돈 뒷다리 불고기용 300g (냉장)",
+     "url": "https://www.kurly.com/goods/5036025"
+    },
+    {
+     "price": 1332,
+     "src": "마켓컬리",
+     "name": "[KF365] 한돈 뒷다리 찌개용 600g (냉장)",
+     "url": "https://www.kurly.com/goods/1000120317"
     }
    ]
   },
   "beef": {
-   "price": 2675,
-   "low": 2077,
-   "n": 10,
+   "price": 4995,
+   "low": 3300,
+   "n": 4,
    "by": {
-    "롯데온": 5,
-    "마켓컬리": 4,
-    "다나와": 1
+    "마켓컬리": 4
    },
    "top": [
-    {
-     "price": 2077,
-     "src": "롯데온",
-     "name": "소고기 우둔살 부채살 홍두깨살 1kg 슬라이스 스테이크 큐브",
-     "url": "https://www.lotteon.com/p/product/LO2453056980"
-    },
-    {
-     "price": 2675,
-     "src": "롯데온",
-     "name": "지방제한 소고기 식단 우둔살 큐브 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2515079249"
-    },
     {
      "price": 3300,
      "src": "마켓컬리",
@@ -155,41 +103,27 @@
      "url": "https://www.kurly.com/goods/1002675577"
     },
     {
-     "price": 5153,
-     "src": "다나와",
-     "name": "예은축산 농협안심한우 1등급 우둔살 덩어리 400g",
-     "url": "https://prod.danawa.com/info/?pcode=32171477"
+     "price": 4995,
+     "src": "마켓컬리",
+     "name": "[Kim's butcher] 호주산 목초 홍두깨 200g (육전용)",
+     "url": "https://www.kurly.com/goods/1000678620"
+    },
+    {
+     "price": 5300,
+     "src": "마켓컬리",
+     "name": "[이목] 국내산 소고기 우둔 육전용 200g (냉장)",
+     "url": "https://www.kurly.com/goods/5055623"
     }
    ]
   },
   "fish": {
-   "price": 853,
-   "low": 800,
-   "n": 12,
+   "price": 2800,
+   "low": 2800,
+   "n": 1,
    "by": {
-    "롯데온": 9,
-    "다나와": 2,
     "마켓컬리": 1
    },
    "top": [
-    {
-     "price": 800,
-     "src": "롯데온",
-     "name": "손질 명태포 400g 동태포 동태 냉동명태포",
-     "url": "https://www.lotteon.com/p/product/LO2111365374"
-    },
-    {
-     "price": 853,
-     "src": "롯데온",
-     "name": "수산잇츠 냉동 동태포 400g 명절 제수용",
-     "url": "https://www.lotteon.com/p/product/LO2616622330"
-    },
-    {
-     "price": 854,
-     "src": "다나와",
-     "name": "비비수산 명태포 슬라이스 700g",
-     "url": "https://prod.danawa.com/info/?pcode=13232072"
-    },
     {
      "price": 2800,
      "src": "마켓컬리",
@@ -199,147 +133,97 @@
    ]
   },
   "salmon": {
-   "price": 3089,
-   "low": 2084,
-   "n": 12,
+   "price": 6145,
+   "low": 5813,
+   "n": 3,
    "by": {
-    "다나와": 7,
-    "롯데온": 2,
     "마켓컬리": 3
    },
    "top": [
-    {
-     "price": 2084,
-     "src": "다나와",
-     "name": "비비수산 연어 스테이크용 450g",
-     "url": "https://prod.danawa.com/info/?pcode=32380670"
-    },
-    {
-     "price": 3089,
-     "src": "롯데온",
-     "name": "화이트베어 생연어 통필렛 (약1.1KG) 냉동연어",
-     "url": "https://www.lotteon.com/p/product/LO2830403859"
-    },
-    {
-     "price": 3325,
-     "src": "롯데온",
-     "name": "[씨기프트] 노르웨이 연어 스테이크 960g 구이용 필렛 냉동 가시제거",
-     "url": "https://www.lotteon.com/p/product/LO2769018332"
-    },
     {
      "price": 5813,
      "src": "마켓컬리",
      "name": "[Ozen] 시즈닝 연어스테이크 240g (냉동)",
      "url": "https://www.kurly.com/goods/1001749486"
+    },
+    {
+     "price": 6145,
+     "src": "마켓컬리",
+     "name": "[쌜모네키친] 연어 스테이크 200g (냉동)",
+     "url": "https://www.kurly.com/goods/5013611"
+    },
+    {
+     "price": 6300,
+     "src": "마켓컬리",
+     "name": "[Kurly's] 순살 연어 300g (냉동)",
+     "url": "https://www.kurly.com/goods/1000969928"
     }
    ]
   },
   "mackerel": {
-   "price": 1033,
-   "low": 918,
-   "n": 48,
+   "price": 2300,
+   "low": 1865,
+   "n": 6,
    "by": {
-    "다나와": 28,
-    "롯데온": 14,
     "마켓컬리": 6
    },
    "top": [
     {
-     "price": 918,
-     "src": "다나와",
-     "name": "자연맛남 전통방식 안동 간고등어 왕특대 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=93477188"
-    },
-    {
-     "price": 1033,
-     "src": "다나와",
-     "name": "안동맛자반 경북 안동 순살 간고등어 100g",
-     "url": "https://prod.danawa.com/info/?pcode=5580264"
-    },
-    {
-     "price": 1145,
-     "src": "다나와",
-     "name": "안동맛자반 순살 안동간고등어 반마리 80g",
-     "url": "https://prod.danawa.com/info/?pcode=93175373"
-    },
-    {
-     "price": 1622,
+     "price": 1865,
      "src": "마켓컬리",
      "name": "[Hallo!] 국산 고등어 370g (3입) (냉동)",
      "url": "https://www.kurly.com/goods/5086758"
     },
     {
-     "price": 1211,
-     "src": "롯데온",
-     "name": "이동삼 안동죽염 순살 간고등어 100g X 20팩[36192071]",
-     "url": "https://www.lotteon.com/p/product/LO2774834959"
+     "price": 2300,
+     "src": "마켓컬리",
+     "name": "[Hallo!] 한 끼 모둠생선 400g (고등어/삼치/임연수) (냉동)",
+     "url": "https://www.kurly.com/goods/1002495000"
+    },
+    {
+     "price": 2400,
+     "src": "마켓컬리",
+     "name": "[아라찬] 안동간고등어 250g (냉동)",
+     "url": "https://www.kurly.com/goods/5132948"
     }
    ]
   },
   "shrimp": {
-   "price": 1299,
-   "low": 1241,
-   "n": 68,
+   "price": 3211,
+   "low": 3062,
+   "n": 12,
    "by": {
-    "다나와": 27,
-    "롯데온": 27,
-    "마켓컬리": 14
+    "마켓컬리": 12
    },
    "top": [
     {
-     "price": 1241,
-     "src": "다나와",
-     "name": "다이아몬드새우 냉동 흰다리새우살 31/40 900g",
-     "url": "https://prod.danawa.com/info/?pcode=76940942"
-    },
-    {
-     "price": 1299,
-     "src": "다나와",
-     "name": "그램원 다이아몬드새우 냉동 흰다리새우살 41/50 900g",
-     "url": "https://prod.danawa.com/info/?pcode=72646250"
-    },
-    {
-     "price": 1338,
-     "src": "롯데온",
-     "name": "냉동 홍새우살 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2841753785"
-    },
-    {
-     "price": 2580,
+     "price": 3062,
      "src": "마켓컬리",
-     "name": "[다이아몬드] 흰다리새우 500g 2종, 택1 (냉동)",
-     "url": "https://www.kurly.com/goods/1000618350"
+     "name": "[우주] 프리미엄 점보 생새우살 454g(16/20) (냉동)",
+     "url": "https://www.kurly.com/goods/1002466009"
+    },
+    {
+     "price": 3211,
+     "src": "마켓컬리",
+     "name": "[다이아몬드] 프리미엄 생새우살 900g 2종, 택1 (냉동)",
+     "url": "https://www.kurly.com/goods/1000618355"
+    },
+    {
+     "price": 3450,
+     "src": "마켓컬리",
+     "name": "[우주] 손질 생새우살 200g (냉동) (31/50 사이즈)",
+     "url": "https://www.kurly.com/goods/5059082"
     }
    ]
   },
   "squid": {
-   "price": 771,
-   "low": 725,
-   "n": 41,
+   "price": 2983,
+   "low": 2583,
+   "n": 4,
    "by": {
-    "다나와": 24,
-    "롯데온": 13,
     "마켓컬리": 4
    },
    "top": [
-    {
-     "price": 725,
-     "src": "다나와",
-     "name": "대용량 오징어피쉬볼 1kg 훠궈 마라탕 오뎅어묵",
-     "url": "https://prod.danawa.com/info/?pcode=32814617"
-    },
-    {
-     "price": 771,
-     "src": "다나와",
-     "name": "한성기업 오징어 동그랑땡 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=112463883"
-    },
-    {
-     "price": 789,
-     "src": "다나와",
-     "name": "오징어피쉬볼 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=32810276"
-    },
     {
      "price": 2583,
      "src": "마켓컬리",
@@ -347,41 +231,27 @@
      "url": "https://www.kurly.com/goods/5159860"
     },
     {
-     "price": 1089,
-     "src": "롯데온",
-     "name": "미니갑오징어 12미 360g(180gx2) 베이비이까 냉동 손질 갑오징어 갑베",
-     "url": "https://www.lotteon.com/p/product/LO1541470382"
+     "price": 2983,
+     "src": "마켓컬리",
+     "name": "[KF365] 두툼한 국산 손질오징어 600g (냉동)",
+     "url": "https://www.kurly.com/goods/5159862"
+    },
+    {
+     "price": 2997,
+     "src": "마켓컬리",
+     "name": "[Sea to Table] 솔방울 갑오징어살 300g (냉동)",
+     "url": "https://www.kurly.com/goods/1001327486"
     }
    ]
   },
   "tuna": {
-   "price": 980,
-   "low": 930,
-   "n": 56,
+   "price": 2155,
+   "low": 2072,
+   "n": 5,
    "by": {
-    "다나와": 25,
-    "롯데온": 26,
     "마켓컬리": 5
    },
    "top": [
-    {
-     "price": 930,
-     "src": "다나와",
-     "name": "동원F&B 라이트 스탠다드 참치 1.88kg",
-     "url": "https://prod.danawa.com/info/?pcode=3487588"
-    },
-    {
-     "price": 980,
-     "src": "다나와",
-     "name": "사조대림 로하이 살코기 참치 1.88kg",
-     "url": "https://prod.danawa.com/info/?pcode=3094699"
-    },
-    {
-     "price": 1090,
-     "src": "다나와",
-     "name": "사조대림 살코기 참치 안심따개 135g",
-     "url": "https://prod.danawa.com/info/?pcode=12530270"
-    },
     {
      "price": 2072,
      "src": "마켓컬리",
@@ -389,21 +259,25 @@
      "url": "https://www.kurly.com/goods/5136186"
     },
     {
-     "price": 1094,
-     "src": "롯데온",
-     "name": "동원 프리미엄 참치 살코기 EPA캔 3kg 업소용 대용량",
-     "url": "https://www.lotteon.com/p/product/LO2358077330"
+     "price": 2155,
+     "src": "마켓컬리",
+     "name": "[동원] 살코기 참치 85g X 6캔",
+     "url": "https://www.kurly.com/goods/1000087276"
+    },
+    {
+     "price": 2198,
+     "src": "마켓컬리",
+     "name": "[사조] 살코기참치(안심) 100g*4",
+     "url": "https://www.kurly.com/goods/1001483336"
     }
    ]
   },
   "tofu": {
-   "price": 339,
+   "price": 328,
    "low": 300,
-   "n": 57,
+   "n": 27,
    "by": {
-    "마켓컬리": 18,
-    "다나와": 23,
-    "롯데온": 16
+    "마켓컬리": 27
    },
    "top": [
     {
@@ -413,47 +287,27 @@
      "url": "https://www.kurly.com/goods/1000263618"
     },
     {
+     "price": 328,
+     "src": "마켓컬리",
+     "name": "[CJ] 행복한콩 큰두부 1kg",
+     "url": "https://www.kurly.com/goods/1000106175"
+    },
+    {
      "price": 339,
      "src": "마켓컬리",
      "name": "[CJ] 행복한콩 찌개두부 380g",
      "url": "https://www.kurly.com/goods/1001381957"
-    },
-    {
-     "price": 363,
-     "src": "다나와",
-     "name": "맑은물에 국산 촌두부 찌개용 300g",
-     "url": "https://prod.danawa.com/info/?pcode=33460187"
-    },
-    {
-     "price": 459,
-     "src": "롯데온",
-     "name": "[대림] 신선한 콩두부 부침용 300g, 12개",
-     "url": "https://www.lotteon.com/p/product/LO2706726461"
     }
    ]
   },
   "sundubu": {
-   "price": 213,
-   "low": 179,
-   "n": 34,
+   "price": 311,
+   "low": 225,
+   "n": 7,
    "by": {
-    "다나와": 14,
-    "마켓컬리": 5,
-    "롯데온": 15
+    "마켓컬리": 7
    },
    "top": [
-    {
-     "price": 179,
-     "src": "다나와",
-     "name": "(주)오빌식품 댓골 순두부 400g",
-     "url": "https://prod.danawa.com/info/?pcode=63556013"
-    },
-    {
-     "price": 213,
-     "src": "다나와",
-     "name": "곰곰 부드러운 순두부 350g",
-     "url": "https://prod.danawa.com/info/?pcode=112562271"
-    },
     {
      "price": 225,
      "src": "마켓컬리",
@@ -461,41 +315,27 @@
      "url": "https://www.kurly.com/goods/1001146788"
     },
     {
-     "price": 226,
-     "src": "롯데온",
-     "name": "[대림] 대림선 신선한 순두부 400g, 15개",
-     "url": "https://www.lotteon.com/p/product/LO2703496104"
+     "price": 311,
+     "src": "마켓컬리",
+     "name": "[CJ] 행복한콩 고소한 순두부 350g*2",
+     "url": "https://www.kurly.com/goods/1001381965"
+    },
+    {
+     "price": 497,
+     "src": "마켓컬리",
+     "name": "[풀무원] 유기농 미니 순두부 200g*4입",
+     "url": "https://www.kurly.com/goods/1001446652"
     }
    ]
   },
   "natto": {
-   "price": 1428,
-   "low": 1336,
-   "n": 56,
+   "price": 3450,
+   "low": 2955,
+   "n": 2,
    "by": {
-    "다나와": 44,
-    "롯데온": 10,
     "마켓컬리": 2
    },
    "top": [
-    {
-     "price": 1336,
-     "src": "다나와",
-     "name": "부일농산 평창나또 쥐눈이콩 & 노란콩 혼합구성 50g",
-     "url": "https://prod.danawa.com/info/?pcode=117513968"
-    },
-    {
-     "price": 1428,
-     "src": "다나와",
-     "name": "풀무원 살아있는 실의힘 매일아침 순생나또 99g",
-     "url": "https://prod.danawa.com/info/?pcode=12437945"
-    },
-    {
-     "price": 1446,
-     "src": "다나와",
-     "name": "으뜸엘엔에스 제주콩 생낫또 53g",
-     "url": "https://prod.danawa.com/info/?pcode=124952106"
-    },
     {
      "price": 2955,
      "src": "마켓컬리",
@@ -503,82 +343,42 @@
      "url": "https://www.kurly.com/goods/1000088851"
     },
     {
-     "price": 1669,
-     "src": "롯데온",
-     "name": "제주콩생낫또 53g x 42팩 (냉동)",
-     "url": "https://www.lotteon.com/p/product/LO2840070745"
+     "price": 3450,
+     "src": "마켓컬리",
+     "name": "[아즈마] 무즙간장소스 낫또 3개입 (120g)",
+     "url": "https://www.kurly.com/goods/1001143430"
     }
    ]
   },
   "egg:easy": {
-   "price": 530,
-   "low": 466,
-   "n": 55,
+   "price": 586,
+   "low": 586,
+   "n": 1,
    "by": {
-    "다나와": 26,
-    "마켓컬리": 1,
-    "롯데온": 28
+    "마켓컬리": 1
    },
    "top": [
-    {
-     "price": 466,
-     "src": "다나와",
-     "name": "찬란유통 사계절을 그대로담은 대란 구운계란 30구",
-     "url": "https://prod.danawa.com/info/?pcode=64045169"
-    },
-    {
-     "price": 530,
-     "src": "다나와",
-     "name": "자연맛남 HACCP인증 맥반석 구운계란 군계란 대란 30구",
-     "url": "https://prod.danawa.com/info/?pcode=32187917"
-    },
-    {
-     "price": 538,
-     "src": "다나와",
-     "name": "파인식품 구운계란 30구",
-     "url": "https://prod.danawa.com/info/?pcode=58062620"
-    },
     {
      "price": 586,
      "src": "마켓컬리",
      "name": "[99달걀] 99 백색 구운란 30구 (15구*2개입)",
      "url": "https://www.kurly.com/goods/1002082736"
-    },
-    {
-     "price": 667,
-     "src": "롯데온",
-     "name": "구운란 맥반석 중란구운계란 30구 60구 90구 120구 150구 찬란",
-     "url": "https://www.lotteon.com/p/product/LO2141821826"
     }
    ]
   },
   "egg:cook": {
-   "price": 458,
-   "low": 432,
-   "n": 35,
+   "price": 659,
+   "low": 421,
+   "n": 9,
    "by": {
-    "다나와": 19,
-    "롯데온": 7,
     "마켓컬리": 9
    },
    "top": [
     {
-     "price": 432,
-     "src": "다나와",
-     "name": "금포영농조합법인 알부자집 무항생제 계란 대란 30구",
-     "url": "https://prod.danawa.com/info/?pcode=110639425"
-    },
-    {
-     "price": 458,
-     "src": "다나와",
-     "name": "금포영농조합법인 알부자집 무항생제 계란 특란 30구",
-     "url": "https://prod.danawa.com/info/?pcode=21540047"
-    },
-    {
-     "price": 506,
-     "src": "다나와",
-     "name": "청계원 곰곰 무항생제 신선한 대란 30구",
-     "url": "https://prod.danawa.com/info/?pcode=21544913"
+     "price": 421,
+     "src": "마켓컬리",
+     "name": "[네이쳐리빙] 에그쏙 자동오픈 계란보관함 30구/계란한판 트레이",
+     "url": "https://www.kurly.com/goods/1001765838"
     },
     {
      "price": 659,
@@ -587,21 +387,19 @@
      "url": "https://www.kurly.com/goods/1002324175"
     },
     {
-     "price": 658,
-     "src": "롯데온",
-     "name": "자연맛남 무항생제 생계란 특란 30구 달걀",
-     "url": "https://www.lotteon.com/p/product/LO2807299768"
+     "price": 666,
+     "src": "마켓컬리",
+     "name": "[KF365] 무항생제 1+등급란 L(대란) 30구(15구*2ea)",
+     "url": "https://www.kurly.com/goods/1000363410"
     }
    ]
   },
   "yogurt": {
-   "price": 635,
+   "price": 995,
    "low": 633,
-   "n": 46,
+   "n": 11,
    "by": {
-    "마켓컬리": 11,
-    "다나와": 7,
-    "롯데온": 28
+    "마켓컬리": 11
    },
    "top": [
     {
@@ -611,82 +409,66 @@
      "url": "https://www.kurly.com/goods/1001574311"
     },
     {
-     "price": 635,
-     "src": "다나와",
-     "name": "밀크아트 그릭 요거트 무가당 100g",
-     "url": "https://prod.danawa.com/info/?pcode=110398811"
+     "price": 995,
+     "src": "마켓컬리",
+     "name": "[매일] 바이오 그릭 요거트 락토프리 무가당 플레인 400g",
+     "url": "https://www.kurly.com/goods/5097217"
     },
     {
-     "price": 650,
-     "src": "다나와",
-     "name": "매일유업 매일바이오 그릭요거트 무가당 플레인 80g",
-     "url": "https://prod.danawa.com/info/?pcode=19036931"
-    },
-    {
-     "price": 669,
-     "src": "롯데온",
-     "name": "그릭요거트 서울우유 순수 무가당 플레인 요거트1.8L 대용량",
-     "url": "https://www.lotteon.com/p/product/LO2183135092"
+     "price": 1080,
+     "src": "마켓컬리",
+     "name": "[풀무원다논] 그릭시그니처 플레인 (150g X 4개)",
+     "url": "https://www.kurly.com/goods/1001986254"
     }
    ]
   },
   "milk": {
-   "price": 236,
-   "low": 222,
-   "n": 24,
+   "price": 329,
+   "low": 316,
+   "n": 11,
    "by": {
-    "다나와": 9,
-    "마켓컬리": 8,
-    "롯데온": 7
+    "마켓컬리": 11
    },
    "top": [
     {
-     "price": 222,
-     "src": "다나와",
-     "name": "건국유업 오늘좋은 1등급 저지방우유 900ml",
-     "url": "https://prod.danawa.com/info/?pcode=78663002"
-    },
-    {
-     "price": 236,
-     "src": "다나와",
-     "name": "매일유업 매일우유 저지방 1% 900ml",
-     "url": "https://prod.danawa.com/info/?pcode=32443700"
-    },
-    {
-     "price": 304,
+     "price": 316,
      "src": "마켓컬리",
      "name": "[남양] 맛있는우유 GT 고소한 저지방우유 (900mL X 2개)",
      "url": "https://www.kurly.com/goods/1002121925"
     },
     {
-     "price": 444,
-     "src": "롯데온",
-     "name": "매일 후레쉬 저지방우유 1_ 900ML X 3개",
-     "url": "https://www.lotteon.com/p/product/LO2728023373"
+     "price": 329,
+     "src": "마켓컬리",
+     "name": "[서울우유] 나 100% 저지방 우유 1000mL",
+     "url": "https://www.kurly.com/goods/5044574"
+    },
+    {
+     "price": 330,
+     "src": "마켓컬리",
+     "name": "[매일] 매일우유 후레쉬팩 저지방 1% 900mL",
+     "url": "https://www.kurly.com/goods/5048855"
     }
    ]
   },
   "soymilk": {
-   "price": 369,
-   "low": 219,
+   "price": 391,
+   "low": 326,
    "n": 8,
    "by": {
-    "다나와": 1,
-    "롯데온": 3,
-    "마켓컬리": 4
+    "마켓컬리": 8
    },
    "top": [
     {
-     "price": 219,
-     "src": "다나와",
-     "name": "매일유업 매일두유 99.9% 950ml",
-     "url": "https://prod.danawa.com/info/?pcode=4307808"
+     "price": 326,
+     "src": "마켓컬리",
+     "name": "[완전두유] 국산콩 검은콩 무가당 (190mL X 16개)",
+     "url": "https://www.kurly.com/goods/1002273920"
     },
     {
-     "price": 369,
-     "src": "롯데온",
-     "name": "매일두유 99.9 950ml X10팩/무가당두유/고단백두유/무배",
-     "url": "https://www.lotteon.com/p/product/LO2607235532"
+     "price": 391,
+     "src": "마켓컬리",
+     "name": "[이롬] 황성주 국산콩 두유 무가당 검은콩 고칼슘 (190mL*16개)",
+     "url": "https://www.kurly.com/goods/1002601230"
     },
     {
      "price": 404,
@@ -696,68 +478,19 @@
     }
    ]
   },
-  "whey": {
-   "price": 3030,
-   "low": 2890,
-   "n": 18,
-   "by": {
-    "다나와": 9,
-    "롯데온": 9
-   },
-   "top": [
-    {
-     "price": 2890,
-     "src": "다나와",
-     "name": "니트로랩 뉴욕웨이 WPC 초코맛 2kg",
-     "url": "https://prod.danawa.com/info/?pcode=13322738"
-    },
-    {
-     "price": 3030,
-     "src": "다나와",
-     "name": "백세식품 유청단백질분말 500g",
-     "url": "https://prod.danawa.com/info/?pcode=16115972"
-    },
-    {
-     "price": 3880,
-     "src": "다나와",
-     "name": "머슬팜 컴뱃 100% 웨이 프로틴 스트로베리 2.27kg",
-     "url": "https://prod.danawa.com/info/?pcode=116228995"
-    },
-    {
-     "price": 4586,
-     "src": "롯데온",
-     "name": "EXTREME WPC 초코맛 단백질 보충제 밸런스드 프로틴 류신 1kg X 3통 (+쉐이커 증정)",
-     "url": "https://www.lotteon.com/p/product/LO2840417592"
-    }
-   ]
-  },
   "rice:easy": {
-   "price": 465,
-   "low": 415,
-   "n": 41,
+   "price": 642,
+   "low": 641,
+   "n": 4,
    "by": {
-    "다나와": 13,
-    "롯데온": 25,
-    "마켓컬리": 3
+    "마켓컬리": 4
    },
    "top": [
     {
-     "price": 415,
-     "src": "다나와",
-     "name": "시아스 부드러운 현미밥 210g",
-     "url": "https://prod.danawa.com/info/?pcode=124966373"
-    },
-    {
-     "price": 465,
-     "src": "다나와",
-     "name": "오뚜기 맛있는 오뚜기밥 발아현미 210g",
-     "url": "https://prod.danawa.com/info/?pcode=5607133"
-    },
-    {
-     "price": 474,
-     "src": "다나와",
-     "name": "시아스 곰곰 소중한 우리쌀 현미밥 210g",
-     "url": "https://prod.danawa.com/info/?pcode=122633995"
+     "price": 641,
+     "src": "마켓컬리",
+     "name": "[동원] 양반100밥 현미밥 130g*24입",
+     "url": "https://www.kurly.com/goods/1001084617"
     },
     {
      "price": 642,
@@ -766,77 +499,49 @@
      "url": "https://www.kurly.com/goods/1000050990"
     },
     {
-     "price": 542,
-     "src": "롯데온",
-     "name": "오뚜기 맛있는밥 찰현미 210g 24개",
-     "url": "https://www.lotteon.com/p/product/LO2721730662"
+     "price": 660,
+     "src": "마켓컬리",
+     "name": "[햇반] 발아현미밥 210g * 36입",
+     "url": "https://www.kurly.com/goods/1001985683"
     }
    ]
   },
   "rice:cook": {
-   "price": 208,
-   "low": 206,
-   "n": 57,
+   "price": 227,
+   "low": 222,
+   "n": 14,
    "by": {
-    "롯데온": 33,
-    "다나와": 12,
-    "마켓컬리": 12
+    "마켓컬리": 14
    },
    "top": [
-    {
-     "price": 206,
-     "src": "롯데온",
-     "name": "26년 강화섬쌀 현미4kg 정미소직판",
-     "url": "https://www.lotteon.com/p/product/LO2763635633"
-    },
-    {
-     "price": 208,
-     "src": "다나와",
-     "name": "나노미 2026 햅쌀 배아현미 4kg",
-     "url": "https://prod.danawa.com/info/?pcode=124855930"
-    },
-    {
-     "price": 209,
-     "src": "롯데온",
-     "name": "강화섬쌀 알큰현미 4kg 당일도정",
-     "url": "https://www.lotteon.com/p/product/LO2838666668"
-    },
     {
      "price": 222,
      "src": "마켓컬리",
      "name": "[정미소] 새청무 현미 4kg",
      "url": "https://www.kurly.com/goods/1000172753"
+    },
+    {
+     "price": 227,
+     "src": "마켓컬리",
+     "name": "[우리농] 고수례 유기농 현미 4kg",
+     "url": "https://www.kurly.com/goods/5029820"
+    },
+    {
+     "price": 238,
+     "src": "마켓컬리",
+     "name": "7일 향미 현미 4kg (26년 햅쌀)",
+     "url": "https://www.kurly.com/goods/1001073142"
     }
    ]
   },
   "sweet": {
-   "price": 221,
-   "low": 164,
-   "n": 90,
+   "price": 463,
+   "low": 458,
+   "n": 11,
    "by": {
-    "다나와": 49,
-    "롯데온": 31,
-    "마켓컬리": 10
+    "마켓컬리": 11
    },
    "top": [
-    {
-     "price": 164,
-     "src": "다나와",
-     "name": "조은해남 달콤한 꿀밤고구마 한입 5kg",
-     "url": "https://prod.danawa.com/info/?pcode=12492704"
-    },
-    {
-     "price": 221,
-     "src": "다나와",
-     "name": "자연맛남 해남 호풍미 호박고구마 한입 3kg",
-     "url": "https://prod.danawa.com/info/?pcode=124827658"
-    },
-    {
-     "price": 230,
-     "src": "다나와",
-     "name": "온도씨 세척 베니하루카 고구마 한입 3kg",
-     "url": "https://prod.danawa.com/info/?pcode=73069232"
-    },
     {
      "price": 458,
      "src": "마켓컬리",
@@ -844,41 +549,27 @@
      "url": "https://www.kurly.com/goods/1000877580"
     },
     {
-     "price": 233,
-     "src": "롯데온",
-     "name": "26년수확 해남 호풍미 호박고구마 3kg 한입",
-     "url": "https://www.lotteon.com/p/product/LE1220509393"
+     "price": 463,
+     "src": "마켓컬리",
+     "name": "[제각각] 밤고구마 3kg",
+     "url": "https://www.kurly.com/goods/1000178625"
+    },
+    {
+     "price": 478,
+     "src": "마켓컬리",
+     "name": "살살녹는 밤고구마 5kg",
+     "url": "https://www.kurly.com/goods/5114725"
     }
    ]
   },
   "potato": {
-   "price": 158,
-   "low": 157,
-   "n": 95,
+   "price": 554,
+   "low": 350,
+   "n": 2,
    "by": {
-    "다나와": 52,
-    "롯데온": 39,
-    "마켓컬리": 4
+    "마켓컬리": 2
    },
    "top": [
-    {
-     "price": 157,
-     "src": "다나와",
-     "name": "자연맛남 포슬포슬 햇 수미감자 5kg",
-     "url": "https://prod.danawa.com/info/?pcode=112660191"
-    },
-    {
-     "price": 158,
-     "src": "다나와",
-     "name": "온도씨 국내산 수미 햇 감자 중 5kg",
-     "url": "https://prod.danawa.com/info/?pcode=48470288"
-    },
-    {
-     "price": 167,
-     "src": "다나와",
-     "name": "착한식탁 햇감자 중 3kg",
-     "url": "https://prod.danawa.com/info/?pcode=14340392"
-    },
     {
      "price": 350,
      "src": "마켓컬리",
@@ -886,76 +577,42 @@
      "url": "https://www.kurly.com/goods/1001558184"
     },
     {
-     "price": 222,
-     "src": "롯데온",
-     "name": "감자 3kg 중",
-     "url": "https://www.lotteon.com/p/product/LO2598028599"
+     "price": 554,
+     "src": "마켓컬리",
+     "name": "골든킹 감자 900g",
+     "url": "https://www.kurly.com/goods/5153165"
     }
    ]
   },
   "pumpkin": {
    "price": 317,
-   "low": 229,
-   "n": 11,
+   "low": 317,
+   "n": 1,
    "by": {
-    "다나와": 2,
-    "마켓컬리": 1,
-    "롯데온": 8
+    "마켓컬리": 1
    },
    "top": [
-    {
-     "price": 229,
-     "src": "다나와",
-     "name": "제주 미니단호박 못난이 10kg",
-     "url": "https://prod.danawa.com/info/?pcode=123805713"
-    },
     {
      "price": 317,
      "src": "마켓컬리",
      "name": "[제각각] 국산 단호박 1.1kg (2~3입)",
      "url": "https://www.kurly.com/goods/1001535265"
-    },
-    {
-     "price": 328,
-     "src": "다나와",
-     "name": "산정마을 달콤한 단호박 5kg내외",
-     "url": "https://prod.danawa.com/info/?pcode=32310791"
-    },
-    {
-     "price": 426,
-     "src": "롯데온",
-     "name": "제주 보우짱 미니 단호박 밤호박 밤단호박 10kg",
-     "url": "https://www.lotteon.com/p/product/LO2718533953"
     }
    ]
   },
   "oat": {
-   "price": 452,
-   "low": 449,
-   "n": 22,
+   "price": 599,
+   "low": 498,
+   "n": 5,
    "by": {
-    "다나와": 10,
-    "마켓컬리": 3,
-    "롯데온": 9
+    "마켓컬리": 5
    },
    "top": [
     {
-     "price": 449,
-     "src": "다나와",
-     "name": "라이스텍 퀵오트밀 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=32290487"
-    },
-    {
-     "price": 452,
-     "src": "다나와",
-     "name": "이든타운 오트밀 압착귀리 1kg 1개",
-     "url": "https://prod.danawa.com/info/?pcode=32327873"
-    },
-    {
-     "price": 549,
-     "src": "다나와",
-     "name": "월드그린 퀵오트밀 1kg 24년 햇곡",
-     "url": "https://prod.danawa.com/info/?pcode=89520473"
+     "price": 498,
+     "src": "마켓컬리",
+     "name": "[오틀리] 오트 바리스타 1L",
+     "url": "https://www.kurly.com/goods/1002706679"
     },
     {
      "price": 599,
@@ -964,76 +621,54 @@
      "url": "https://www.kurly.com/goods/5159746"
     },
     {
-     "price": 650,
-     "src": "롯데온",
-     "name": "아침식사 체중감량 건강식품 자연다움 바로먹는 퀵오트밀 다이어트식품 1kg, 3개",
-     "url": "https://www.lotteon.com/p/product/LO2797624185"
+     "price": 622,
+     "src": "마켓컬리",
+     "name": "[자연다움] 바로 먹는 퀵오트밀 1.8kg ",
+     "url": "https://www.kurly.com/goods/1001451268"
     }
    ]
   },
   "bread": {
-   "price": 537,
-   "low": 420,
-   "n": 37,
+   "price": 948,
+   "low": 945,
+   "n": 9,
    "by": {
-    "다나와": 12,
-    "롯데온": 15,
-    "마켓컬리": 10
+    "마켓컬리": 9
    },
    "top": [
-    {
-     "price": 420,
-     "src": "다나와",
-     "name": "SPC삼립 토종 효모로 만든 통밀식빵 755g",
-     "url": "https://prod.danawa.com/info/?pcode=29164724"
-    },
-    {
-     "price": 537,
-     "src": "롯데온",
-     "name": "[오티삼립]토종효모로 만든 통밀식빵 755g 4봉",
-     "url": "https://www.lotteon.com/p/product/LO2325221615"
-    },
-    {
-     "price": 560,
-     "src": "다나와",
-     "name": "SPC삼립 로만밀 통밀식빵 420g",
-     "url": "https://prod.danawa.com/info/?pcode=10892745"
-    },
     {
      "price": 945,
      "src": "마켓컬리",
      "name": "[아르토스베이커리] 통밀 식빵 330g",
      "url": "https://www.kurly.com/goods/5060864"
+    },
+    {
+     "price": 948,
+     "src": "마켓컬리",
+     "name": "[Kurly's] R15 통밀 식빵 420g",
+     "url": "https://www.kurly.com/goods/5052922"
+    },
+    {
+     "price": 1295,
+     "src": "마켓컬리",
+     "name": "[도제식빵] 탕종 통밀식빵 440g",
+     "url": "https://www.kurly.com/goods/1000515270"
     }
    ]
   },
   "tortilla": {
-   "price": 810,
-   "low": 764,
-   "n": 32,
+   "price": 2380,
+   "low": 1742,
+   "n": 2,
    "by": {
-    "다나와": 6,
-    "롯데온": 25,
-    "마켓컬리": 1
+    "마켓컬리": 2
    },
    "top": [
     {
-     "price": 764,
-     "src": "다나와",
-     "name": "코스트코 커클랜드 미란초 통밀 또띠아 2.66kg",
-     "url": "https://prod.danawa.com/info/?pcode=32228879"
-    },
-    {
-     "price": 810,
-     "src": "다나와",
-     "name": "코스트코 커클랜드 미랜초 브리또 사이즈 40 휘트 통밀 또띠아 40장 2.66kg 아이스박스",
-     "url": "https://prod.danawa.com/info/?pcode=111628844"
-    },
-    {
-     "price": 850,
-     "src": "롯데온",
-     "name": "[코스트코] 통밀 또띠아 2.66kg_40장_냉동",
-     "url": "https://www.lotteon.com/p/product/LI2213286039"
+     "price": 1742,
+     "src": "마켓컬리",
+     "name": "[남향푸드또띠아] 통밀 또띠아 8인치 225g (5장)",
+     "url": "https://www.kurly.com/goods/1002712322"
     },
     {
      "price": 2380,
@@ -1044,32 +679,13 @@
    ]
   },
   "ricepaper": {
-   "price": 539,
-   "low": 520,
-   "n": 18,
+   "price": 950,
+   "low": 950,
+   "n": 1,
    "by": {
-    "다나와": 17,
     "마켓컬리": 1
    },
    "top": [
-    {
-     "price": 520,
-     "src": "다나와",
-     "name": "DATAFOOD 장미표 라이스페이퍼 원형 22cm 300g",
-     "url": "https://prod.danawa.com/info/?pcode=53836061"
-    },
-    {
-     "price": 539,
-     "src": "다나와",
-     "name": "이마트 5K프라이스 라이스페이퍼 100g",
-     "url": "https://prod.danawa.com/info/?pcode=124588839"
-    },
-    {
-     "price": 567,
-     "src": "다나와",
-     "name": "아오자이 베트남 월남쌈 라이스페이퍼 원형 22cm 300g",
-     "url": "https://prod.danawa.com/info/?pcode=120972834"
-    },
     {
      "price": 950,
      "src": "마켓컬리",
@@ -1079,104 +695,41 @@
    ]
   },
   "soba": {
-   "price": 327,
-   "low": 323,
-   "n": 29,
+   "price": 750,
+   "low": 342,
+   "n": 8,
    "by": {
-    "다나와": 11,
-    "롯데온": 10,
     "마켓컬리": 8
    },
    "top": [
-    {
-     "price": 323,
-     "src": "다나와",
-     "name": "송학식품 메밀국수 1호 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=4001798"
-    },
-    {
-     "price": 327,
-     "src": "다나와",
-     "name": "면사랑 구수한 메밀국수 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=3060180"
-    },
-    {
-     "price": 334,
-     "src": "롯데온",
-     "name": "(냉동)천일사누끼메밀면 1.25kg",
-     "url": "https://www.lotteon.com/p/product/LO2829135864"
-    },
     {
      "price": 342,
      "src": "마켓컬리",
      "name": "[천일식품] 프리미엄 사누끼 메밀면 250g*5입",
      "url": "https://www.kurly.com/goods/1001849417"
-    }
-   ]
-  },
-  "pasta": {
-   "price": 491,
-   "low": 418,
-   "n": 62,
-   "by": {
-    "다나와": 18,
-    "롯데온": 44
-   },
-   "top": [
-    {
-     "price": 418,
-     "src": "다나와",
-     "name": "이마트 노브랜드 통밀 스파게티 450g",
-     "url": "https://prod.danawa.com/info/?pcode=124425778"
     },
     {
-     "price": 491,
-     "src": "다나와",
-     "name": "보라티알 아르벨라 통밀 스파게티 400g",
-     "url": "https://prod.danawa.com/info/?pcode=103067726"
+     "price": 750,
+     "src": "마켓컬리",
+     "name": "[칠갑농산] 메밀면 400g",
+     "url": "https://www.kurly.com/goods/1001492779"
     },
     {
-     "price": 500,
-     "src": "다나와",
-     "name": "보라티알 아르벨라 통밀 펜네 400g",
-     "url": "https://prod.danawa.com/info/?pcode=103067735"
-    },
-    {
-     "price": 534,
-     "src": "롯데온",
-     "name": "노브랜드 통밀 스페인 스파게티 450g 11개 간편 가족식사",
-     "url": "https://www.lotteon.com/p/product/LO2773753463"
+     "price": 835,
+     "src": "마켓컬리",
+     "name": "[봉평촌] 메밀국수 1kg",
+     "url": "https://www.kurly.com/goods/1001489099"
     }
    ]
   },
   "chickpea": {
-   "price": 450,
-   "low": 298,
-   "n": 12,
+   "price": 600,
+   "low": 600,
+   "n": 1,
    "by": {
-    "다나와": 3,
-    "롯데온": 8,
     "마켓컬리": 1
    },
    "top": [
-    {
-     "price": 298,
-     "src": "다나와",
-     "name": "삼아씨에프 병아리콩 400g",
-     "url": "https://prod.danawa.com/info/?pcode=123033511"
-    },
-    {
-     "price": 450,
-     "src": "다나와",
-     "name": "이푸른 칙피스 삶은 병아리콩 400g",
-     "url": "https://prod.danawa.com/info/?pcode=117156952"
-    },
-    {
-     "price": 572,
-     "src": "롯데온",
-     "name": "메텔리아나 칙피 이집트콩 병아리콩 통조림 400g X 6개",
-     "url": "https://www.lotteon.com/p/product/LO2717306215"
-    },
     {
      "price": 600,
      "src": "마켓컬리",
@@ -1186,75 +739,41 @@
    ]
   },
   "banana": {
-   "price": 215,
-   "low": 187,
-   "n": 39,
+   "price": 356,
+   "low": 296,
+   "n": 9,
    "by": {
-    "롯데온": 21,
-    "다나와": 8,
-    "마켓컬리": 10
+    "마켓컬리": 9
    },
    "top": [
     {
-     "price": 187,
-     "src": "롯데온",
-     "name": "쥬스용 못난이 낱발 고당도 바나나 13kg 내외",
-     "url": "https://www.lotteon.com/p/product/LO2746358147"
-    },
-    {
-     "price": 215,
-     "src": "롯데온",
-     "name": "[거북농산] 생 그린 바나나 13kg내외(요리용) / 베트남or필리핀",
-     "url": "https://www.lotteon.com/p/product/LO2395425670"
-    },
-    {
-     "price": 233,
-     "src": "롯데온",
-     "name": "실속형 못난이 고당도 바나나 13kg(5-15송이)",
-     "url": "https://www.lotteon.com/p/product/LO2746358203"
-    },
-    {
-     "price": 235,
-     "src": "다나와",
-     "name": "요리용 청바나나 13kg",
-     "url": "https://prod.danawa.com/info/?pcode=32280020"
-    },
-    {
-     "price": 256,
+     "price": 296,
      "src": "마켓컬리",
-     "name": "[제각각] 실속 바나나 2.5kg",
-     "url": "https://www.kurly.com/goods/1002001259"
+     "name": "[제각각] 고산지 실속 바나나 2.5kg",
+     "url": "https://www.kurly.com/goods/1002298161"
+    },
+    {
+     "price": 356,
+     "src": "마켓컬리",
+     "name": "[제각각] 유기농 실속 바나나 2.5kg",
+     "url": "https://www.kurly.com/goods/1002380856"
+    },
+    {
+     "price": 463,
+     "src": "마켓컬리",
+     "name": "[매일] 바나나는 원래 하얗다 (190mL X 6개)",
+     "url": "https://www.kurly.com/goods/1000196936"
     }
    ]
   },
   "apple": {
-   "price": 267,
-   "low": 250,
-   "n": 66,
+   "price": 830,
+   "low": 762,
+   "n": 12,
    "by": {
-    "다나와": 38,
-    "롯데온": 17,
-    "마켓컬리": 11
+    "마켓컬리": 12
    },
    "top": [
-    {
-     "price": 250,
-     "src": "다나와",
-     "name": "안동 시나노골드 사과 3kg",
-     "url": "https://prod.danawa.com/info/?pcode=123802379"
-    },
-    {
-     "price": 267,
-     "src": "다나와",
-     "name": "착한식탁 착한 부사 세척사과 소과 실중량 5kg",
-     "url": "https://prod.danawa.com/info/?pcode=76940660"
-    },
-    {
-     "price": 277,
-     "src": "다나와",
-     "name": "착한식탁 바른 부사 세척사과 꼬마소과 5kg",
-     "url": "https://prod.danawa.com/info/?pcode=39832646"
-    },
     {
      "price": 762,
      "src": "마켓컬리",
@@ -1262,187 +781,103 @@
      "url": "https://www.kurly.com/goods/1001882653"
     },
     {
-     "price": 354,
-     "src": "롯데온",
-     "name": "26년 햇 부사 못난이사과 9kg (3kg+3kg+3kg)[36349751]",
-     "url": "https://www.lotteon.com/p/product/LO2836930564"
+     "price": 830,
+     "src": "마켓컬리",
+     "name": "[의성眞]고랭지 햇사과 3kg(11~12입)",
+     "url": "https://www.kurly.com/goods/1000908371"
+    },
+    {
+     "price": 921,
+     "src": "마켓컬리",
+     "name": "세척 \"햇\"사과 1.4kg (6~7입) ",
+     "url": "https://www.kurly.com/goods/1000122762"
     }
    ]
   },
   "blueberry": {
-   "price": 535,
-   "low": 497,
-   "n": 63,
+   "price": 1493,
+   "low": 1190,
+   "n": 2,
    "by": {
-    "롯데온": 36,
-    "다나와": 25,
     "마켓컬리": 2
    },
    "top": [
-    {
-     "price": 497,
-     "src": "롯데온",
-     "name": "[푸르젠] 냉동과일 골라담기(딸기,블루베리,망고) 1kg x 3봉",
-     "url": "https://www.lotteon.com/p/product/LO2698615975"
-    },
-    {
-     "price": 535,
-     "src": "다나와",
-     "name": "다인 냉동 블루베리 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=89521226"
-    },
-    {
-     "price": 569,
-     "src": "다나와",
-     "name": "푸르젠 프리미엄 냉동 블루베리 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=122707994"
-    },
     {
      "price": 1190,
      "src": "마켓컬리",
      "name": "냉동 칠레산 블루베리 1kg",
      "url": "https://www.kurly.com/goods/1000338204"
+    },
+    {
+     "price": 1493,
+     "src": "마켓컬리",
+     "name": "[자연원] 냉동 블루베리 1.5kg (미국산)",
+     "url": "https://www.kurly.com/goods/1000032485"
     }
    ]
   },
   "cabbage": {
-   "price": 126,
-   "low": 125,
-   "n": 19,
+   "price": 399,
+   "low": 266,
+   "n": 3,
    "by": {
-    "롯데온": 14,
-    "다나와": 2,
     "마켓컬리": 3
    },
    "top": [
-    {
-     "price": 125,
-     "src": "롯데온",
-     "name": "비비수산 수입 양배추 15kg 내외 5-7구 업소용 식자재 대용량",
-     "url": "https://www.lotteon.com/p/product/LO2817168207"
-    },
-    {
-     "price": 126,
-     "src": "다나와",
-     "name": "해남 양배추 1.2kg 1개",
-     "url": "https://prod.danawa.com/info/?pcode=126520274"
-    },
-    {
-     "price": 159,
-     "src": "롯데온",
-     "name": "국내산 양배추 1통(2kg내외)",
-     "url": "https://www.lotteon.com/p/product/LO1426342695"
-    },
     {
      "price": 266,
      "src": "마켓컬리",
      "name": "[KF365] 한통 양배추 1.5kg",
      "url": "https://www.kurly.com/goods/1002142048"
-    }
-   ]
-  },
-  "broccoli": {
-   "price": 320,
-   "low": 320,
-   "n": 22,
-   "by": {
-    "다나와": 4,
-    "롯데온": 18
-   },
-   "top": [
-    {
-     "price": 320,
-     "src": "다나와",
-     "name": "그린무역 냉동 브로콜리 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=32308940"
     },
     {
-     "price": 320,
-     "src": "롯데온",
-     "name": "청정 냉동 브로콜리 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2683111294"
+     "price": 399,
+     "src": "마켓컬리",
+     "name": "한통 양배추 900g ",
+     "url": "https://www.kurly.com/goods/5053496"
     },
     {
-     "price": 367,
-     "src": "다나와",
-     "name": "신정푸드 냉동 브로콜리 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=12030533"
-    }
-   ]
-  },
-  "spinach": {
-   "price": 333,
-   "low": 259,
-   "n": 21,
-   "by": {
-    "롯데온": 16,
-    "다나와": 5
-   },
-   "top": [
-    {
-     "price": 259,
-     "src": "롯데온",
-     "name": "냉동 시금치 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2734533983"
-    },
-    {
-     "price": 333,
-     "src": "롯데온",
-     "name": "글로벌 냉동 시금치 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2277691105"
-    },
-    {
-     "price": 507,
-     "src": "다나와",
-     "name": "그린무역 냉동 시금치 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=120488759"
+     "price": 410,
+     "src": "마켓컬리",
+     "name": "[바름팜] 제주 양배추 1통 (900g) ",
+     "url": "https://www.kurly.com/goods/1001739705"
     }
    ]
   },
   "beansprout": {
-   "price": 218,
-   "low": 213,
-   "n": 24,
+   "price": 478,
+   "low": 265,
+   "n": 3,
    "by": {
-    "롯데온": 18,
-    "다나와": 2,
-    "마켓컬리": 4
+    "마켓컬리": 3
    },
    "top": [
-    {
-     "price": 213,
-     "src": "롯데온",
-     "name": "[이엔조이] 천연 암반수로 키운 콩나물 4kg",
-     "url": "https://www.lotteon.com/p/product/LI3341884032"
-    },
-    {
-     "price": 218,
-     "src": "다나와",
-     "name": "곰곰 아삭한 콩나물 500g",
-     "url": "https://prod.danawa.com/info/?pcode=61811348"
-    },
-    {
-     "price": 220,
-     "src": "롯데온",
-     "name": "꼬불이 콩나물 8Kg",
-     "url": "https://www.lotteon.com/p/product/LO1523501949"
-    },
     {
      "price": 265,
      "src": "마켓컬리",
      "name": "[김구원선생] 장수 콩나물 600g",
      "url": "https://www.kurly.com/goods/1001297615"
+    },
+    {
+     "price": 478,
+     "src": "마켓컬리",
+     "name": "[CJ] 아삭한 안심 콩나물 500g",
+     "url": "https://www.kurly.com/goods/1001626405"
+    },
+    {
+     "price": 733,
+     "src": "마켓컬리",
+     "name": "[풀무원] 유기농 콩나물 270g",
+     "url": "https://www.kurly.com/goods/1001612424"
     }
    ]
   },
   "salad": {
-   "price": 600,
+   "price": 648,
    "low": 450,
-   "n": 56,
+   "n": 10,
    "by": {
-    "마켓컬리": 10,
-    "다나와": 8,
-    "롯데온": 38
+    "마켓컬리": 10
    },
    "top": [
     {
@@ -1452,291 +887,167 @@
      "url": "https://www.kurly.com/goods/1001478142"
     },
     {
-     "price": 600,
-     "src": "다나와",
-     "name": "의령농산 건강채소 양상추컷 샐러드 500g",
-     "url": "https://prod.danawa.com/info/?pcode=41698475"
-    },
-    {
      "price": 648,
      "src": "마켓컬리",
      "name": "[벨라쿠진] 이지스핀 스텐 야채탈수기 6L /샐러드 스피너",
      "url": "https://www.kurly.com/goods/1001478145"
     },
     {
-     "price": 665,
-     "src": "롯데온",
-     "name": "싱싱햇 라디치오 레드치커리 샐러드 채소 통라디치오 2kg 4kg",
-     "url": "https://www.lotteon.com/p/product/LO2830825314"
+     "price": 998,
+     "src": "마켓컬리",
+     "name": "[바름팜] 넉넉하게 먹는 손질 양상추 500g",
+     "url": "https://www.kurly.com/goods/1001314697"
     }
    ]
   },
   "mushroom": {
-   "price": 307,
-   "low": 259,
-   "n": 40,
+   "price": 823,
+   "low": 748,
+   "n": 3,
    "by": {
-    "롯데온": 28,
-    "다나와": 9,
     "마켓컬리": 3
    },
    "top": [
-    {
-     "price": 259,
-     "src": "롯데온",
-     "name": "꼬마새송이 8Kg (4봉)",
-     "url": "https://www.lotteon.com/p/product/LO1521235729"
-    },
-    {
-     "price": 307,
-     "src": "다나와",
-     "name": "팜웨이 새송이버섯 상 1박스/2박스 자연대로팜웨이",
-     "url": "https://prod.danawa.com/info/?pcode=32315927"
-    },
-    {
-     "price": 308,
-     "src": "롯데온",
-     "name": "꼬마새송이 4Kg (2봉)",
-     "url": "https://www.lotteon.com/p/product/LO1521236012"
-    },
     {
      "price": 748,
      "src": "마켓컬리",
      "name": "뿌리손질 새송이버섯 300g X 2봉",
      "url": "https://www.kurly.com/goods/5049922"
+    },
+    {
+     "price": 823,
+     "src": "마켓컬리",
+     "name": "[KF365] 뿌리손질 새송이버섯 400g",
+     "url": "https://www.kurly.com/goods/5049921"
+    },
+    {
+     "price": 830,
+     "src": "마켓컬리",
+     "name": "미니 새송이버섯 300g",
+     "url": "https://www.kurly.com/goods/5138677"
     }
    ]
   },
   "onion": {
-   "price": 196,
-   "low": 193,
-   "n": 64,
+   "price": 299,
+   "low": 266,
+   "n": 3,
    "by": {
-    "롯데온": 40,
-    "다나와": 21,
     "마켓컬리": 3
    },
    "top": [
-    {
-     "price": 193,
-     "src": "롯데온",
-     "name": "[산지급송] 국내산 양파 엄선된 품질 양파 3kg~10kg",
-     "url": "https://www.lotteon.com/p/product/LO2772088058"
-    },
-    {
-     "price": 196,
-     "src": "다나와",
-     "name": "삼촌농장 전남 무안 햇 양파 소 3kg",
-     "url": "https://prod.danawa.com/info/?pcode=110892046"
-    },
-    {
-     "price": 202,
-     "src": "롯데온",
-     "name": "[농할 국내산] 햇 양파 3kg 소 대 특상 알싸하고 달큰하게",
-     "url": "https://www.lotteon.com/p/product/LO2602003934"
-    },
     {
      "price": 266,
      "src": "마켓컬리",
      "name": "양파 3kg",
      "url": "https://www.kurly.com/goods/5063700"
+    },
+    {
+     "price": 299,
+     "src": "마켓컬리",
+     "name": "[제각각] 양파 1.5kg",
+     "url": "https://www.kurly.com/goods/1001542395"
+    },
+    {
+     "price": 333,
+     "src": "마켓컬리",
+     "name": "ESG 저탄소 GAP 함양 양파 1.5kg",
+     "url": "https://www.kurly.com/goods/1000066011"
     }
    ]
   },
   "carrot": {
-   "price": 254,
-   "low": 227,
-   "n": 34,
+   "price": 399,
+   "low": 363,
+   "n": 4,
    "by": {
-    "다나와": 18,
-    "롯데온": 10,
-    "마켓컬리": 6
+    "마켓컬리": 4
    },
    "top": [
-    {
-     "price": 227,
-     "src": "다나와",
-     "name": "자연맛남 국내산 흙 당근 상 200g 내외 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=124826587"
-    },
-    {
-     "price": 254,
-     "src": "다나와",
-     "name": "산정마을 국내산 햇 흙당근 당근 중 3kg",
-     "url": "https://prod.danawa.com/info/?pcode=32321000"
-    },
-    {
-     "price": 260,
-     "src": "롯데온",
-     "name": "업소용 가정용 당일경매 신선한 손질 세척당근 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2819009655"
-    },
     {
      "price": 363,
      "src": "마켓컬리",
      "name": "[바름팜] 넉넉하게 담은 흙당근 3kg",
      "url": "https://www.kurly.com/goods/1001380771"
-    }
-   ]
-  },
-  "paprika": {
-   "price": 750,
-   "low": 726,
-   "n": 45,
-   "by": {
-    "다나와": 13,
-    "롯데온": 32
-   },
-   "top": [
-    {
-     "price": 726,
-     "src": "다나와",
-     "name": "사라상회 비품 빨강 파프리카 10kg",
-     "url": "https://prod.danawa.com/info/?pcode=91427042"
     },
     {
-     "price": 750,
-     "src": "롯데온",
-     "name": "맑은물로 키운 국내산 파프리카 1kg",
-     "url": "https://www.lotteon.com/p/product/LO2631939341"
+     "price": 399,
+     "src": "마켓컬리",
+     "name": "[바름팜] 제주 구좌 흙당근 1kg",
+     "url": "https://www.kurly.com/goods/1001737364"
     },
     {
-     "price": 795,
-     "src": "다나와",
-     "name": "산정마을 국내산 못난이 파프리카 빨/노 혼합 2kg",
-     "url": "https://prod.danawa.com/info/?pcode=32325959"
+     "price": 549,
+     "src": "마켓컬리",
+     "name": "흙당근 1kg",
+     "url": "https://www.kurly.com/goods/5049925"
     }
    ]
   },
   "kimchi": {
-   "price": 451,
-   "low": 387,
-   "n": 54,
+   "price": 800,
+   "low": 639,
+   "n": 33,
    "by": {
-    "다나와": 15,
-    "롯데온": 19,
-    "마켓컬리": 20
+    "마켓컬리": 33
    },
    "top": [
     {
-     "price": 387,
-     "src": "다나와",
-     "name": "풀무원 톡톡 썰어담은김치 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=92145443"
-    },
-    {
-     "price": 451,
-     "src": "롯데온",
-     "name": "[소문난일품] 포천명가 배윤자 포기김치 3kg (2세트 이상 구매시 1kg추가)",
-     "url": "https://www.lotteon.com/p/product/LO2761126828"
-    },
-    {
-     "price": 479,
-     "src": "롯데온",
-     "name": "[천사푸드] 100% 국내산 haccp 당일제조 포기김치 10kg 외 인기 3종 선택",
-     "url": "https://www.lotteon.com/p/product/LO2636204875"
-    },
-    {
-     "price": 748,
+     "price": 639,
      "src": "마켓컬리",
-     "name": "[양반] 편리한 용기형 김치 1.2kg 4종 (택1)",
-     "url": "https://www.kurly.com/goods/1002425114"
-    }
-   ]
-  },
-  "curry": {
-   "price": 789,
-   "low": 549,
-   "n": 28,
-   "by": {
-    "다나와": 9,
-    "롯데온": 19
-   },
-   "top": [
-    {
-     "price": 549,
-     "src": "다나와",
-     "name": "올가홀푸드 ORGA 우리밀 카레가루 약간 매운맛 100g",
-     "url": "https://prod.danawa.com/info/?pcode=30515117"
+     "name": "[종가] 현명한주부 포기김치10kg",
+     "url": "https://www.kurly.com/goods/1000192310"
     },
     {
-     "price": 789,
-     "src": "롯데온",
-     "name": "오뚜기 카레 순한맛 1kg 간편식 가루형",
-     "url": "https://www.lotteon.com/p/product/LO2512013893"
+     "price": 800,
+     "src": "마켓컬리",
+     "name": "[농협풍산김치] 맛김치 3kg",
+     "url": "https://www.kurly.com/goods/5043287"
     },
     {
-     "price": 842,
-     "src": "롯데온",
-     "name": "오뚜기1kg 카레순한맛/카레약간매운맛/카레매운맛/짜장분말/하이라이스분",
-     "url": "https://www.lotteon.com/p/product/LO2390121581"
+     "price": 856,
+     "src": "마켓컬리",
+     "name": "[워커힐호텔] 포기김치 7kg",
+     "url": "https://www.kurly.com/goods/1000875042"
     }
    ]
   },
   "pb": {
-   "price": 839,
-   "low": 832,
-   "n": 38,
+   "price": 1835,
+   "low": 1537,
+   "n": 8,
    "by": {
-    "롯데온": 12,
-    "다나와": 19,
-    "마켓컬리": 7
-   },
-   "top": [
-    {
-     "price": 832,
-     "src": "롯데온",
-     "name": "커클랜드 피넛버터 크리미 1kg 코스트코 사과 무가당 무첨가 땅콩잼 크림",
-     "url": "https://www.lotteon.com/p/product/LO2825679706"
-    },
-    {
-     "price": 839,
-     "src": "롯데온",
-     "name": "커클랜드 피넛버터 크리미 1kg x 2병 코스트코 사과 무가당 무첨가 땅콩잼 크림",
-     "url": "https://www.lotteon.com/p/product/LO2825725473"
-    },
-    {
-     "price": 970,
-     "src": "다나와",
-     "name": "달빛담은 러브앤피넛 땅콩버터 스무스 210g",
-     "url": "https://prod.danawa.com/info/?pcode=69083048"
-    },
-    {
-     "price": 1537,
-     "src": "마켓컬리",
-     "name": "[지프] 크런치 땅콩버터 454g",
-     "url": "https://www.kurly.com/goods/1002129093"
-    }
-   ]
-  },
-  "cheese": {
-   "price": 760,
-   "low": 740,
-   "n": 65,
-   "by": {
-    "다나와": 25,
-    "롯데온": 32,
     "마켓컬리": 8
    },
    "top": [
     {
-     "price": 740,
-     "src": "다나와",
-     "name": "조흥 코다노 모짜렐라 치즈 EF 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=11960900"
+     "price": 1537,
+     "src": "마켓컬리",
+     "name": "[지프] 크리미 땅콩버터 454g",
+     "url": "https://www.kurly.com/goods/1002129091"
     },
     {
-     "price": 760,
-     "src": "다나와",
-     "name": "코다노 DMC-F 모짜렐라 치즈 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=3095659"
+     "price": 1835,
+     "src": "마켓컬리",
+     "name": "[리고] 땅콩버터 천크 462g",
+     "url": "https://www.kurly.com/goods/5136054"
     },
     {
-     "price": 980,
-     "src": "다나와",
-     "name": "본데어리 못난이 모짜렐라 슬라이스 치즈 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=77790383"
-    },
+     "price": 2052,
+     "src": "마켓컬리",
+     "name": "[스키피] 땅콩버터 462g 2종 (택1)",
+     "url": "https://www.kurly.com/goods/1000274878"
+    }
+   ]
+  },
+  "cheese": {
+   "price": 1898,
+   "low": 1683,
+   "n": 8,
+   "by": {
+    "마켓컬리": 8
+   },
+   "top": [
     {
      "price": 1683,
      "src": "마켓컬리",
@@ -1744,21 +1055,25 @@
      "url": "https://www.kurly.com/goods/1002044971"
     },
     {
-     "price": 1047,
-     "src": "롯데온",
-     "name": "못난이 업소용 모짜렐라 슬라이스 치즈 1kg 파지(피자)",
-     "url": "https://www.lotteon.com/p/product/PD65318578"
+     "price": 1898,
+     "src": "마켓컬리",
+     "name": "[코다노] 후레쉬 보코치니 모짜렐라 500g",
+     "url": "https://www.kurly.com/goods/1001737362"
+    },
+    {
+     "price": 2079,
+     "src": "마켓컬리",
+     "name": "[빙그레] 모짜렐라 실속 피자치즈 (60g X 8개입)",
+     "url": "https://www.kurly.com/goods/1001974631"
     }
    ]
   },
   "sesame": {
-   "price": 2031,
+   "price": 1952,
    "low": 1739,
-   "n": 16,
+   "n": 8,
    "by": {
-    "마켓컬리": 7,
-    "롯데온": 8,
-    "다나와": 1
+    "마켓컬리": 8
    },
    "top": [
     {
@@ -1768,59 +1083,27 @@
      "url": "https://www.kurly.com/goods/1002206635"
     },
     {
+     "price": 1952,
+     "src": "마켓컬리",
+     "name": "[백설] 고소함가득 참기름 500mL",
+     "url": "https://www.kurly.com/goods/5109955"
+    },
+    {
      "price": 2031,
      "src": "마켓컬리",
      "name": "[백설] 고소함 가득 참기름 320ML",
      "url": "https://www.kurly.com/goods/1002206637"
-    },
-    {
-     "price": 2371,
-     "src": "마켓컬리",
-     "name": "[해표] 고소한 참기름 320mL",
-     "url": "https://www.kurly.com/goods/1001216678"
-    },
-    {
-     "price": 5761,
-     "src": "다나와",
-     "name": "ORGA 유기농 발아참기름 300ml",
-     "url": "https://prod.danawa.com/info/?pcode=13830515"
-    },
-    {
-     "price": 3039,
-     "src": "롯데온",
-     "name": "[사조] 해표 통참깨 참기름 300ml x 3개",
-     "url": "https://www.lotteon.com/p/product/LO2316182127"
     }
    ]
   },
   "olive": {
-   "price": 1226,
-   "low": 977,
-   "n": 43,
+   "price": 2166,
+   "low": 1940,
+   "n": 4,
    "by": {
-    "다나와": 24,
-    "롯데온": 16,
-    "마켓컬리": 3
+    "마켓컬리": 4
    },
    "top": [
-    {
-     "price": 977,
-     "src": "다나와",
-     "name": "데체코 엑스트라버진 올리브오일 1L",
-     "url": "https://prod.danawa.com/info/?pcode=4667502"
-    },
-    {
-     "price": 1226,
-     "src": "다나와",
-     "name": "모니니 클라시코 엑스트라버진 올리브 오일 1L",
-     "url": "https://prod.danawa.com/info/?pcode=4671272"
-    },
-    {
-     "price": 1232,
-     "src": "다나와",
-     "name": "노브랜드 엑스트라버진 올리브유 1L",
-     "url": "https://prod.danawa.com/info/?pcode=13599698"
-    },
     {
      "price": 1940,
      "src": "마켓컬리",
@@ -1828,41 +1111,27 @@
      "url": "https://www.kurly.com/goods/5094912"
     },
     {
-     "price": 1488,
-     "src": "롯데온",
-     "name": "더건강플러스 스페인산 100% 엑스트라버진 올리브오일 저온압착 1L*2병",
-     "url": "https://www.lotteon.com/p/product/LO2464610020"
+     "price": 2166,
+     "src": "마켓컬리",
+     "name": "[폰트올리바] 엑스트라버진 올리브오일 1L",
+     "url": "https://www.kurly.com/goods/1002488638"
+    },
+    {
+     "price": 2176,
+     "src": "마켓컬리",
+     "name": "[카스텔베테르] 엑스트라버진 올리브유 1L",
+     "url": "https://www.kurly.com/goods/1000126444"
     }
    ]
   },
   "almond": {
-   "price": 1458,
-   "low": 1390,
-   "n": 51,
+   "price": 2590,
+   "low": 2590,
+   "n": 1,
    "by": {
-    "다나와": 18,
-    "롯데온": 32,
     "마켓컬리": 1
    },
    "top": [
-    {
-     "price": 1390,
-     "src": "다나와",
-     "name": "우리바다자연식품 구운아몬드 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=97117091"
-    },
-    {
-     "price": 1458,
-     "src": "다나와",
-     "name": "서래푸드 구운 아몬드 1kg",
-     "url": "https://prod.danawa.com/info/?pcode=13184051"
-    },
-    {
-     "price": 1554,
-     "src": "롯데온",
-     "name": "미웰 구운 통아몬드 볶음 수입 1kg",
-     "url": "https://www.lotteon.com/p/product/LO1660334757"
-    },
     {
      "price": 2590,
      "src": "마켓컬리",
